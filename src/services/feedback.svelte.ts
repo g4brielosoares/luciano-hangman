@@ -1,0 +1,45 @@
+import type { GameEvent, Letter } from '../domain/types';
+import { audio } from './audio/engine';
+import { SFX, type SfxName } from './audio/sfx';
+import { nextCombo, soundsFor, vibrationFor } from './feedback-map';
+import { vibrate } from './haptics';
+
+/**
+ * Canal único de feedback: todo evento do jogo vira som, vibração e um sinal de
+ * animação. Os componentes só observam os contadores abaixo.
+ */
+class Feedback {
+  /** Muda a cada erro: a tela do boneco treme. */
+  shake = $state(0);
+  /** Tecla que deve balançar (letra repetida). */
+  wiggle = $state<{ letter: Letter | null; count: number }>({ letter: null, count: 0 });
+
+  #combo = 0;
+
+  handle(events: readonly GameEvent[]): void {
+    for (const event of events) {
+      for (const cue of soundsFor(event, this.#combo)) audio.play(cue.preset, cue.pitch);
+      this.#combo = nextCombo(event, this.#combo);
+
+      const pattern = vibrationFor(event);
+      if (pattern) vibrate(pattern);
+
+      if (event.type === 'letter-missed') this.shake++;
+      if (event.type === 'letter-repeated') {
+        this.wiggle = { letter: event.letter, count: this.wiggle.count + 1 };
+      }
+    }
+  }
+
+  /** Sons da interface (botões, foco, opções). */
+  ui(name: Extract<SfxName, 'navigate' | 'confirm' | 'back'>): void {
+    audio.play(SFX[name]);
+  }
+
+  /** Nova palavra: o combo recomeça. */
+  reset(): void {
+    this.#combo = 0;
+  }
+}
+
+export const feedback = new Feedback();

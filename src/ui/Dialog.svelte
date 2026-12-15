@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { i18n } from '../i18n/i18n.svelte';
+  import { feedback } from '../services/feedback.svelte';
   import IconButton from './IconButton.svelte';
 
   interface Props {
@@ -40,7 +41,10 @@
   // Esc dispara 'cancel'; o fechamento em si fica com o $effect acima.
   function handleCancel(event: Event) {
     event.preventDefault();
-    if (dismissible) dismiss();
+    if (!dismissible) return;
+    // O botão de fechar já toca o próprio som; o Esc toca o mesmo.
+    feedback.ui('back');
+    dismiss();
   }
 </script>
 

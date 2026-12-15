@@ -1,5 +1,6 @@
 <script lang="ts" generics="T extends string">
   import type { Snippet } from 'svelte';
+  import { feedback } from '../services/feedback.svelte';
   import type { Option } from './types';
 
   interface Props {
@@ -20,7 +21,14 @@
   <div class="options">
     {#each options as option (option.value)}
       <label class="raised option">
-        <input class="sr-only" type="radio" {name} value={option.value} bind:group={value} />
+        <input
+          class="sr-only"
+          type="radio"
+          {name}
+          value={option.value}
+          bind:group={value}
+          onchange={() => feedback.ui('navigate')}
+        />
         <span class="title">{option.title}</span>
         {#if option.detail}<span class="detail">{option.detail}</span>{/if}
         {#if extra}{@render extra(option)}{/if}

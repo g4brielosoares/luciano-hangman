@@ -329,7 +329,7 @@ Todas geradas por CSS/SVG inline: nenhuma imagem para baixar, nítidas em qualqu
 - **Dica:** o bloco revelado brilha em dourado com faíscas.
 - **Letra repetida:** a tecla balança + toast "Letra já usada".
 - **Última tentativa:** a barra de vidas pulsa.
-- **Vitória:** confete de quadradinhos (canvas leve) e o logo quica. **Derrota:** o boneco balança e a tela perde saturação.
+- **Vitória:** confete de quadradinhos (canvas leve) atrás do resultado. **Derrota:** o boneco balança e a tela perde saturação.
 - **Troca de tela:** `fly` + `fade` direcionais (avançar desliza para a esquerda, voltar para a direita).
 - **`prefers-reduced-motion`:** remove tremor, confete e flips; mantém só fades curtos.
 

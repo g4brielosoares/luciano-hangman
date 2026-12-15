@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements';
+  import { feedback } from '../services/feedback.svelte';
   import Icon from './Icon.svelte';
   import type { IconName } from './icons';
   import type { Variant } from './variants';
@@ -11,7 +12,25 @@
     variant?: Exclude<Variant, 'ghost'>;
   }
 
-  let { icon, label, variant = 'secondary', type = 'button', ...rest }: Props = $props();
+  let {
+    icon,
+    label,
+    variant = 'secondary',
+    type = 'button',
+    onclick,
+    onfocus,
+    ...rest
+  }: Props = $props();
+
+  function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
+    feedback.ui(icon === 'close' || icon === 'back' ? 'back' : 'confirm');
+    onclick?.(event);
+  }
+
+  function handleFocus(event: FocusEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
+    if (event.currentTarget.matches(':focus-visible')) feedback.ui('navigate');
+    onfocus?.(event);
+  }
 </script>
 
 <button
@@ -21,6 +40,8 @@
   aria-label={label}
   title={label}
   {...rest}
+  onclick={handleClick}
+  onfocus={handleFocus}
 >
   <Icon name={icon} />
 </button>

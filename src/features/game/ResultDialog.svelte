@@ -4,6 +4,7 @@
   import { i18n } from '../../i18n/i18n.svelte';
   import Badge from '../../ui/Badge.svelte';
   import Button from '../../ui/Button.svelte';
+  import Confetti from '../../ui/Confetti.svelte';
   import Dialog from '../../ui/Dialog.svelte';
   import type { RoundOutcome } from './types';
   import WordDisplay from './WordDisplay.svelte';
@@ -21,6 +22,8 @@
 </script>
 
 <Dialog bind:open title={won ? i18n.t.result.won : i18n.t.result.lost} ondismiss={onmenu}>
+  <!-- Dentro do diálogo: fica acima do fundo escuro. -->
+  {#if open && won}<Confetti />{/if}
   <div class="result" data-won={won}>
     <p class="label">{i18n.t.result.wordWas}</p>
     <div class="word"><WordDisplay round={session.round} /></div>
@@ -39,7 +42,9 @@
     </div>
   </div>
   {#snippet actions()}
-    <Button variant="secondary" shortcut="Esc" onclick={onmenu}>{i18n.t.result.menu}</Button>
+    <Button variant="secondary" shortcut="Esc" sound="back" onclick={onmenu}>
+      {i18n.t.result.menu}
+    </Button>
     <!-- Primeiro foco: Enter vai para a próxima palavra. -->
     <Button icon="play" shortcut="Enter" autofocus onclick={onnext}>{i18n.t.result.next}</Button>
   {/snippet}

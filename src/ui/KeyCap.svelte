@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements';
+  import { shake } from '../actions/shake';
   import type { KeyState } from './types';
 
   interface Props extends HTMLButtonAttributes {
@@ -9,9 +10,11 @@
     label?: string | undefined;
     /** Força o visual pressionado (ex.: enquanto a tecla física está apertada). */
     pressed?: boolean;
+    /** Muda de valor para balançar a tecla (letra repetida). */
+    wiggle?: number;
   }
 
-  let { letter, state = 'idle', label, pressed = false, ...rest }: Props = $props();
+  let { letter, state = 'idle', label, pressed = false, wiggle = 0, ...rest }: Props = $props();
 </script>
 
 <!-- Teclas usadas seguem clicáveis (aria-disabled) para dar o aviso de letra repetida. -->
@@ -23,6 +26,7 @@
   aria-label={label ?? letter}
   aria-disabled={state !== 'idle'}
   {...rest}
+  use:shake={wiggle}
 >
   {letter}
 </button>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements';
+  import { feedback } from '../services/feedback.svelte';
 
   interface Props extends Omit<HTMLInputAttributes, 'value' | 'type'> {
     label: string;
@@ -15,7 +16,16 @@
 
 <label class="slider">
   <span class="label">{label}</span>
-  <input type="range" {min} {max} {step} bind:value style:--percent="{percent}%" {...rest} />
+  <input
+    type="range"
+    {min}
+    {max}
+    {step}
+    bind:value
+    style:--percent="{percent}%"
+    oninput={() => feedback.ui('navigate')}
+    {...rest}
+  />
 </label>
 
 <style>

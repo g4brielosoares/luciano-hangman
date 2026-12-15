@@ -60,6 +60,34 @@
     background-color: var(--color-highlight);
   }
 
+  /* Dica: um anel dourado se expande a partir do bloco. */
+  [data-state='hinted'] {
+    position: relative;
+  }
+
+  [data-state='hinted']::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    border: var(--border-width) solid var(--color-highlight);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    animation: sparkle var(--dur-slow) var(--ease-out) var(--dur-base);
+  }
+
+  @keyframes sparkle {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
   [data-state='missed'] .face {
     color: var(--color-text-muted);
     background-color: var(--color-danger-soft);

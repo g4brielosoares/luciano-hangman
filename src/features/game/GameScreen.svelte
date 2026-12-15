@@ -4,6 +4,8 @@
   import { wrongLetters } from '../../domain/round';
   import type { GameEvent, Letter } from '../../domain/types';
   import { hasOpenDialog, isPlainKey } from '../../actions/keyboard';
+  import { shake } from '../../actions/shake';
+  import { feedback } from '../../services/feedback.svelte';
   import { navigation } from '../../app/navigation.svelte';
   import { i18n } from '../../i18n/i18n.svelte';
   import { game } from '../../stores/game.svelte';
@@ -50,7 +52,7 @@
     }, PRESS_FLASH_MS);
   }
 
-  /** Avisos visuais e para leitores de tela. Som e animação entram na Fase 4. */
+  /** Avisos visuais e para leitores de tela; som e vibração ficam com o feedback. */
   function handleEvents(events: readonly GameEvent[]) {
     const t = i18n.t.game;
     for (const event of events) {
@@ -82,6 +84,7 @@
   function next() {
     resultOpen = false;
     outcome = null;
+    feedback.reset();
     game.next();
   }
 
@@ -121,7 +124,9 @@
   function onkeyup(event: KeyboardEvent) {
     if (event.key !== 'Escape' || !escapeArmed) return;
     escapeArmed = false;
-    if (isPlainKey(event) && !hasOpenDialog()) pauseOpen = true;
+    if (!isPlainKey(event) || hasOpenDialog()) return;
+    feedback.ui('confirm');
+    pauseOpen = true;
   }
 
   onMount(() => {
@@ -152,8 +157,8 @@
       />
     {/snippet}
 
-    <div class="board">
-      <div class="stage">
+    <div class="board" data-lost={game.status === 'lost'}>
+      <div class="stage" use:shake={feedback.shake}>
         <Panel texture="crt" tone="sunken" padding="md">
           <div class="figure"><HangmanFigure attemptsLeft={game.attemptsLeft} /></div>
         </Panel>
@@ -190,10 +195,16 @@
     display: grid;
     gap: var(--space-4);
     align-content: start;
+    transition: filter var(--dur-slow) var(--ease-out);
   }
 
   .figure {
     block-size: clamp(9rem, 32dvh, 20rem);
+  }
+
+  /* Derrota: o tabuleiro perde cor. */
+  .board[data-lost='true'] {
+    filter: saturate(0.35);
   }
 
   .play {

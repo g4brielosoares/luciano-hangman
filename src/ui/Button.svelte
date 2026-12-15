@@ -3,6 +3,7 @@
   import type { HTMLButtonAttributes } from 'svelte/elements';
   import Icon from './Icon.svelte';
   import type { IconName } from './icons';
+  import { feedback } from '../services/feedback.svelte';
   import Kbd from './Kbd.svelte';
   import type { Variant } from './variants';
 
@@ -13,6 +14,8 @@
     /** Tecla de atalho exibida dentro do botão (ex.: "Enter"). */
     shortcut?: string | undefined;
     block?: boolean;
+    /** Som do clique. Padrão: 'back' para o ícone de voltar, 'confirm' para o resto. */
+    sound?: 'confirm' | 'back' | 'none';
     children: Snippet;
   }
 
@@ -23,9 +26,24 @@
     shortcut,
     block = false,
     type = 'button',
+    sound = icon === 'back' ? 'back' : 'confirm',
     children,
+    onclick,
+    onfocus,
     ...rest
   }: Props = $props();
+
+  function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
+    if (sound !== 'none' && event.currentTarget.getAttribute('aria-disabled') !== 'true') {
+      feedback.ui(sound);
+    }
+    onclick?.(event);
+  }
+
+  function handleFocus(event: FocusEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
+    if (event.currentTarget.matches(':focus-visible')) feedback.ui('navigate');
+    onfocus?.(event);
+  }
 </script>
 
 <button
@@ -35,6 +53,8 @@
   data-size={size}
   data-block={block}
   {...rest}
+  onclick={handleClick}
+  onfocus={handleFocus}
 >
   {#if icon}<Icon name={icon} />{/if}
   <span class="label">{@render children()}</span>

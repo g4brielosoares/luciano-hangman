@@ -9,9 +9,11 @@
   import '../stores/settings.svelte';
   import { duration } from '../ui/motion';
   import ToastHost from '../ui/ToastHost.svelte';
+  import { connectAudio } from './audio-sync.svelte';
   import { navigation, type Overlay } from './navigation.svelte';
 
   syncDocumentLanguage();
+  connectAudio();
 
   const SCREENS = { home: HomeScreen, setup: SetupScreen, game: GameScreen };
   const Current = $derived(SCREENS[navigation.screen]);

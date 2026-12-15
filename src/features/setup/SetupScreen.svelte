@@ -3,6 +3,7 @@
   import type { DifficultyId, WordLanguage } from '../../domain/types';
   import { hasOpenDialog, isInteractiveTarget, isPlainKey } from '../../actions/keyboard';
   import { navigation } from '../../app/navigation.svelte';
+  import { feedback } from '../../services/feedback.svelte';
   import { i18n, LANGUAGE_NAMES } from '../../i18n/i18n.svelte';
   import { game } from '../../stores/game.svelte';
   import { records } from '../../stores/records.svelte';
@@ -39,13 +40,18 @@
 
   function onkeydown(event: KeyboardEvent) {
     if (navigation.screen !== 'setup' || !isPlainKey(event) || hasOpenDialog()) return;
-    if (event.key === 'Escape') navigation.back();
+    // Atalhos tocam o mesmo som do botão que representam.
+    if (event.key === 'Escape') {
+      feedback.ui('back');
+      navigation.back();
+    }
     // Enter em qualquer lugar começa, menos num botão (que já trata o próprio Enter).
     if (
       event.key === 'Enter' &&
       !(isInteractiveTarget(event.target) && event.target instanceof HTMLButtonElement)
     ) {
       event.preventDefault();
+      feedback.ui('confirm');
       start();
     }
   }

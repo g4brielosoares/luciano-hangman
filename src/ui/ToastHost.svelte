@@ -26,6 +26,10 @@
   .host {
     position: fixed;
     inset: var(--safe-top) var(--safe-right) auto var(--safe-left);
+
+    /* O popover nativo usa fit-content; aqui a faixa ocupa a largura toda e centraliza. */
+    inline-size: auto;
+    block-size: auto;
     display: grid;
     gap: var(--space-2);
     justify-items: center;

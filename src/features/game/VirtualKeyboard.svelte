@@ -4,6 +4,7 @@
   import { i18n } from '../../i18n/i18n.svelte';
   import Button from '../../ui/Button.svelte';
   import KeyCap from '../../ui/KeyCap.svelte';
+  import { feedback } from '../../services/feedback.svelte';
   import type { KeyState } from '../../ui/types';
 
   interface Props {
@@ -43,6 +44,7 @@
             block
             aria-disabled={hints === 0}
             aria-keyshortcuts="?"
+            sound="none"
             onclick={onhint}
           >
             <span class="hint-label">{i18n.t.game.useHint}</span>
@@ -57,6 +59,7 @@
           {state}
           label={labelOf(letter, state)}
           pressed={pressed === letter}
+          wiggle={feedback.wiggle.letter === letter ? feedback.wiggle.count : 0}
           onclick={() => onguess(letter)}
         />
       {/each}
