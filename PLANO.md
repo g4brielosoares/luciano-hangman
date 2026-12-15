@@ -75,7 +75,7 @@ Cada um vira um teste de regressão na Fase 1.
 | Testes | **Vitest** (domínio, storage, dados) + **Playwright** (ponta a ponta) |
 | Qualidade | ESLint (+ `eslint-plugin-svelte`), Prettier, Stylelint (+ `stylelint-declaration-strict-value`), `svelte-check` |
 | Offline / instalável | `vite-plugin-pwa` |
-| Deploy | **Cloudflare Workers** só com arquivos estáticos (*static assets*), publicado manualmente com `wrangler` |
+| Deploy | **Cloudflare Workers** só com arquivos estáticos (*static assets*), publicado por você pelo painel da Cloudflare |
 
 **Por que Svelte.** Este é um jogo pequeno, todo no cliente e com muita animação. O Svelte já traz transições (`fly`, `fade`, `crossfade`, `flip`), CSS escopado por componente e estado reativo, sem bibliotecas extras. Isso significa menos dependências, menos código de cola e um bundle pequeno, o que deixa a navegação fluida. React também atenderia, mas precisaria de uma biblioteca de animação e de uma solução de estilos à parte para chegar ao mesmo resultado. Sem SvelteKit porque não há rotas por URL, SSR nem servidor.
 
