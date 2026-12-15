@@ -45,6 +45,11 @@
     grid-row: 3;
   }
 
+  /* Sem rodapé, a linha vazia não soma mais um espaço embaixo. */
+  .screen:not(:has(> .footer)) {
+    grid-template-rows: auto 1fr;
+  }
+
   [data-layout='center'] .main {
     place-items: center;
   }

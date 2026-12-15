@@ -43,12 +43,14 @@
       'pause stats'
       'lives lives';
     grid-template-columns: auto 1fr;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-4);
     align-items: center;
   }
 
+  /* O respiro embaixo compensa a sombra do botão: o espaço até os corações fica igual. */
   .pause {
     grid-area: pause;
+    padding-block-end: var(--depth-md);
   }
 
   .lives {

@@ -19,10 +19,14 @@
 </div>
 
 <style>
-  /* A sombra dura acompanha o contorno do tubo, não um retângulo. */
+  /*
+   * A sombra dura acompanha o contorno do tubo, não um retângulo. Quadrada por padrão;
+   * --crt-block-size deixa a tela mais alta para ocupar uma área sobrando.
+   */
   .crt {
     position: relative;
     inline-size: var(--crt-size, 16rem);
+    block-size: var(--crt-block-size, auto);
     aspect-ratio: 1;
     filter: drop-shadow(0 var(--depth-lg) 0 var(--ink));
   }
