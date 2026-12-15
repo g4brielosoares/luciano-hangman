@@ -99,18 +99,19 @@ function settle(session: Session, round: Round, events: GameEvent[]): PlayResult
   const reward = status === 'won' ? HINT_REWARD_CENTS.won : HINT_REWARD_CENTS.lost;
   const hintRewardCents = session.hintCents < HINT_REWARD_LIMIT_CENTS ? reward : 0;
   const hintCents = session.hintCents + hintRewardCents;
+  const hintsEarned = hintsAvailable({ ...session, hintCents }) - hintsAvailable(session);
 
   if (status === 'won') {
     const streak = session.streak + 1;
     const newRecord = streak > session.best;
     return {
       session: { ...session, round, hintCents, streak, best: Math.max(streak, session.best) },
-      events: [...events, { type: 'round-won', streak, newRecord, hintRewardCents }],
+      events: [...events, { type: 'round-won', streak, newRecord, hintsEarned }],
     };
   }
 
   return {
     session: { ...session, round, hintCents, streak: 0 },
-    events: [...events, { type: 'round-lost', word: round.word, hintRewardCents }],
+    events: [...events, { type: 'round-lost', word: round.word, hintsEarned }],
   };
 }

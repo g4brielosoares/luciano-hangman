@@ -65,9 +65,10 @@ export type GameEvent =
       readonly type: 'round-won';
       readonly streak: number;
       readonly newRecord: boolean;
-      readonly hintRewardCents: number;
+      /** Dicas inteiras que a recompensa completou (o saldo fracionário não aparece). */
+      readonly hintsEarned: number;
     }
-  | { readonly type: 'round-lost'; readonly word: string; readonly hintRewardCents: number };
+  | { readonly type: 'round-lost'; readonly word: string; readonly hintsEarned: number };
 
 export interface PlayResult {
   readonly session: Session;

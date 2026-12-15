@@ -38,7 +38,7 @@ Versão web do jogo da forca em C++ ([g4brielosoares/Hangman](https://github.com
 | Letra repetida | "Caractere já inserido", sem penalidade | Igual |
 | Vitória | `streak++`, atualiza o maior streak, `dicas += 0.42` se `dicas < 5` | Igual |
 | Derrota | `streak = 0`, `dicas += 0.23` se `dicas < 5` | Igual |
-| Dicas entre palavras | Acumulam dentro da sessão (só a parte inteira aparece) | Igual. A parte fracionária vira uma barra de progresso até a próxima dica |
+| Dicas entre palavras | Acumulam dentro da sessão (só a parte inteira aparece) | Igual: o jogador vê só quantas dicas tem, e o resultado avisa quando ganhou uma inteira |
 | Tentativas entre palavras | Reiniciam a cada palavra | Igual |
 | Forca | O estágio do desenho é o **número absoluto** de tentativas restantes, então no Difícil o poste e a viga já começam desenhados | Igual ([§7.5](#75-o-boneco)) |
 | Fim de rodada | Mostra a palavra e pergunta "Deseja continuar?" | Diálogo de resultado: **Próxima palavra** (Enter) / **Menu** (Esc) |
@@ -328,27 +328,27 @@ Todas geradas por CSS/SVG inline: nenhuma imagem para baixar, nítidas em qualqu
 - **Letra errada:** a tela do boneco treme, a tecla fica vermelha e riscada, e a nova parte do boneco é "desenhada" (animação de `stroke-dashoffset`).
 - **Dica:** o bloco revelado brilha em dourado com faíscas.
 - **Letra repetida:** a tecla balança + toast "Letra já usada".
-- **Última tentativa:** a barra de vidas pulsa.
-- **Vitória:** confete de quadradinhos (canvas leve) atrás do resultado. **Derrota:** o boneco balança e a tela perde saturação.
+- **Vidas:** cada erro parte um coração, que fica cinza. **Última vida:** o coração que sobra bate.
+- **Vitória:** confete de quadradinhos (canvas leve) atrás do resultado. **Derrota:** só o boneco (com a corda) balança, a estrutura fica parada e a tela perde saturação.
 - **Troca de tela:** `fly` + `fade` direcionais (avançar desliza para a esquerda, voltar para a direita).
 - **`prefers-reduced-motion`:** remove tremor, confete e flips; mantém só fades curtos.
 
 ### 7.5 O boneco
 
-SVG com traço grosso e pontas arredondadas em `--ink`, e uma sombra dura deslocada (mesma linguagem dos botões). São 9 partes, exibidas conforme as **tentativas restantes**, idênticas ao ASCII original:
+SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas**, uma por erro (caem no lugar e os pregos entram logo depois), com **corda** trançada e o **boneco de palito** com traço um pouco mais fino. Tudo com contorno em `--ink` e sombra dura (mesma linguagem dos botões). São 9 partes, exibidas conforme as **tentativas restantes**; assim o Difícil, com 7 tentativas, já começa com a base e o poste:
 
 | Restantes | Desenho |
 |---|---|
 | 9 | vazio |
-| 8 | poste |
-| 7 | + viga |
-| 6 | + corda |
-| 5 | + cabeça |
-| 4 | + tronco |
-| 3 | + braço direito |
-| 2 | + braço esquerdo |
-| 1 | + perna direita |
-| 0 | + perna esquerda, olhos em X |
+| 8 | tábua da base |
+| 7 | + poste |
+| 6 | + viga |
+| 5 | + mão-francesa (tábua diagonal) |
+| 4 | + corda |
+| 3 | + cabeça |
+| 2 | + tronco |
+| 1 | + braços |
+| 0 | + pernas, olhos em X |
 
 ---
 
@@ -401,8 +401,8 @@ TÍTULO ──Jogar──▶ NOVO JOGO ──Começar──▶ JOGO ──fim da
 
 - **Título:** logo, "PRESSIONE START" piscando, maior recorde, botões **Jogar**, **Como jogar** e **Opções**. Se houver uma rodada salva, **Continuar** aparece como primeiro botão. Enter = primeiro botão.
 - **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, com dois grupos de opção: idioma (PT-BR / EN) e dificuldade (cartões com tentativas, dicas e recorde de cada nível). As últimas escolhas vêm pré-selecionadas, então quem volta joga com um Enter.
-- **Jogo:** HUD, boneco, palavra, letras erradas, teclado virtual, botão de dica.
-- **Resultado** (diálogo): VOCÊ GANHOU! / VOCÊ PERDEU!, a palavra completa, streak atualizado, faixa "NOVO RECORDE!", e a barra de dica enchendo (+0,42 / +0,23). **Próxima palavra** (Enter) / **Menu** (Esc).
+- **Jogo:** HUD (pausa, vidas em corações, sequência, recorde e dicas) e, numa coluna no centro da tela, boneco, palavra, letras erradas e teclado virtual com o botão de dica. No celular deitado o boneco vai para o lado.
+- **Resultado** (diálogo): VOCÊ GANHOU! / VOCÊ PERDEU!, a palavra completa, streak atualizado, faixa "NOVO RECORDE!", e "+1 dica" quando a recompensa completou uma dica inteira. **Próxima palavra** (Enter) / **Menu** (Esc).
 - **Pausa** (diálogo): Continuar / Opções / Desistir. Desistir pede confirmação, conta como derrota e zera o streak.
 - **Opções** (diálogo): idioma da interface (PT-BR | EN), volume e mudo. A troca de idioma é instantânea e fica salva.
 - **Como jogar** (diálogo): regras em poucas linhas, com as teclas.
@@ -474,7 +474,7 @@ Componentes genéricos, sem regra de jogo, reutilizados em todas as telas:
 | `LetterTile` | Bloco de letra com estados `hidden` / `revealed` / `hinted` / `missed` (palavra revelada na derrota) |
 | `Panel` | Superfície com borda, sombra dura e textura (`dots` / `grain` / `crt`) |
 | `OptionGroup` + `OptionCard` | Grupo de rádio acessível, navegável por setas |
-| `Meter` | Barra segmentada, usada para vidas e progresso de dica |
+| `Hearts` | Vidas em corações; os perdidos aparecem partidos e cinzas |
 | `Stat` | Ícone + rótulo + valor, com contagem animada |
 | `Badge` | Selos como "NOVO RECORDE" |
 | `Dialog` | Modal com foco preso, Esc fecha e devolve o foco |
@@ -505,7 +505,7 @@ Comportamentos reutilizáveis viram **actions** do Svelte: `use:shortcut` (atalh
 - **"HANGMAN"** é a marca e não é traduzido.
 - **O domínio não tem texto.** Ele emite eventos (`round-lost`, `hint-unavailable`…) e a interface escolhe a mensagem no idioma atual.
 - **`<html lang>`** e o título da aba acompanham o idioma, para leitores de tela pronunciarem certo.
-- **Números** com `Intl.NumberFormat` (`+0,42` em PT, `+0.42` em EN). Plurais com uma função simples de singular/plural: o `Intl.PluralRules` trata o zero como singular em português e geraria "0 dica".
+- **Números** com `Intl.NumberFormat`. Plurais com uma função simples de singular/plural: o `Intl.PluralRules` trata o zero como singular em português e geraria "0 dica".
 
 Formato dos dicionários:
 
@@ -568,7 +568,7 @@ Nos componentes, o acesso é tipado, com autocompletar, e reage à troca de idio
 | **Regressão** | Um teste por bug de [§2.2](#22-bugs-do-original-que-não-serão-portados), por exemplo: "dica em `a` + digitar `a` em BANANA **não** dá vitória". |
 | **Dados** | Listas sem duplicatas, só letras/hífen e tamanho mínimo de 3. |
 | **Storage** | JSON corrompido usa o padrão; versão desconhecida; `localStorage` indisponível. |
-| **i18n** | Nenhum texto vazio nos dois idiomas; detecção do idioma do navegador; números formatados por idioma (`0,42` / `0.42`). |
+| **i18n** | Nenhum texto vazio nos dois idiomas; detecção do idioma do navegador; números formatados por idioma. |
 | **Ponta a ponta (Playwright)** | Partida completa com palavra fixada por semente de teste: vencer, ver o recorde, recarregar e o recorde continuar lá. Partida só com teclado. Partida em viewport de celular só com toque. Fechar no meio da rodada e retomá-la ao reabrir. Trocar o idioma da interface, recarregar e o idioma continuar o escolhido. |
 
 ---

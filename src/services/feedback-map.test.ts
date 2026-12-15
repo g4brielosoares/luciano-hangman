@@ -9,8 +9,8 @@ const EVENTS: GameEvent[] = [
   { type: 'letter-repeated', letter: 'Z' },
   { type: 'hint-used', letter: 'B', positions: [0] },
   { type: 'hint-unavailable' },
-  { type: 'round-won', streak: 1, newRecord: false, hintRewardCents: 42 },
-  { type: 'round-lost', word: 'CASA', hintRewardCents: 23 },
+  { type: 'round-won', streak: 1, newRecord: false, hintsEarned: 0 },
+  { type: 'round-lost', word: 'CASA', hintsEarned: 0 },
 ];
 
 describe('som de cada evento', () => {
@@ -38,10 +38,7 @@ describe('som de cada evento', () => {
   });
 
   it('novo recorde tem fanfarra própria', () => {
-    const cues = soundsFor(
-      { type: 'round-won', streak: 3, newRecord: true, hintRewardCents: 42 },
-      0,
-    );
+    const cues = soundsFor({ type: 'round-won', streak: 3, newRecord: true, hintsEarned: 0 }, 0);
     expect(cues[0]?.preset).toBe(SFX.record);
   });
 });

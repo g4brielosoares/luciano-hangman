@@ -10,7 +10,7 @@
   import Kbd from '../ui/Kbd.svelte';
   import LetterTile from '../ui/LetterTile.svelte';
   import Logo from '../ui/Logo.svelte';
-  import Meter from '../ui/Meter.svelte';
+  import Hearts from '../ui/Hearts.svelte';
   import OptionGroup from '../ui/OptionGroup.svelte';
   import Panel from '../ui/Panel.svelte';
   import Stat from '../ui/Stat.svelte';
@@ -126,18 +126,17 @@
   </section>
 
   <section>
-    <h2>Medidores e números</h2>
+    <h2>Vidas e números</h2>
     <div class="meters">
-      <Meter total={9} value={5} label={t.game.attemptsLeft} />
-      <Meter total={7} value={1} tone="danger" urgent label={t.game.attemptsLeft} />
-      <Meter total={1} value={0.42} tone="highlight" label={t.game.hintProgress(42)} />
+      <Hearts total={9} value={5} label={t.game.lives(5, 9)} />
+      <Hearts total={7} value={1} label={t.game.lives(1, 7)} />
     </div>
     <div class="row">
       <Stat icon="flame" label={t.game.streak} value={3} />
       <Stat icon="trophy" label={t.game.best} value={15} />
       <Stat icon="hint" label={t.game.hints} value={1} />
       <Badge icon="trophy">{t.result.newRecord}</Badge>
-      <Badge tone="primary">{t.result.hintReward('0,42')}</Badge>
+      <Badge tone="primary">{t.result.hintsEarned(1)}</Badge>
       <Badge tone="danger">{t.result.lost}</Badge>
     </div>
   </section>

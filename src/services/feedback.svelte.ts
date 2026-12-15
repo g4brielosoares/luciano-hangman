@@ -24,7 +24,8 @@ class Feedback {
       const pattern = vibrationFor(event);
       if (pattern) vibrate(pattern);
 
-      if (event.type === 'letter-missed') this.shake++;
+      // O erro final não treme a tela: na derrota só o boneco balança.
+      if (event.type === 'letter-missed' && event.attemptsLeft > 0) this.shake++;
       if (event.type === 'letter-repeated') {
         this.wiggle = { letter: event.letter, count: this.wiggle.count + 1 };
       }

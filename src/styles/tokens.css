@@ -18,6 +18,13 @@
   --gold: #ffc93c;
   --gold-soft: #fff1c7;
   --paper: #fff;
+  --gray-300: #c9d3cd;
+  --gray-500: #94a39a;
+  --wood-200: #f0c993;
+  --wood-400: #cf8f4f;
+  --wood-600: #8f5a2b;
+  --rope: #e3c27f;
+  --rope-dark: #a98243;
 
   /* ── Cores semânticas ───────────────────────────────────────────────── */
   --color-bg: var(--green-50);
@@ -34,6 +41,9 @@
   --color-highlight: var(--gold);
   --color-highlight-soft: var(--gold-soft);
   --color-backdrop: rgb(13 38 24 / 45%);
+  --color-life: var(--danger);
+  --color-life-lost: var(--gray-300);
+  --color-life-lost-edge: var(--gray-500);
 
   /* ── Tipografia ─────────────────────────────────────────────────────── */
   --font-sans: 'Rubik Variable', system-ui, 'Segoe UI', sans-serif;
@@ -145,6 +155,7 @@
 
   /* ── Layout ─────────────────────────────────────────────────────────── */
   --content-max: 72rem;
+  --board-max: 40rem;
   --measure: 34rem;
 }
 

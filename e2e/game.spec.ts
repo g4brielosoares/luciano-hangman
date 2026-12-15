@@ -55,7 +55,7 @@ test('partida completa só com toques/cliques', async ({ page }) => {
   const wrong = [...'ZYXWQKJ'].find((letter) => !word.includes(letter)) as string;
   await keyboard.getByRole('button', { name: wrong, exact: true }).click();
   await expect(keyboard.getByRole('button', { name: `${wrong}, errada` })).toBeVisible();
-  await expect(page.getByRole('meter', { name: 'Tentativas' })).toHaveAttribute(
+  await expect(page.getByRole('meter', { name: 'Vidas: 6 de 7' })).toHaveAttribute(
     'aria-valuenow',
     '6',
   );

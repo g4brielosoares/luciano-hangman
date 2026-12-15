@@ -94,7 +94,7 @@ describe('fim de rodada', () => {
       type: 'round-won',
       streak: 3,
       newRecord: true,
-      hintRewardCents: 42,
+      hintsEarned: 0,
     });
     expect(session).toMatchObject({ streak: 3, best: 3, hintCents: 242 });
   });
@@ -107,8 +107,15 @@ describe('fim de rodada', () => {
 
   it('derrota: streak zerado, recorde mantido e +0,23 dica', () => {
     const { session, events } = run(newSession('hard', 'casa', 4, 6), 'BDEFGHI');
-    expect(events.at(-1)).toEqual({ type: 'round-lost', word: 'CASA', hintRewardCents: 23 });
+    expect(events.at(-1)).toEqual({ type: 'round-lost', word: 'CASA', hintsEarned: 0 });
     expect(session).toMatchObject({ streak: 0, best: 6, hintCents: 23 });
+  });
+
+  it('avisa quando a recompensa completa uma dica inteira', () => {
+    const almost = { ...newSession('easy', 'casa'), hintCents: 80 };
+    const { session, events } = run(almost, 'CAS');
+    expect(events.at(-1)).toMatchObject({ type: 'round-won', hintsEarned: 1 });
+    expect(session.hintCents).toBe(122);
   });
 
   it('só ganha dica com saldo menor que 5 (original: if (dicas < 5))', () => {

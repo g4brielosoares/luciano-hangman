@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Session } from '../../domain/types';
   import { i18n } from '../../i18n/i18n.svelte';
+  import Hearts from '../../ui/Hearts.svelte';
   import IconButton from '../../ui/IconButton.svelte';
-  import Meter from '../../ui/Meter.svelte';
   import Stat from '../../ui/Stat.svelte';
 
   interface Props {
@@ -13,66 +13,65 @@
   }
 
   let { session, hints, attemptsLeft, onpause }: Props = $props();
-
-  /** Parte fracionária do saldo de dicas: progresso até a próxima. */
-  const hintProgress = $derived((session.hintCents % 100) / 100);
+  const total = $derived(session.round.attempts);
 </script>
 
 <div class="hud">
-  <IconButton icon="pause" label={i18n.t.game.pause} onclick={onpause} aria-keyshortcuts="Escape" />
+  <div class="pause">
+    <IconButton
+      icon="pause"
+      label={i18n.t.game.pause}
+      onclick={onpause}
+      aria-keyshortcuts="Escape"
+    />
+  </div>
+  <div class="lives">
+    <Hearts {total} value={attemptsLeft} label={i18n.t.game.lives(attemptsLeft, total)} />
+  </div>
   <div class="stats">
     <Stat icon="flame" label={i18n.t.game.streak} value={session.streak} />
     <Stat icon="trophy" label={i18n.t.game.best} value={session.best} />
-    <div class="hints">
-      <Stat icon="hint" label={i18n.t.game.hints} value={hints} />
-      <Meter
-        total={1}
-        value={hintProgress}
-        tone="highlight"
-        label={i18n.t.game.hintProgress(Math.round(hintProgress * 100))}
-      />
-    </div>
+    <Stat icon="hint" label={i18n.t.game.hints} value={hints} />
   </div>
-</div>
-<div class="lives">
-  <span class="lives-label">{i18n.t.game.attemptsLeft}</span>
-  <Meter
-    total={session.round.attempts}
-    value={attemptsLeft}
-    tone={attemptsLeft <= 2 ? 'danger' : 'primary'}
-    urgent={attemptsLeft === 1}
-    label={i18n.t.game.attemptsLeft}
-  />
 </div>
 
 <style>
+  /* Estreito: pausa e números em cima, vidas embaixo. Largo: tudo numa linha. */
   .hud {
-    display: flex;
-    gap: var(--space-4);
+    display: grid;
+    grid-template-areas:
+      'pause stats'
+      'lives lives';
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3) var(--space-4);
     align-items: center;
-    justify-content: space-between;
+  }
+
+  .pause {
+    grid-area: pause;
+  }
+
+  .lives {
+    --heart-size: var(--space-6);
+
+    grid-area: lives;
   }
 
   .stats {
     display: flex;
+    grid-area: stats;
     gap: var(--space-5);
-    align-items: flex-start;
+    justify-content: flex-end;
   }
 
-  .hints {
-    display: grid;
-    gap: var(--space-1);
-  }
+  @media (width >= 48rem) {
+    .hud {
+      grid-template-areas: 'pause lives stats';
+      grid-template-columns: 1fr auto 1fr;
+    }
 
-  .lives {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-3);
-    align-items: center;
-  }
-
-  .lives-label {
-    font-size: var(--text-sm);
-    font-weight: var(--weight-extrabold);
+    .lives {
+      --heart-size: var(--space-8);
+    }
   }
 </style>

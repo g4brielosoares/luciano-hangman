@@ -8,35 +8,115 @@
 
   let { attemptsLeft }: Props = $props();
 
-  // As 9 partes na ordem em que aparecem, iguais ao ASCII do jogo original.
-  const PARTS = [
-    'M20 206H100M40 206V20', // poste
-    'M40 20H132M40 58 78 20', // viga
-    'M132 20V48', // corda
-    'M132 48a20 20 0 1 1 0 40a20 20 0 1 1 0-40', // cabeça
-    'M132 88V146', // tronco
-    'M132 104l30 28', // braço direito
-    'M132 104l-30 28', // braço esquerdo
-    'M132 146l24 42', // perna direita
-    'M132 146l-24 42', // perna esquerda
-  ];
+  /** Ordem em que as 9 partes aparecem, um erro por vez. */
+  const ORDER = ['base', 'post', 'beam', 'brace', 'rope', 'head', 'body', 'arms', 'legs'] as const;
+  type Part = (typeof ORDER)[number];
 
-  const visibleParts = $derived(MAX_ATTEMPTS - attemptsLeft);
-  const headVisible = $derived(visibleParts >= 4);
+  interface Plank {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    /** Veios da madeira. */
+    grain: string;
+    nails: readonly (readonly [number, number])[];
+  }
+
+  // Coordenadas no viewBox 220×220. A trave diagonal é desenhada na horizontal e girada.
+  const PLANKS = {
+    post: { x: 36, y: 16, w: 14, h: 186, grain: 'M41 40v70M45 130v52', nails: [[43, 190]] },
+    base: {
+      x: 14,
+      y: 198,
+      w: 128,
+      h: 14,
+      grain: 'M26 203h44M82 207h48',
+      nails: [
+        [23, 205],
+        [133, 205],
+      ],
+    },
+    beam: {
+      x: 28,
+      y: 14,
+      w: 124,
+      h: 13,
+      grain: 'M60 18h50M90 23h46',
+      nails: [
+        [43, 20.5],
+        [144, 20.5],
+      ],
+    },
+    brace: {
+      x: -34,
+      y: -5.5,
+      w: 68,
+      h: 11,
+      grain: 'M-22 -1h34',
+      nails: [
+        [-27, 0],
+        [27, 0],
+      ],
+    },
+  } satisfies Record<string, Plank>;
+
+  // Boneco de palito: cada traço é desenhado do começo ao fim quando aparece.
+  const STROKES = {
+    head: ['M132 60a15 15 0 1 1 0 30a15 15 0 1 1 0-30'],
+    body: ['M132 90v52'],
+    arms: ['M132 102l-22 22', 'M132 102l22 22'],
+    legs: ['M132 142l-18 38', 'M132 142l18 38'],
+  } as const;
+
+  const shown = $derived(MAX_ATTEMPTS - attemptsLeft);
+  const visible = (part: Part) => ORDER.indexOf(part) < shown;
   const dead = $derived(attemptsLeft <= 0);
 </script>
 
-<svg class="figure" viewBox="0 0 220 220" aria-hidden="true" data-dead={dead}>
-  {#each PARTS as d, i (i)}
-    <path {d} pathLength="1" class="part" data-visible={i < visibleParts} />
+{#snippet plank(p: Plank, show: boolean, transform?: string)}
+  <g class="piece" data-visible={show}>
+    <g {transform}>
+      <rect class="wood" x={p.x} y={p.y} width={p.w} height={p.h} rx="2.5" />
+      <path class="grain" d={p.grain} />
+      {#each p.nails as [cx, cy], i (i)}
+        <circle class="nail" {cx} {cy} r="2.6" />
+      {/each}
+    </g>
+  </g>
+{/snippet}
+
+{#snippet stroke(part: keyof typeof STROKES)}
+  {#each STROKES[part] as d, i (i)}
+    <path {d} pathLength="1" class="line" data-visible={visible(part)} />
   {/each}
-  {#if headVisible}
-    {#if dead}
-      <path class="face" d="M122 62l6 6M128 62l-6 6M136 62l6 6M142 62l-6 6" />
-    {:else}
-      <path class="face" d="M125 66h.01M139 66h.01" />
+{/snippet}
+
+<svg class="figure" viewBox="0 0 220 220" aria-hidden="true">
+  <!-- Estrutura: a ordem dos elementos é a de sobreposição, não a de aparição. -->
+  {@render plank(PLANKS.post, visible('post'))}
+  {@render plank(PLANKS.base, visible('base'))}
+  {@render plank(PLANKS.beam, visible('beam'))}
+  {@render plank(PLANKS.brace, visible('brace'), 'translate(70 50) rotate(-45)')}
+
+  <!-- Só a corda e o boneco balançam na derrota. -->
+  <g class="hanged" data-dead={dead}>
+    <g class="rope" data-visible={visible('rope')}>
+      <path class="rope-core" d="M132 27v34" />
+      <path class="rope-twist" d="M132 27v34" />
+      <rect class="knot" x="127" y="53" width="10" height="8" rx="3" />
+    </g>
+    {@render stroke('head')}
+    {@render stroke('body')}
+    {@render stroke('arms')}
+    {@render stroke('legs')}
+    {#if visible('head')}
+      {#if dead}
+        <path class="face" d="M123 71l5 5M128 71l-5 5M136 71l5 5M141 71l-5 5" />
+      {:else}
+        <path class="face" d="M126 74h.01M138 74h.01" />
+      {/if}
     {/if}
-  {/if}
+  </g>
 </svg>
 
 <style>
@@ -47,42 +127,127 @@
     filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300));
   }
 
-  .part,
+  /* ── Madeira ─────────────────────────────────────────────────────────── */
+  .wood {
+    fill: var(--wood-400);
+    stroke: var(--color-border);
+    stroke-width: 3;
+  }
+
+  .grain {
+    fill: none;
+    stroke: var(--wood-600);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .nail {
+    fill: var(--gray-300);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+  }
+
+  /* Cada tábua cai no lugar e os pregos entram logo depois. */
+  .piece {
+    opacity: 0;
+    transform: translateY(-14px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-base) var(--ease-bounce);
+  }
+
+  .piece .nail {
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--dur-fast) var(--ease-bounce) var(--dur-base);
+  }
+
+  .piece[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .piece[data-visible='true'] .nail {
+    transform: none;
+  }
+
+  /* ── Corda ───────────────────────────────────────────────────────────── */
+  .rope {
+    transform: scaleY(0);
+    transform-box: fill-box;
+    transform-origin: top;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .rope[data-visible='true'] {
+    transform: none;
+  }
+
+  .rope-core,
+  .rope-twist {
+    fill: none;
+    stroke-width: 6;
+  }
+
+  .rope-core {
+    stroke: var(--rope);
+  }
+
+  .rope-twist {
+    stroke: var(--rope-dark);
+    stroke-dasharray: 2 3;
+  }
+
+  .knot {
+    fill: var(--rope-dark);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+  }
+
+  /* ── Boneco ──────────────────────────────────────────────────────────── */
+  .line,
   .face {
     fill: none;
-    stroke: var(--ink);
+    stroke: var(--color-border);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .part {
-    stroke-width: 8;
+  .line {
+    stroke-width: 6;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
   }
 
-  .part[data-visible='true'] {
+  .line[data-visible='true'] {
     stroke-dashoffset: 0;
   }
 
   .face {
-    stroke-width: 5;
+    stroke-width: 3.5;
   }
 
-  [data-dead='true'] {
+  /* Derrota: o boneco balança preso na viga; a estrutura fica parada. */
+  .hanged[data-dead='true'] {
+    transform-box: view-box;
+    transform-origin: 132px 27px;
     animation: sway var(--dur-sway) var(--ease-in-out) infinite;
-    transform-origin: 60% 10%;
   }
 
   @keyframes sway {
-    50% {
-      transform: rotate(2deg);
+    25% {
+      transform: rotate(4deg);
+    }
+
+    75% {
+      transform: rotate(-4deg);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-dead='true'] {
+    .hanged[data-dead='true'] {
       animation: none;
     }
   }

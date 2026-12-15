@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { Session } from '../../domain/types';
-  import { formatHintCents } from '../../i18n/format';
   import { i18n } from '../../i18n/i18n.svelte';
   import Badge from '../../ui/Badge.svelte';
   import Button from '../../ui/Button.svelte';
@@ -34,10 +33,8 @@
       <Badge tone={won ? 'primary' : 'danger'} icon="flame">
         {i18n.t.result.streak(session.streak)}
       </Badge>
-      {#if outcome.hintRewardCents > 0}
-        <Badge tone="primary" icon="hint">
-          {i18n.t.result.hintReward(formatHintCents(i18n.locale, outcome.hintRewardCents))}
-        </Badge>
+      {#if outcome.hintsEarned > 0}
+        <Badge tone="highlight" icon="hint">{i18n.t.result.hintsEarned(outcome.hintsEarned)}</Badge>
       {/if}
     </div>
   </div>

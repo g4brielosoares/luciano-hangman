@@ -191,15 +191,16 @@
 {/if}
 
 <style>
+  /* Forca, palavra e teclado numa coluna no centro da tela. */
   .board {
     display: grid;
-    gap: var(--space-4);
-    align-content: start;
+    gap: var(--space-5);
+    align-content: center;
+    justify-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--board-max);
+    margin-inline: auto;
     transition: filter var(--dur-slow) var(--ease-out);
-  }
-
-  .figure {
-    block-size: clamp(9rem, 32dvh, 20rem);
   }
 
   /* Derrota: o tabuleiro perde cor. */
@@ -207,23 +208,33 @@
     filter: saturate(0.35);
   }
 
+  .figure {
+    block-size: clamp(9rem, 30dvh, 18rem);
+    aspect-ratio: 1;
+  }
+
   .play {
     display: grid;
     gap: var(--space-4);
-    align-content: start;
+    inline-size: 100%;
     container-type: inline-size;
   }
 
-  /* Telas largas ou deitadas: boneco à esquerda, palavra e teclado à direita. */
-  @media (width >= 56rem), (orientation: landscape) and (height < 32rem) {
+  /* Celular deitado: falta altura, então o boneco vai para o lado. */
+  @media (orientation: landscape) and (height < 32rem) {
     .board {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: var(--space-8);
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-6);
       align-items: center;
+      max-inline-size: var(--content-max);
     }
 
     .figure {
-      block-size: clamp(12rem, 55dvh, 26rem);
+      block-size: clamp(8rem, 55dvh, 16rem);
+    }
+
+    .play {
+      gap: var(--space-2);
     }
   }
 </style>

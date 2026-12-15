@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { en } from './en';
-import { formatHintCents, plural } from './format';
+import { plural } from './format';
 import { detectLocale, isLocale } from './locale';
 import { ptBR } from './pt-BR';
 
@@ -49,11 +49,6 @@ describe('idioma', () => {
 });
 
 describe('formatação', () => {
-  it('usa o separador decimal do idioma', () => {
-    expect(formatHintCents('pt-BR', 42)).toBe('0,42');
-    expect(formatHintCents('en', 142)).toBe('1.42');
-  });
-
   it('plural simples', () => {
     expect(plural(1, 'dica', 'dicas')).toBe('dica');
     expect(plural(0, 'dica', 'dicas')).toBe('dicas');
