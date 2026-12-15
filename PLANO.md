@@ -402,7 +402,7 @@ TÍTULO ──Jogar──▶ NOVO JOGO ──Começar──▶ JOGO ──fim da
 ```
 
 - **Título:** logo, "PRESSIONE START" piscando, maior recorde, botões **Jogar**, **Como jogar** e **Opções**. Se houver uma rodada salva, **Continuar** aparece como primeiro botão. Enter = primeiro botão.
-- **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, só com a dificuldade (cartões com tentativas, dicas e recorde de cada nível). O idioma das palavras é o da interface e só muda nas Opções. A última dificuldade vem pré-selecionada, então quem volta joga com um Enter.
+- **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, só com a dificuldade: cada cartão mostra vidas (coração), dicas (lâmpada) e recorde (troféu) do nível, com os mesmos ícones do jogo. O idioma das palavras é o da interface e só muda nas Opções. A última dificuldade vem pré-selecionada, então quem volta joga com um Enter.
 - **Jogo:** HUD (pausa, vidas em corações, sequência, recorde e dicas) e, centralizados na vertical, boneco, palavra, letras erradas e teclado virtual com o botão de dica. Em telas largas ou deitadas, o boneco fica à esquerda e a palavra e o teclado à direita.
 - **Resultado** (diálogo): VOCÊ GANHOU! / VOCÊ PERDEU!, a palavra completa, streak atualizado, faixa "NOVO RECORDE!", e "+1 dica" quando a recompensa completou uma dica inteira. **Próxima palavra** (Enter) / **Menu** (Esc).
 - **Pausa** (diálogo): Continuar / Opções / Desistir, todos no mesmo botão 3D (Desistir em vermelho). Desistir pede confirmação, conta como derrota e zera o streak.
@@ -477,6 +477,7 @@ Componentes genéricos, sem regra de jogo, reutilizados em todas as telas:
 | `Panel` | Superfície com borda, sombra dura e textura (`dots` / `grain` / `crt`) |
 | `OptionGroup` + `OptionCard` | Grupo de rádio acessível, navegável por setas |
 | `Hearts` | Vidas em corações; os perdidos aparecem partidos e cinzas |
+| `IconCount` | Ícone + número, com o texto completo para leitores de tela (cartões de dificuldade) |
 | `Stat` | Ícone + rótulo + valor, com contagem animada |
 | `Badge` | Selos como "NOVO RECORDE" |
 | `Dialog` | Modal com foco preso, Esc fecha e devolve o foco |

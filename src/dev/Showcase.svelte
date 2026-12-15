@@ -6,6 +6,7 @@
   import Button from '../ui/Button.svelte';
   import Dialog from '../ui/Dialog.svelte';
   import IconButton from '../ui/IconButton.svelte';
+  import IconCount from '../ui/IconCount.svelte';
   import KeyCap from '../ui/KeyCap.svelte';
   import Kbd from '../ui/Kbd.svelte';
   import LetterTile from '../ui/LetterTile.svelte';
@@ -148,23 +149,15 @@
       name="difficulty"
       bind:value={difficulty}
       options={[
-        {
-          value: 'easy',
-          title: t.setup.difficulties.easy,
-          detail: `${t.setup.attempts(9)}, ${t.setup.hints(2)}`,
-        },
-        {
-          value: 'medium',
-          title: t.setup.difficulties.medium,
-          detail: `${t.setup.attempts(8)}, ${t.setup.hints(1)}`,
-        },
-        {
-          value: 'hard',
-          title: t.setup.difficulties.hard,
-          detail: `${t.setup.attempts(7)}, ${t.setup.hints(0)}`,
-        },
+        { value: 'easy', title: t.setup.difficulties.easy },
+        { value: 'medium', title: t.setup.difficulties.medium },
+        { value: 'hard', title: t.setup.difficulties.hard },
       ]}
-    />
+    >
+      {#snippet extra()}
+        <IconCount icon="heart" value={9} label={t.setup.attempts(9)} />
+      {/snippet}
+    </OptionGroup>
   </section>
 
   <section>

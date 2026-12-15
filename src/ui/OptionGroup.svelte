@@ -8,7 +8,7 @@
     name: string;
     options: readonly Option<T>[];
     value: T;
-    /** Conteúdo extra no cartão (ex.: recorde da dificuldade). */
+    /** Conteúdo extra no cartão (ex.: vidas, dicas e recorde da dificuldade). */
     extra?: Snippet<[Option<T>]> | undefined;
   }
 
@@ -30,7 +30,6 @@
           onchange={() => feedback.ui('navigate')}
         />
         <span class="title">{option.title}</span>
-        {#if option.detail}<span class="detail">{option.detail}</span>{/if}
         {#if extra}{@render extra(option)}{/if}
       </label>
     {/each}
@@ -82,14 +81,5 @@
     font-size: var(--text-lg);
     font-weight: var(--weight-black);
     line-height: var(--leading-snug);
-  }
-
-  .detail {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  .option:has(input:checked) .detail {
-    color: var(--color-text);
   }
 </style>

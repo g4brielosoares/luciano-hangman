@@ -10,6 +10,7 @@
   import { records } from '../../stores/records.svelte';
   import { settings } from '../../stores/settings.svelte';
   import Button from '../../ui/Button.svelte';
+  import IconCount from '../../ui/IconCount.svelte';
   import OptionGroup from '../../ui/OptionGroup.svelte';
   import Panel from '../../ui/Panel.svelte';
   import Screen from '../../ui/Screen.svelte';
@@ -24,7 +25,6 @@
     DIFFICULTY_IDS.map((id) => ({
       value: id,
       title: t.difficulties[id],
-      detail: `${t.attempts(DIFFICULTIES[id].attempts)}, ${t.hints(DIFFICULTIES[id].hints)}`,
     })),
   );
 
@@ -73,9 +73,15 @@
         options={difficultyOptions}
         bind:value={difficulty}
       >
+        <!-- Vidas, dicas e recorde de cada nível, com os mesmos ícones do jogo. -->
         {#snippet extra(option)}
+          {@const { attempts, hints } = DIFFICULTIES[option.value]}
           {@const best = records.get(option.value).best}
-          {#if best > 0}<span class="record">{t.record(best)}</span>{/if}
+          <span class="counts">
+            <IconCount icon="heart" value={attempts} label={t.attempts(attempts)} />
+            <IconCount icon="hint" value={hints} label={t.hints(hints)} />
+            <IconCount icon="trophy" value={best} label={t.record(best)} />
+          </span>
         {/snippet}
       </OptionGroup>
     </Panel>
@@ -101,8 +107,10 @@
     font-size: var(--text-3xl);
   }
 
-  .record {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-extrabold);
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-block-start: var(--space-1);
   }
 </style>
