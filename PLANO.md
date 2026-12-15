@@ -189,12 +189,7 @@ public/_headers                 # cache longo para os arquivos com hash do Vite
 }
 ```
 
-Deploy **manual**, feito por você ao fim do desenvolvimento:
-
-```sh
-npx wrangler login   # só na primeira vez
-npm run deploy       # build + publicação
-```
+Deploy feito **por você, pelo painel da Cloudflare**, ao fim do desenvolvimento: *Workers & Pages → Import a repository*, com build `npm run build` e deploy `npx wrangler deploy`. O projeto não tem script de deploy.
 
 - Não há código de servidor: a Cloudflare só entrega os arquivos de `dist/`.
 - `public/_headers` marca `/assets/*` como `Cache-Control: public, max-age=31536000, immutable`. São os arquivos com hash no nome, que mudam de nome a cada versão.
@@ -583,7 +578,7 @@ Cada fase termina com algo que funciona e com critérios de aceite verificáveis
 
 ### Fase 0: Fundação
 - Projeto Vite + Svelte 5 + TS estrito, ESLint, Prettier, Stylelint, Vitest e Playwright configurados.
-- Scripts `dev`, `build`, `check`, `lint`, `test`, `test:e2e`, `deploy`.
+- Scripts `dev`, `build`, `check`, `lint`, `test`, `test:e2e` (sem script de deploy: ele é feito pelo painel da Cloudflare).
 - Repositório git local, `wrangler.jsonc`, workflow de verificação do GitHub Actions e README.
 
 **Aceite:** `check`, `lint`, `test`, `build` e `test:e2e` passam localmente; `wrangler deploy --dry-run` valida a configuração.
@@ -637,4 +632,4 @@ Aprovadas em 15/12/2026.
 2. **Rodada salva e retomada.** Na web, fechar a aba é a saída normal, e recarregar antes de perder protegeria o streak. A rodada em andamento é salva a cada jogada e **retomada** ao reabrir. **Desistir** pelo menu conta como derrota, com confirmação.
 3. **Acentos restaurados na lista PT** (`árvore`, `avião`, `maçã`). A comparação ignora acento, então a dificuldade não muda e a palavra revelada sai escrita certo.
 4. **Título HANGMAN e interface com i18n.** A interface tem PT-BR e EN, começa no idioma do navegador e pode ser trocada em Opções ([§10.3](#103-internacionalização-i18n)). O idioma das palavras continua sendo escolhido à parte.
-5. **Deploy na Cloudflare**, como Worker só com arquivos estáticos, publicado manualmente com `npm run deploy` ao fim do desenvolvimento. Repositório só local por enquanto ([§4.4](#44-deploy-cloudflare)).
+5. **Deploy na Cloudflare**, como Worker só com arquivos estáticos, publicado por você pelo painel da Cloudflare ao fim do desenvolvimento. Repositório só local por enquanto ([§4.4](#44-deploy-cloudflare)).

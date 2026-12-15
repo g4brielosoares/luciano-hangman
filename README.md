@@ -31,7 +31,6 @@ npm run dev
 | `npm test`         | Testes de unidade (Vitest)                                 |
 | `npm run test:e2e` | Testes ponta a ponta no build (rode `npm run build` antes) |
 | `npm run cf:dev`   | Roda o build no ambiente local da Cloudflare               |
-| `npm run deploy`   | Build + publicação manual na Cloudflare                    |
 
 ## Regras do projeto
 
@@ -41,11 +40,11 @@ npm run dev
 
 ## Deploy
 
-Manual, pela Cloudflare (Worker que só serve os arquivos estáticos de `dist/`):
+Feito pelo painel da Cloudflare (_Workers & Pages → Create → Import a repository_), com:
 
-```sh
-npx wrangler login   # só na primeira vez
-npm run deploy       # build + publicação
-```
+| Campo          | Valor                 |
+| -------------- | --------------------- |
+| Build command  | `npm run build`       |
+| Deploy command | `npx wrangler deploy` |
 
-O GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build; ele não publica nada.
+O [wrangler.jsonc](wrangler.jsonc) diz à Cloudflare para servir só os arquivos estáticos de `dist/`, sem código de servidor. O projeto não tem script de deploy, e o GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build.
