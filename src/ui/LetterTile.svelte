@@ -50,10 +50,12 @@
     animation-delay: calc(var(--i) * 60ms);
   }
 
+  /* Letra escondida: um buraco do tamanho do bloco, que encaixa a letra ao ser revelada. */
   [data-state='hidden'] {
     background-color: var(--color-surface-sunken);
-    border-block-end: var(--border-thick);
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    border: var(--border-thick);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-hole-sm);
   }
 
   [data-state='hinted'] .face {
