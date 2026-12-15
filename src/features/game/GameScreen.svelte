@@ -191,15 +191,11 @@
 {/if}
 
 <style>
-  /* Forca, palavra e teclado numa coluna no centro da tela. */
+  /* O tabuleiro fica no centro vertical do espaço que sobra abaixo do HUD. */
   .board {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     align-content: center;
-    justify-items: center;
-    inline-size: 100%;
-    max-inline-size: var(--board-max);
-    margin-inline: auto;
     transition: filter var(--dur-slow) var(--ease-out);
   }
 
@@ -209,30 +205,31 @@
   }
 
   .figure {
-    block-size: clamp(9rem, 30dvh, 18rem);
-    aspect-ratio: 1;
+    block-size: clamp(9rem, 32dvh, 20rem);
   }
 
   .play {
     display: grid;
     gap: var(--space-4);
-    inline-size: 100%;
+    align-content: start;
     container-type: inline-size;
   }
 
-  /* Celular deitado: falta altura, então o boneco vai para o lado. */
-  @media (orientation: landscape) and (height < 32rem) {
+  /* Telas largas ou deitadas: boneco à esquerda, palavra e teclado à direita. */
+  @media (width >= 56rem), (orientation: landscape) and (height < 32rem) {
     .board {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-6);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--space-8);
       align-items: center;
-      max-inline-size: var(--content-max);
     }
 
     .figure {
-      block-size: clamp(8rem, 55dvh, 16rem);
+      block-size: clamp(12rem, 55dvh, 26rem);
     }
+  }
 
+  /* Celular deitado: pouca altura, então menos espaço entre palavra e teclado. */
+  @media (orientation: landscape) and (height < 32rem) {
     .play {
       gap: var(--space-2);
     }

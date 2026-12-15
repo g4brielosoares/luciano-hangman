@@ -9,7 +9,8 @@
   let { attemptsLeft }: Props = $props();
 
   /** Ordem em que as 9 partes aparecem, um erro por vez. */
-  const ORDER = ['base', 'post', 'beam', 'brace', 'rope', 'head', 'body', 'arms', 'legs'] as const;
+  // A viga e a diagonal entram juntas (a diagonal logo depois, como se fosse pregada em seguida).
+  const ORDER = ['base', 'post', 'beam', 'rope', 'head', 'body', 'armR', 'armL', 'legs'] as const;
   type Part = (typeof ORDER)[number];
 
   interface Plank {
@@ -64,7 +65,8 @@
   const STROKES = {
     head: ['M132 60a15 15 0 1 1 0 30a15 15 0 1 1 0-30'],
     body: ['M132 90v52'],
-    arms: ['M132 102l-22 22', 'M132 102l22 22'],
+    armR: ['M132 102l22 22'],
+    armL: ['M132 102l-22 22'],
     legs: ['M132 142l-18 38', 'M132 142l18 38'],
   } as const;
 
@@ -73,8 +75,8 @@
   const dead = $derived(attemptsLeft <= 0);
 </script>
 
-{#snippet plank(p: Plank, show: boolean, transform?: string)}
-  <g class="piece" data-visible={show}>
+{#snippet plank(p: Plank, show: boolean, transform?: string, late = false)}
+  <g class="piece" data-visible={show} data-late={late}>
     <g {transform}>
       <rect class="wood" x={p.x} y={p.y} width={p.w} height={p.h} rx="2.5" />
       <path class="grain" d={p.grain} />
@@ -96,7 +98,7 @@
   {@render plank(PLANKS.post, visible('post'))}
   {@render plank(PLANKS.base, visible('base'))}
   {@render plank(PLANKS.beam, visible('beam'))}
-  {@render plank(PLANKS.brace, visible('brace'), 'translate(70 50) rotate(-45)')}
+  {@render plank(PLANKS.brace, visible('beam'), 'translate(70 50) rotate(-45)', true)}
 
   <!-- Só a corda e o boneco balançam na derrota. -->
   <g class="hanged" data-dead={dead}>
@@ -107,7 +109,8 @@
     </g>
     {@render stroke('head')}
     {@render stroke('body')}
-    {@render stroke('arms')}
+    {@render stroke('armR')}
+    {@render stroke('armL')}
     {@render stroke('legs')}
     {#if visible('head')}
       {#if dead}
@@ -170,6 +173,15 @@
 
   .piece[data-visible='true'] .nail {
     transform: none;
+  }
+
+  /* A diagonal chega depois da viga e os pregos dela, depois dela. */
+  .piece[data-late='true'][data-visible='true'] {
+    transition-delay: var(--dur-base);
+  }
+
+  .piece[data-late='true'][data-visible='true'] .nail {
+    transition-delay: calc(var(--dur-base) * 2);
   }
 
   /* ── Corda ───────────────────────────────────────────────────────────── */

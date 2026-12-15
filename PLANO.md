@@ -342,12 +342,12 @@ SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas**, uma por 
 | 9 | vazio |
 | 8 | tábua da base |
 | 7 | + poste |
-| 6 | + viga |
-| 5 | + mão-francesa (tábua diagonal) |
-| 4 | + corda |
-| 3 | + cabeça |
-| 2 | + tronco |
-| 1 | + braços |
+| 6 | + viga e mão-francesa (tábua diagonal), pregadas em sequência |
+| 5 | + corda |
+| 4 | + cabeça |
+| 3 | + tronco |
+| 2 | + braço direito |
+| 1 | + braço esquerdo |
 | 0 | + pernas, olhos em X |
 
 ---
@@ -401,7 +401,7 @@ TÍTULO ──Jogar──▶ NOVO JOGO ──Começar──▶ JOGO ──fim da
 
 - **Título:** logo, "PRESSIONE START" piscando, maior recorde, botões **Jogar**, **Como jogar** e **Opções**. Se houver uma rodada salva, **Continuar** aparece como primeiro botão. Enter = primeiro botão.
 - **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, com dois grupos de opção: idioma (PT-BR / EN) e dificuldade (cartões com tentativas, dicas e recorde de cada nível). As últimas escolhas vêm pré-selecionadas, então quem volta joga com um Enter.
-- **Jogo:** HUD (pausa, vidas em corações, sequência, recorde e dicas) e, numa coluna no centro da tela, boneco, palavra, letras erradas e teclado virtual com o botão de dica. No celular deitado o boneco vai para o lado.
+- **Jogo:** HUD (pausa, vidas em corações, sequência, recorde e dicas) e, centralizados na vertical, boneco, palavra, letras erradas e teclado virtual com o botão de dica. Em telas largas ou deitadas, o boneco fica à esquerda e a palavra e o teclado à direita.
 - **Resultado** (diálogo): VOCÊ GANHOU! / VOCÊ PERDEU!, a palavra completa, streak atualizado, faixa "NOVO RECORDE!", e "+1 dica" quando a recompensa completou uma dica inteira. **Próxima palavra** (Enter) / **Menu** (Esc).
 - **Pausa** (diálogo): Continuar / Opções / Desistir. Desistir pede confirmação, conta como derrota e zera o streak.
 - **Opções** (diálogo): idioma da interface (PT-BR | EN), volume e mudo. A troca de idioma é instantânea e fica salva.
