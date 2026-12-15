@@ -1,0 +1,51 @@
+# HANGMAN
+
+Jogo da forca em estilo arcade para a web. É a versão visual do [jogo original em C++ para terminal](https://github.com/g4brielosoares/Hangman), com a mesma lógica.
+
+Roda todo no navegador: sem login, sem banco de dados e sem servidor. O recorde fica salvo no `localStorage`.
+
+O plano completo (regras, arquitetura, visual, áudio e fases) está em [PLANO.md](PLANO.md).
+
+## Stack
+
+Svelte 5 + TypeScript + Vite · CSS com design tokens · Web Audio API · Vitest + Playwright · deploy na Cloudflare (Workers com arquivos estáticos).
+
+## Desenvolvimento
+
+Requer Node 22.12 ou mais recente (o CI usa a versão do `.nvmrc`).
+
+```sh
+npm install
+npx playwright install chromium   # só na primeira vez, para os testes e2e
+npm run dev
+```
+
+| Script             | O que faz                                                  |
+| ------------------ | ---------------------------------------------------------- |
+| `npm run dev`      | Servidor de desenvolvimento                                |
+| `npm run build`    | Build de produção em `dist/`                               |
+| `npm run preview`  | Serve o build localmente                                   |
+| `npm run check`    | Checagem de tipos (TS + Svelte)                            |
+| `npm run lint`     | Prettier, ESLint e Stylelint                               |
+| `npm run format`   | Corrige formatação e o que o lint souber corrigir          |
+| `npm test`         | Testes de unidade (Vitest)                                 |
+| `npm run test:e2e` | Testes ponta a ponta no build (rode `npm run build` antes) |
+| `npm run cf:dev`   | Roda o build no ambiente local da Cloudflare               |
+| `npm run deploy`   | Build + publicação manual na Cloudflare                    |
+
+## Regras do projeto
+
+- `src/domain/` é lógica pura: o ESLint bloqueia imports de Svelte, de outras camadas e de APIs do navegador.
+- Cores, espaçamentos, raios, sombras, fontes e durações só vêm de tokens (`src/styles/tokens.css`); o Stylelint bloqueia valores soltos.
+- Textos visíveis vêm do módulo i18n (a partir da Fase 2).
+
+## Deploy
+
+Manual, pela Cloudflare (Worker que só serve os arquivos estáticos de `dist/`):
+
+```sh
+npx wrangler login   # só na primeira vez
+npm run deploy       # build + publicação
+```
+
+O GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build; ele não publica nada.

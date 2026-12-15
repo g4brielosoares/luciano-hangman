@@ -1,0 +1,41 @@
+/*
+ * Design tokens: único lugar com valores literais (Stylelint impede o uso fora daqui).
+ * Paleta inicial do PLANO.md §7.1; a escala completa (tipografia, espaços, sombras,
+ * movimento e texturas) entra na Fase 2.
+ */
+:root {
+  /* Cores */
+  --green-50: #f2fcf5;
+  --green-100: #ddf8e6;
+  --green-200: #b8f0cc;
+  --green-300: #86e5a9;
+  --green-400: #54d98a;
+  --green-500: #2fbf6c;
+  --green-700: #1a7d45;
+  --ink: #0d2618;
+  --danger: #ff5c5c;
+  --gold: #ffc93c;
+  --paper: #fff;
+
+  --color-bg: var(--green-50);
+  --color-text: var(--ink);
+  --color-primary: var(--green-400);
+
+  /* Tipografia (Rubik entra na Fase 2) */
+  --font-sans: system-ui, 'Segoe UI', roboto, sans-serif;
+  --weight-bold: 700;
+  --weight-black: 900;
+  --text-md: 1rem;
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-display: clamp(3rem, 2rem + 6vw, 6rem);
+
+  /* Espaços */
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
+  /* Bordas e sombras */
+  --radius-lg: 1.25rem;
+  --shadow-hard-lg: 0 0.5rem 0 var(--ink);
+  --border-thick: 0.1875rem solid var(--ink);
+}
