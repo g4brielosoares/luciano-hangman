@@ -7,4 +7,7 @@
     "directory": "./dist",
     "not_found_handling": "single-page-application",
   },
+  // Domínio próprio: o deploy cria o registro DNS e o certificado (a zona soareso.com
+  // precisa estar na mesma conta da Cloudflare).
+  "routes": [{ "pattern": "hangman.soareso.com", "custom_domain": true }],
 }

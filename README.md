@@ -49,4 +49,4 @@ Feito pelo painel da Cloudflare (_Workers & Pages → Create → Import a reposi
 | Build command  | `npm run build`       |
 | Deploy command | `npx wrangler deploy` |
 
-O [wrangler.jsonc](wrangler.jsonc) diz à Cloudflare para servir só os arquivos estáticos de `dist/`, sem código de servidor. O projeto não tem script de deploy, e o GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build.
+O [wrangler.jsonc](wrangler.jsonc) diz à Cloudflare para servir só os arquivos estáticos de `dist/`, sem código de servidor, no domínio `hangman.soareso.com` (Custom Domain: o deploy cria o DNS e o certificado; a zona `soareso.com` precisa estar na mesma conta). O projeto não tem script de deploy, e o GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build.

@@ -194,7 +194,8 @@ tsconfig.sw.json                # tipos do service worker (WebWorker, separado d
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [{ "pattern": "hangman.soareso.com", "custom_domain": true }]
 }
 ```
 
@@ -641,7 +642,7 @@ Cada fase termina com algo que funciona e com critérios de aceite verificáveis
 - Offline coberto por teste e2e (`e2e/pwa.spec.ts`): primeira visita, sem rede, recarregar e jogar.
 - Acessibilidade: varredura axe (WCAG 2.1 A e AA) em todas as telas e diálogos (`e2e/a11y.spec.ts`), sem violações.
 - Responsividade: de 320 × 568 a 2560 × 1080, em pé e deitado, a partida cabe sem rolagem. No celular deitado bem baixo (altura < 24rem), letras e teclas ficam menores (teclas com 32 px, acima do mínimo de 24 px da WCAG) e o HUD fica numa linha. Telas de menu podem rolar um pouco em aparelhos muito baixos.
-- Domínio próprio (opcional) fica para o deploy.
+- Domínio próprio: `hangman.soareso.com`, configurado como Custom Domain no `wrangler.jsonc` (o deploy cria o DNS e o certificado). O HTML tem o endereço canônico e as tags Open Graph com esse domínio.
 
 ---
 
