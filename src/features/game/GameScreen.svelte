@@ -162,8 +162,10 @@
         <CrtScreen><HangmanFigure attemptsLeft={game.attemptsLeft} /></CrtScreen>
       </div>
       <div class="play">
-        <WordDisplay round={session.round} />
-        <WrongLetters letters={wrongLetters(session.round)} />
+        <div class="clue">
+          <WordDisplay round={session.round} />
+          <WrongLetters letters={wrongLetters(session.round)} />
+        </div>
         <VirtualKeyboard
           round={session.round}
           hints={game.hints}
@@ -189,11 +191,14 @@
 {/if}
 
 <style>
-  /* O tabuleiro fica no centro vertical do espaço que sobra abaixo do HUD. */
+  /*
+   * Coluna única (celular em pé): o boneco logo abaixo do HUD, o teclado embaixo (zona do
+   * polegar) e a palavra centralizada entre os dois, com a mesma distância para cada lado.
+   */
   .board {
     display: grid;
+    grid-template-rows: auto 1fr;
     gap: var(--space-4);
-    align-content: center;
     transition: filter var(--dur-slow) var(--ease-out);
   }
 
@@ -213,27 +218,41 @@
 
   .play {
     display: grid;
+    grid-template-rows: 1fr auto;
     gap: var(--space-4);
-    align-content: start;
     container-type: inline-size;
   }
 
-  /* Telas largas ou deitadas: boneco à esquerda, palavra e teclado à direita. */
+  .clue {
+    display: grid;
+    gap: var(--space-4);
+    align-self: center;
+  }
+
+  /* Telas largas ou deitadas: boneco à esquerda, palavra e teclado à direita, no centro vertical. */
   @media (width >= 56rem), (orientation: landscape) and (height < 32rem) {
     .board {
+      grid-template-rows: none;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       gap: var(--space-8);
+      align-content: center;
       align-items: center;
     }
 
     .stage {
       --crt-size: min(clamp(12rem, 55dvh, 26rem), 100cqi);
     }
+
+    .play {
+      grid-template-rows: none;
+      align-content: start;
+    }
   }
 
   /* Celular deitado: pouca altura, então menos espaço entre palavra e teclado. */
   @media (orientation: landscape) and (height < 32rem) {
-    .play {
+    .play,
+    .clue {
       gap: var(--space-2);
     }
   }
