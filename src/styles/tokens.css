@@ -41,6 +41,7 @@
   --color-highlight: var(--gold);
   --color-highlight-soft: var(--gold-soft);
   --color-backdrop: rgb(13 38 24 / 45%);
+  --color-tile-back: var(--green-200);
   --color-life: var(--danger);
   --color-life-lost: var(--gray-300);
   --color-life-lost-edge: var(--gray-500);
@@ -98,8 +99,6 @@
   --shadow-hard-lg: 0 var(--depth-lg) 0 var(--ink);
   --shadow-none: 0 0 0 var(--ink);
 
-  /* A sombra dura invertida: um buraco na superfície, com a borda de cima projetando para dentro. */
-  --shadow-hole-sm: inset 0 var(--depth-sm) 0 rgb(13 38 24 / 25%);
   --shadow-screen: inset 0 0.25rem 1.25rem rgb(13 38 24 / 35%);
 
   /* Recuo do desenho dentro da tela de tubo, longe dos cantos curvos. */

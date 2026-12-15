@@ -50,12 +50,13 @@
     animation-delay: calc(var(--i) * 60ms);
   }
 
-  /* Letra escondida: um buraco do tamanho do bloco, que encaixa a letra ao ser revelada. */
+  /* Letra escondida: o verso do bloco, listrado como o logo; vira para mostrar a letra. */
   [data-state='hidden'] {
-    background-color: var(--color-surface-sunken);
+    background-color: var(--color-tile-back);
+    background-image: var(--texture-gloss), var(--texture-stripes);
     border: var(--border-thick);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-hole-sm);
+    box-shadow: var(--shadow-hard-sm);
   }
 
   [data-state='hinted'] .face {
