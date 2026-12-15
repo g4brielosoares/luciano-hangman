@@ -1,0 +1,41 @@
+/*
+ * Texturas reutilizáveis. Os valores vivem em tokens.css; aqui só a aplicação.
+ */
+
+/* Fundo da página: grão de papel + retícula nas laterais, como a arte lateral de um gabinete. */
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-texture);
+  pointer-events: none;
+  content: '';
+}
+
+body::before {
+  background-image: var(--texture-dots);
+  background-size: var(--texture-dots-size);
+  mask-image: linear-gradient(to right, black, transparent 22%, transparent 78%, black);
+}
+
+body::after {
+  background-image: var(--texture-grain);
+  opacity: var(--texture-grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+/* Pontos finos no interior de painéis. */
+.texture-dots {
+  background-image: var(--texture-dots-fine);
+  background-size: var(--texture-dots-fine-size);
+}
+
+/* "Tela" CRT clara: scanlines, vinheta e reflexo. Requer position: relative no elemento. */
+.texture-crt::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background-image: var(--texture-glare), var(--texture-scanlines), var(--texture-vignette);
+  border-radius: inherit;
+}

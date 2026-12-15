@@ -1,0 +1,41 @@
+/*
+ * Superfície em relevo: a peça "gordinha" de fliperama usada por botões, teclas e
+ * cartões de opção. Definida uma vez para que todas afundem e brilhem do mesmo jeito.
+ *
+ * Personalize com --raised-fill e --raised-depth; estados por atributos padrão
+ * (:disabled, aria-pressed, aria-checked) ou data-pressed.
+ */
+.raised {
+  --raised-fill: var(--color-surface);
+  --raised-depth: var(--depth-md);
+
+  position: relative;
+  color: var(--color-text);
+  background-color: var(--raised-fill);
+  background-image: var(--texture-gloss);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  box-shadow: 0 var(--raised-depth) 0 var(--ink);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.raised:disabled,
+.raised[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  .raised:where(button, label):hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--raised-fill-hover, var(--raised-fill));
+  }
+}
+
+.raised:where(button, label):active:not(:disabled, [aria-disabled='true']),
+.raised[data-pressed='true'] {
+  transform: translateY(var(--raised-depth));
+  box-shadow: var(--shadow-none);
+}

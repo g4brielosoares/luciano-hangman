@@ -1,37 +1,31 @@
-<!-- Página provisória da Fase 0: valida build, deploy e testes. Será substituída na Fase 3. -->
-<main class="placeholder">
-  <section class="panel">
-    <h1 class="logo">HANGMAN</h1>
-    <p class="status">Em construção</p>
-  </section>
-</main>
+<script lang="ts">
+  import { i18n, syncDocumentLanguage } from '../i18n/i18n.svelte';
+  import Logo from '../ui/Logo.svelte';
+  import Panel from '../ui/Panel.svelte';
+  import Screen from '../ui/Screen.svelte';
+
+  syncDocumentLanguage();
+</script>
+
+<!-- Provisório até a Fase 3, quando entram as telas do jogo. -->
+<Screen>
+  <Panel padding="lg">
+    <div class="intro">
+      <Logo heading />
+      <p class="tagline">{i18n.t.home.tagline}</p>
+    </div>
+  </Panel>
+</Screen>
 
 <style>
-  .placeholder {
+  .intro {
     display: grid;
-    place-items: center;
-    min-height: 100dvh;
-    padding: var(--space-4);
-  }
-
-  .panel {
-    padding: var(--space-6);
+    gap: var(--space-2);
+    justify-items: center;
     text-align: center;
-    background-color: var(--color-primary);
-    border: var(--border-thick);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-hard-lg);
   }
 
-  .logo {
-    margin: 0;
-    font-size: var(--text-display);
-    font-weight: var(--weight-black);
-    letter-spacing: 0.04em;
-  }
-
-  .status {
-    margin: var(--space-2) 0 0;
+  .tagline {
     font-size: var(--text-lg);
     font-weight: var(--weight-bold);
   }

@@ -164,7 +164,8 @@ src/
 └── styles/
     ├── tokens.css              # cores, tipografia, espaços, raios, sombras, motion
     ├── base.css                # reset + estilos globais mínimos
-    └── textures.css            # texturas reutilizáveis (classes utilitárias)
+    ├── textures.css            # texturas reutilizáveis (classes utilitárias)
+    └── surfaces.css            # superfície em relevo (.raised) de botões, teclas e cartões
 ```
 
 ### 4.4 Deploy (Cloudflare)
@@ -504,7 +505,7 @@ Comportamentos reutilizáveis viram **actions** do Svelte: `use:shortcut` (atalh
 - **"HANGMAN"** é a marca e não é traduzido.
 - **O domínio não tem texto.** Ele emite eventos (`round-lost`, `hint-unavailable`…) e a interface escolhe a mensagem no idioma atual.
 - **`<html lang>`** e o título da aba acompanham o idioma, para leitores de tela pronunciarem certo.
-- **Números** com `Intl.NumberFormat` (`+0,42` em PT, `+0.42` em EN) e plurais com `Intl.PluralRules`.
+- **Números** com `Intl.NumberFormat` (`+0,42` em PT, `+0.42` em EN). Plurais com uma função simples de singular/plural: o `Intl.PluralRules` trata o zero como singular em português e geraria "0 dica".
 
 Formato dos dicionários:
 
