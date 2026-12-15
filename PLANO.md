@@ -327,7 +327,7 @@ Todas geradas por CSS/SVG inline: nenhuma imagem para baixar, nítidas em qualqu
 - **Letra errada:** a tela do boneco treme, a tecla fica vermelha e riscada, e a nova parte do boneco é "desenhada" (animação de `stroke-dashoffset`).
 - **Dica:** o bloco revelado brilha em dourado com faíscas.
 - **Letra repetida:** a tecla balança + toast "Letra já usada".
-- **Vidas:** cada erro parte um coração, que fica cinza. **Última vida:** o coração que sobra bate.
+- **Vidas:** cada erro racha um coração (as metades ficam no lugar), que fica cinza. **Última vida:** o coração que sobra bate.
 - **Vitória:** confete de quadradinhos (canvas leve) atrás do resultado. **Derrota:** só o boneco (com a corda) balança, a estrutura fica parada e a tela perde saturação.
 - **Troca de tela:** `fly` + `fade` direcionais (avançar desliza para a esquerda, voltar para a direita).
 - **`prefers-reduced-motion`:** remove tremor, confete e flips; mantém só fades curtos.
@@ -477,7 +477,7 @@ Componentes genéricos, sem regra de jogo, reutilizados em todas as telas:
 | `Panel` | Superfície com borda, sombra dura e textura (`dots` / `plain`) |
 | `CrtScreen` | Tela de TV de tubo 1:1: contorno abaulado (máscara + borda do mesmo path), scanlines, vinheta e reflexo; o desenho dentro recebe a distorção de barril de `ui/crt.ts` |
 | `OptionGroup` + `OptionCard` | Grupo de rádio acessível, navegável por setas |
-| `Hearts` | Vidas em corações; os perdidos aparecem partidos e cinzas |
+| `Hearts` | Vidas em corações; os perdidos aparecem rachados e cinzas |
 | `IconCount` | Ícone + número, com o texto completo para leitores de tela (cartões de dificuldade) |
 | `Stat` | Ícone + rótulo + valor, com contagem animada |
 | `Badge` | Selos como "NOVO RECORDE" |

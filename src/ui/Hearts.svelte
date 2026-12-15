@@ -35,8 +35,8 @@
       data-last={value === 1 && i === 0}
     >
       <path class="whole" d={WHOLE} />
-      <path class="half left" d={LEFT} />
-      <path class="half right" d={RIGHT} />
+      <path class="half" d={LEFT} />
+      <path class="half" d={RIGHT} />
       <path class="shine" d="M5.6 8.6a2.6 2.6 0 0 1 2.3-2.2" />
     </svg>
   {/each}
@@ -70,9 +70,6 @@
     opacity: 0;
     fill: var(--color-life-lost);
     stroke: var(--color-life-lost-edge);
-    transform-box: view-box;
-    transform-origin: 12px 20.5px;
-    transition: transform var(--dur-base) var(--ease-bounce);
   }
 
   .shine {
@@ -83,7 +80,7 @@
     transition: opacity var(--dur-fast) var(--ease-out);
   }
 
-  /* Vida perdida: o coração parte ao meio e perde a cor. */
+  /* Vida perdida: o coração racha e perde a cor; as metades ficam no lugar. */
   [data-lost='true'] .whole,
   [data-lost='true'] .shine {
     opacity: 0;
@@ -91,14 +88,6 @@
 
   [data-lost='true'] .half {
     opacity: 1;
-  }
-
-  [data-lost='true'] .left {
-    transform: translate(-1px, 0.5px) rotate(-9deg);
-  }
-
-  [data-lost='true'] .right {
-    transform: translate(1px, 0.5px) rotate(9deg);
   }
 
   /* Última vida: bate como um coração. */
