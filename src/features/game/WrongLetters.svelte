@@ -5,10 +5,11 @@
   let { letters }: { letters: readonly Letter[] } = $props();
 </script>
 
+<!-- Sem erros, só o aviso; o rótulo aparece junto da primeira letra errada. -->
 <div class="wrong">
-  <span class="label">{i18n.t.game.wrongLetters}</span>
   {#if letters.length > 0}
-    <ul class="list">
+    <span class="label" id="wrong-letters-label">{i18n.t.game.wrongLetters}</span>
+    <ul class="list" aria-labelledby="wrong-letters-label">
       {#each letters as letter (letter)}
         <li class="letter">{letter}</li>
       {/each}
@@ -19,13 +20,17 @@
 </div>
 
 <style>
+  /* Altura de uma linha de letras: o tabuleiro não se mexe quando surge o primeiro erro. */
   .wrong {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     align-items: center;
     justify-content: center;
-    min-block-size: var(--tap-min);
+    min-block-size: var(--space-6);
+
+    /* Compensa a sombra das letras da palavra, que ocupa parte do espaço de cima. */
+    padding-block-start: var(--depth-sm);
   }
 
   .label {

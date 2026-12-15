@@ -192,14 +192,27 @@
 
 <style>
   /*
-   * Coluna única (celular em pé): o boneco logo abaixo do HUD, o teclado embaixo (zona do
-   * polegar) e a palavra centralizada entre os dois, com a mesma distância para cada lado.
+   * Coluna única (celular em pé): todos os blocos separados pelo mesmo espaço; a tela do
+   * boneco ocupa toda a altura que sobra, sem passar da largura da coluna.
    */
   .board {
-    display: grid;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-4);
+    justify-content: space-between;
+    container-type: inline-size;
     transition: filter var(--dur-slow) var(--ease-out);
+  }
+
+  /*
+   * Marcador vazio no topo: com space-between, a altura que a tela não consegue ocupar
+   * (limitada pela largura) se divide igualmente também entre o HUD e a tela.
+   */
+  .board::before {
+    --gap-undo: calc(var(--space-4) * -1);
+
+    margin-block-end: var(--gap-undo);
+    content: '';
   }
 
   /* Derrota: o tabuleiro perde cor. */
@@ -207,45 +220,59 @@
     filter: saturate(0.35);
   }
 
-  /* A tela se ajusta à altura disponível, sem passar da largura da coluna. */
+  /* O respiro embaixo compensa a sombra dura da tela, para o espaço visível ficar igual. */
   .stage {
-    --crt-size: min(clamp(10rem, 32dvh, 20rem), 100cqi);
+    --crt-size: min(100cqi, 100cqb);
 
     display: grid;
-    justify-items: center;
-    container-type: inline-size;
+    flex: 1 1 0;
+    place-items: center;
+    min-block-size: 10rem;
+    max-block-size: calc(100cqi + var(--depth-lg));
+    padding-block-end: var(--depth-lg);
+    container-type: size;
   }
 
-  .play {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: var(--space-4);
-    container-type: inline-size;
-  }
-
+  /* No celular, palavra, erradas e teclado são irmãos diretos da coluna. */
+  .play,
   .clue {
-    display: grid;
-    gap: var(--space-4);
-    align-self: center;
+    display: contents;
   }
 
   /* Telas largas ou deitadas: boneco à esquerda, palavra e teclado à direita, no centro vertical. */
   @media (width >= 56rem), (orientation: landscape) and (height < 32rem) {
     .board {
-      grid-template-rows: none;
+      display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       gap: var(--space-8);
       align-content: center;
       align-items: center;
     }
 
+    .board::before {
+      display: none;
+    }
+
     .stage {
       --crt-size: min(clamp(12rem, 55dvh, 26rem), 100cqi);
+
+      place-items: normal;
+      justify-items: center;
+      min-block-size: 0;
+      max-block-size: none;
+      padding-block-end: 0;
+      container-type: inline-size;
+    }
+
+    .play,
+    .clue {
+      display: grid;
+      gap: var(--space-4);
     }
 
     .play {
-      grid-template-rows: none;
       align-content: start;
+      container-type: inline-size;
     }
   }
 
