@@ -136,10 +136,17 @@ describe('fim de rodada', () => {
 describe('sessão entre palavras', () => {
   it('dicas, streak e recorde continuam; tentativas reiniciam', () => {
     const afterWin = run(newSession('medium'), 'ZCAS').session;
-    const next = nextRound(afterWin, 'bola');
+    const next = nextRound(afterWin, 'bola', 'pt');
     expect(next).toMatchObject({ streak: 1, best: 1, hintCents: 142 });
     expect(attemptsLeft(next.round)).toBe(8);
     expect(next.round.word).toBe('BOLA');
+  });
+
+  it('a próxima palavra pode vir em outro idioma, sem perder dicas nem streak', () => {
+    const afterWin = run(newSession('medium'), 'ZCAS').session;
+    const next = nextRound(afterWin, 'ball', 'en');
+    expect(next).toMatchObject({ language: 'en', streak: 1, best: 1, hintCents: 142 });
+    expect(next.round.word).toBe('BALL');
   });
 
   it('a sessão é JSON puro (pode ser salva e retomada)', () => {

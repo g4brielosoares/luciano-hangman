@@ -81,7 +81,8 @@ export const ptBR = {
   options: {
     title: 'Opções',
     language: 'Idioma',
-    languageNote: 'Vale para a interface e para as palavras. A palavra em jogo não muda.',
+    languageNote:
+      'Vale para a interface e para as palavras. A palavra em jogo não muda; a próxima já vem no idioma escolhido.',
     sound: 'Som',
     volume: 'Volume',
     mute: 'Desligar som',

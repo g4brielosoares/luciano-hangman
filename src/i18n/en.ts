@@ -80,7 +80,8 @@ export const en = {
   options: {
     title: 'Options',
     language: 'Language',
-    languageNote: 'Applies to the interface and the words. The word in play stays the same.',
+    languageNote:
+      'Applies to the interface and the words. The word in play stays the same; the next one comes in the new language.',
     sound: 'Sound',
     volume: 'Volume',
     mute: 'Turn sound off',

@@ -53,8 +53,9 @@ class GameStore {
     this.#commit(startSession({ language, difficulty, streak, best }, this.#draw(language)));
   }
 
-  next(): void {
-    if (this.session) this.#commit(nextRound(this.session, this.#draw(this.session.language)));
+  /** Próxima palavra, no idioma atual (pode ter mudado durante a palavra anterior). */
+  next(language: WordLanguage): void {
+    if (this.session) this.#commit(nextRound(this.session, this.#draw(language), language));
   }
 
   play(command: Command): void {

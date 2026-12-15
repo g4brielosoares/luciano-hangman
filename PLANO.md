@@ -43,7 +43,7 @@ Versão web do jogo da forca em C++ ([g4brielosoares/Hangman](https://github.com
 | Forca | O estágio do desenho é o **número absoluto** de tentativas restantes, então no Difícil o poste e a viga já começam desenhados | Igual, mas o desenho tem 10 partes: cada dificuldade começa com parte da estrutura montada ([§7.5](#75-o-boneco)) |
 | Fim de rodada | Mostra a palavra e pergunta "Deseja continuar?" | Diálogo de resultado: **Próxima palavra** (Enter) / **Menu** (Esc) |
 | Persistência | `maiorStreak` e `streak` em `dados.txt` | `localStorage`, salvo ao fim de **cada** rodada |
-| Interface | Só português | PT-BR e inglês (i18n), trocável a qualquer momento nas Opções. O idioma das palavras acompanha o da interface |
+| Interface | Só português | PT-BR e inglês (i18n), trocável a qualquer momento nas Opções. O idioma das palavras acompanha o da interface; trocado no meio de uma palavra, vale a partir da próxima |
 
 ### 2.2 Bugs do original que **não** serão portados
 
