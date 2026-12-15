@@ -40,7 +40,7 @@ Versão web do jogo da forca em C++ ([g4brielosoares/Hangman](https://github.com
 | Derrota | `streak = 0`, `dicas += 0.23` se `dicas < 5` | Igual |
 | Dicas entre palavras | Acumulam dentro da sessão (só a parte inteira aparece) | Igual: o jogador vê só quantas dicas tem, e o resultado avisa quando ganhou uma inteira |
 | Tentativas entre palavras | Reiniciam a cada palavra | Igual |
-| Forca | O estágio do desenho é o **número absoluto** de tentativas restantes, então no Difícil o poste e a viga já começam desenhados | Igual ([§7.5](#75-o-boneco)) |
+| Forca | O estágio do desenho é o **número absoluto** de tentativas restantes, então no Difícil o poste e a viga já começam desenhados | Igual, mas o desenho tem 10 partes: cada dificuldade começa com parte da estrutura montada ([§7.5](#75-o-boneco)) |
 | Fim de rodada | Mostra a palavra e pergunta "Deseja continuar?" | Diálogo de resultado: **Próxima palavra** (Enter) / **Menu** (Esc) |
 | Persistência | `maiorStreak` e `streak` em `dados.txt` | `localStorage`, salvo ao fim de **cada** rodada |
 | Interface | Só português | PT-BR e inglês (i18n), trocável a qualquer momento. O idioma das palavras continua sendo escolhido à parte |
@@ -335,20 +335,23 @@ Todas geradas por CSS/SVG inline: nenhuma imagem para baixar, nítidas em qualqu
 
 ### 7.5 O boneco
 
-SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas**, uma por erro (caem no lugar e os pregos entram logo depois), com **corda** trançada e o **boneco de palito** com traço um pouco mais fino. Tudo com contorno em `--ink` e sombra dura (mesma linguagem dos botões). São 9 partes, exibidas conforme as **tentativas restantes**; assim o Difícil, com 7 tentativas, já começa com a base e o poste:
+SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas** (caem no lugar e os pregos entram logo depois), com **corda** trançada terminando num nó e num **laço**, e o **boneco de palito** com traço um pouco mais fino; cada membro aparece sozinho. Tudo com contorno em `--ink` e sombra dura (mesma linguagem dos botões).
+
+São 10 partes, exibidas conforme as **tentativas restantes** (o estágio continua sendo o número absoluto de tentativas, como no original). Como há mais partes que tentativas, cada dificuldade já começa com as primeiras montadas: Fácil (9) com a base, Médio (8) com base e poste, Difícil (7) com base, poste, viga e diagonal.
 
 | Restantes | Desenho |
 |---|---|
-| 9 | vazio |
-| 8 | tábua da base |
-| 7 | + poste |
-| 6 | + viga e mão-francesa (tábua diagonal), pregadas em sequência |
-| 5 | + corda |
-| 4 | + cabeça |
-| 3 | + tronco |
-| 2 | + braço direito |
-| 1 | + braço esquerdo |
-| 0 | + pernas, olhos em X |
+| 10 | vazio (nenhuma dificuldade começa aqui) |
+| 9 | tábua da base |
+| 8 | + poste |
+| 7 | + viga e mão-francesa (tábua diagonal), pregadas em sequência |
+| 6 | + corda com laço |
+| 5 | + cabeça |
+| 4 | + tronco |
+| 3 | + braço direito |
+| 2 | + braço esquerdo |
+| 1 | + perna direita |
+| 0 | + perna esquerda, olhos em X |
 
 ---
 

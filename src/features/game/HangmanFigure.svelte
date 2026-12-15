@@ -1,16 +1,28 @@
 <script lang="ts">
-  import { MAX_ATTEMPTS } from '../../domain/rules';
-
   interface Props {
-    /** Tentativas restantes: é o estágio do desenho (9 = vazio, 0 = completo). */
+    /** Tentativas restantes: é o estágio do desenho (0 = completo). */
     attemptsLeft: number;
   }
 
   let { attemptsLeft }: Props = $props();
 
-  /** Ordem em que as 9 partes aparecem, um erro por vez. */
-  // A viga e a diagonal entram juntas (a diagonal logo depois, como se fosse pregada em seguida).
-  const ORDER = ['base', 'post', 'beam', 'rope', 'head', 'body', 'armR', 'armL', 'legs'] as const;
+  /**
+   * As 10 partes, uma por erro. Cada dificuldade começa com as que sobram já montadas
+   * (Fácil, 9 tentativas: a base; Médio, 8: até o poste; Difícil, 7: até a viga).
+   * A viga e a diagonal entram juntas (a diagonal logo depois, como se fosse pregada em seguida).
+   */
+  const ORDER = [
+    'base',
+    'post',
+    'beam',
+    'rope',
+    'head',
+    'body',
+    'armR',
+    'armL',
+    'legR',
+    'legL',
+  ] as const;
   type Part = (typeof ORDER)[number];
 
   interface Plank {
@@ -63,14 +75,18 @@
 
   // Boneco de palito: cada traço é desenhado do começo ao fim quando aparece.
   const STROKES = {
-    head: ['M132 60a15 15 0 1 1 0 30a15 15 0 1 1 0-30'],
-    body: ['M132 90v52'],
-    armR: ['M132 102l22 22'],
-    armL: ['M132 102l-22 22'],
-    legs: ['M132 142l-18 38', 'M132 142l18 38'],
+    head: ['M132 68a14 14 0 1 1 0 28a14 14 0 1 1 0-28'],
+    body: ['M132 96v52'],
+    armR: ['M132 108l22 22'],
+    armL: ['M132 108l-22 22'],
+    legR: ['M132 148l18 38'],
+    legL: ['M132 148l-18 38'],
   } as const;
 
-  const shown = $derived(MAX_ATTEMPTS - attemptsLeft);
+  const shown = $derived(ORDER.length - attemptsLeft);
+  const ROPE = 'M132 27v25';
+  const LOOP = 'M132 62C100 62 100 102 132 102C164 102 164 62 132 62Z';
+
   const visible = (part: Part) => ORDER.indexOf(part) < shown;
   const dead = $derived(attemptsLeft <= 0);
 </script>
@@ -103,20 +119,26 @@
   <!-- Só a corda e o boneco balançam na derrota. -->
   <g class="hanged" data-dead={dead}>
     <g class="rope" data-visible={visible('rope')}>
-      <path class="rope-core" d="M132 27v34" />
-      <path class="rope-twist" d="M132 27v34" />
-      <rect class="knot" x="127" y="53" width="10" height="8" rx="3" />
+      <!-- Corda, nó enrolado e o laço onde a cabeça vai ficar. -->
+      <path class="rope-edge" d={ROPE} />
+      <path class="loop-edge" d={LOOP} />
+      <path class="rope-core" d={ROPE} />
+      <path class="rope-twist" d={ROPE} />
+      <path class="loop" d={LOOP} />
+      <rect class="knot" x="126" y="50" width="12" height="13" rx="3" />
+      <path class="coil" d="M126 54.5h12M126 58.5h12" />
     </g>
     {@render stroke('head')}
     {@render stroke('body')}
     {@render stroke('armR')}
     {@render stroke('armL')}
-    {@render stroke('legs')}
+    {@render stroke('legR')}
+    {@render stroke('legL')}
     {#if visible('head')}
       {#if dead}
-        <path class="face" d="M123 71l5 5M128 71l-5 5M136 71l5 5M141 71l-5 5" />
+        <path class="face" d="M123 78l5 5M128 78l-5 5M136 78l5 5M141 78l-5 5" />
       {:else}
-        <path class="face" d="M126 74h.01M138 74h.01" />
+        <path class="face" d="M126 81h.01M138 81h.01" />
       {/if}
     {/if}
   </g>
@@ -196,10 +218,35 @@
     transform: none;
   }
 
+  .rope-edge,
+  .loop-edge,
+  .rope-core,
+  .rope-twist,
+  .loop {
+    fill: none;
+  }
+
+  .rope-edge,
+  .loop-edge {
+    stroke: var(--color-border);
+  }
+
+  .rope-edge {
+    stroke-width: 9;
+  }
+
   .rope-core,
   .rope-twist {
-    fill: none;
     stroke-width: 6;
+  }
+
+  .loop-edge {
+    stroke-width: 7;
+  }
+
+  .loop {
+    stroke: var(--rope);
+    stroke-width: 4;
   }
 
   .rope-core {
@@ -212,8 +259,14 @@
   }
 
   .knot {
-    fill: var(--rope-dark);
+    fill: var(--rope);
     stroke: var(--color-border);
+    stroke-width: 1.5;
+  }
+
+  .coil {
+    fill: none;
+    stroke: var(--rope-dark);
     stroke-width: 1.5;
   }
 
@@ -226,7 +279,10 @@
     stroke-linejoin: round;
   }
 
+  /* Traço ainda não desenhado fica invisível: a ponta arredondada de um traço
+     de comprimento zero apareceria como um ponto solto. */
   .line {
+    visibility: hidden;
     stroke-width: 6;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -234,6 +290,7 @@
   }
 
   .line[data-visible='true'] {
+    visibility: visible;
     stroke-dashoffset: 0;
   }
 
