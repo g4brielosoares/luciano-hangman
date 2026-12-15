@@ -89,7 +89,7 @@
       <IconButton icon="pause" label={t.game.pause} />
       <IconButton icon="sound-on" label={t.options.mute} />
       <IconButton icon="sound-off" label={t.options.unmute} variant="danger" />
-      <IconButton icon="globe" label={t.options.interfaceLanguage} variant="primary" />
+      <IconButton icon="globe" label={t.options.language} variant="primary" />
       <span class="kbds"><Kbd>Esc</Kbd><Kbd>?</Kbd><Kbd>Enter</Kbd></span>
     </div>
   </section>

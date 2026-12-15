@@ -22,7 +22,6 @@ export const en = {
   },
   setup: {
     title: 'New game',
-    wordLanguage: 'Word language',
     difficulty: 'Difficulty',
     difficulties: { easy: 'Easy', medium: 'Medium', hard: 'Hard' },
     attempts: (n: number) => `${n} attempts`,
@@ -80,7 +79,8 @@ export const en = {
   },
   options: {
     title: 'Options',
-    interfaceLanguage: 'Interface language',
+    language: 'Language',
+    languageNote: 'Applies to the interface and the words. The word in play stays the same.',
     sound: 'Sound',
     volume: 'Volume',
     mute: 'Turn sound off',

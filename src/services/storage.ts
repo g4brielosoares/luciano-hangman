@@ -10,8 +10,8 @@ export interface RecordEntry {
 }
 
 export interface Settings {
+  /** Idioma da interface e também das palavras (ver wordLanguageFor). */
   readonly locale: Locale;
-  readonly wordLanguage: WordLanguage;
   readonly difficulty: DifficultyId;
   readonly volume: number;
   readonly muted: boolean;
@@ -25,7 +25,7 @@ export interface SaveData {
   readonly activeSession?: Session | undefined;
 }
 
-/** Valores da primeira visita: idioma da interface e das palavras seguem o navegador. */
+/** Valores da primeira visita: o idioma (interface e palavras) segue o navegador. */
 export function defaultSaveData(languages: readonly string[] = []): SaveData {
   const locale = detectLocale(languages);
   return {
@@ -37,7 +37,6 @@ export function defaultSaveData(languages: readonly string[] = []): SaveData {
     },
     settings: {
       locale,
-      wordLanguage: locale === 'pt-BR' ? 'pt' : 'en',
       difficulty: 'medium',
       volume: 0.7,
       muted: false,
@@ -72,9 +71,6 @@ export function parseSaveData(raw: string | null, languages: readonly string[] =
     ) as SaveData['records'],
     settings: {
       locale: isLocale(settings['locale']) ? settings['locale'] : fallback.locale,
-      wordLanguage: isWordLanguage(settings['wordLanguage'])
-        ? settings['wordLanguage']
-        : fallback.wordLanguage,
       difficulty: isDifficulty(settings['difficulty'])
         ? settings['difficulty']
         : fallback.difficulty,

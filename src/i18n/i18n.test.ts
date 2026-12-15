@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { en } from './en';
 import { plural } from './format';
-import { detectLocale, isLocale } from './locale';
+import { detectLocale, isLocale, wordLanguageFor } from './locale';
 import { ptBR } from './pt-BR';
 
 /** Percorre o dicionário e devolve cada texto (chamando as funções com valores de exemplo). */
@@ -45,6 +45,11 @@ describe('idioma', () => {
     expect(isLocale('pt-BR')).toBe(true);
     expect(isLocale('fr')).toBe(false);
     expect(isLocale(null)).toBe(false);
+  });
+
+  it('o idioma da interface decide o das palavras', () => {
+    expect(wordLanguageFor('pt-BR')).toBe('pt');
+    expect(wordLanguageFor('en')).toBe('en');
   });
 });
 

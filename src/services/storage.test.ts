@@ -10,14 +10,8 @@ const session = play(
 
 describe('parseSaveData', () => {
   it('sem nada salvo usa o padrão, seguindo o idioma do navegador', () => {
-    expect(parseSaveData(null, ['pt-BR']).settings).toMatchObject({
-      locale: 'pt-BR',
-      wordLanguage: 'pt',
-    });
-    expect(parseSaveData(null, ['en-US']).settings).toMatchObject({
-      locale: 'en',
-      wordLanguage: 'en',
-    });
+    expect(parseSaveData(null, ['pt-BR']).settings.locale).toBe('pt-BR');
+    expect(parseSaveData(null, ['en-US']).settings.locale).toBe('en');
   });
 
   it('JSON corrompido usa o padrão', () => {
@@ -38,7 +32,7 @@ describe('parseSaveData', () => {
         medium: { best: 9, streak: 0 },
         hard: { best: 1, streak: 1 },
       },
-      settings: { locale: 'en', wordLanguage: 'pt', difficulty: 'hard', volume: 0.3, muted: true },
+      settings: { locale: 'en', difficulty: 'hard', volume: 0.3, muted: true },
       activeSession: session,
     } as const;
     expect(parseSaveData(JSON.stringify(data), [])).toEqual(data);
@@ -50,6 +44,7 @@ describe('parseSaveData', () => {
       records: { easy: { best: -1, streak: 'x' }, hard: { best: 7, streak: 3 } },
       settings: {
         locale: 'fr',
+        // Campo antigo: o idioma das palavras agora segue o da interface.
         wordLanguage: 'pt',
         difficulty: 'impossível',
         volume: 4,
@@ -64,7 +59,6 @@ describe('parseSaveData', () => {
     });
     expect(data.settings).toEqual({
       locale: 'en',
-      wordLanguage: 'pt',
       difficulty: 'medium',
       volume: 0.7,
       muted: false,

@@ -23,7 +23,6 @@ export const ptBR = {
   },
   setup: {
     title: 'Novo jogo',
-    wordLanguage: 'Idioma das palavras',
     difficulty: 'Dificuldade',
     difficulties: { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' },
     attempts: (n: number) => `${n} tentativas`,
@@ -81,7 +80,8 @@ export const ptBR = {
   },
   options: {
     title: 'Opções',
-    interfaceLanguage: 'Idioma da interface',
+    language: 'Idioma',
+    languageNote: 'Vale para a interface e para as palavras. A palavra em jogo não muda.',
     sound: 'Som',
     volume: 'Volume',
     mute: 'Desligar som',

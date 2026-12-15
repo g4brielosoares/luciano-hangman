@@ -111,7 +111,7 @@ test('o "voltar" do navegador volta do novo jogo para o título', async ({ page 
   await expect(page.getByRole('button', { name: 'Jogar', exact: true })).toBeVisible();
 });
 
-test('o idioma da interface troca na hora e fica salvo', async ({ page }) => {
+test('o idioma troca na hora, fica salvo e vale para as palavras', async ({ page }) => {
   await page.goto(START);
   await page.getByRole('button', { name: 'Opções' }).click();
   await page.locator('label', { hasText: 'English' }).click();
@@ -123,6 +123,17 @@ test('o idioma da interface troca na hora e fica salvo', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  // O novo jogo não escolhe idioma: a palavra vem da lista em inglês.
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'New game' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: /English|Português/ })).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('group', { name: 'Keyboard' })).toBeVisible();
+  const language = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('hangman:v1') ?? '{}').activeSession.language,
+  );
+  expect(language).toBe('en');
 });
 
 test('Esc abre a pausa e outro Esc continua o jogo', async ({ page }) => {

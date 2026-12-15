@@ -43,7 +43,7 @@ Versão web do jogo da forca em C++ ([g4brielosoares/Hangman](https://github.com
 | Forca | O estágio do desenho é o **número absoluto** de tentativas restantes, então no Difícil o poste e a viga já começam desenhados | Igual, mas o desenho tem 10 partes: cada dificuldade começa com parte da estrutura montada ([§7.5](#75-o-boneco)) |
 | Fim de rodada | Mostra a palavra e pergunta "Deseja continuar?" | Diálogo de resultado: **Próxima palavra** (Enter) / **Menu** (Esc) |
 | Persistência | `maiorStreak` e `streak` em `dados.txt` | `localStorage`, salvo ao fim de **cada** rodada |
-| Interface | Só português | PT-BR e inglês (i18n), trocável a qualquer momento. O idioma das palavras continua sendo escolhido à parte |
+| Interface | Só português | PT-BR e inglês (i18n), trocável a qualquer momento nas Opções. O idioma das palavras acompanha o da interface |
 
 ### 2.2 Bugs do original que **não** serão portados
 
@@ -260,8 +260,7 @@ interface SaveData {
   version: 1;
   records: Record<DifficultyId, { best: number; streak: number }>;
   settings: {
-    locale: Locale;              // idioma da interface: 'pt-BR' | 'en'
-    wordLanguage: WordLanguage;  // idioma das palavras: última escolha, pré-selecionada
+    locale: Locale;              // idioma da interface e das palavras: 'pt-BR' | 'en'
     difficulty: DifficultyId;
     volume: number;              // 0–1
     muted: boolean;
@@ -403,11 +402,11 @@ TÍTULO ──Jogar──▶ NOVO JOGO ──Começar──▶ JOGO ──fim da
 ```
 
 - **Título:** logo, "PRESSIONE START" piscando, maior recorde, botões **Jogar**, **Como jogar** e **Opções**. Se houver uma rodada salva, **Continuar** aparece como primeiro botão. Enter = primeiro botão.
-- **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, com dois grupos de opção: idioma (PT-BR / EN) e dificuldade (cartões com tentativas, dicas e recorde de cada nível). As últimas escolhas vêm pré-selecionadas, então quem volta joga com um Enter.
+- **Novo jogo:** o original tinha duas telas (idioma, depois dificuldade). Aqui é **uma tela só**, só com a dificuldade (cartões com tentativas, dicas e recorde de cada nível). O idioma das palavras é o da interface e só muda nas Opções. A última dificuldade vem pré-selecionada, então quem volta joga com um Enter.
 - **Jogo:** HUD (pausa, vidas em corações, sequência, recorde e dicas) e, centralizados na vertical, boneco, palavra, letras erradas e teclado virtual com o botão de dica. Em telas largas ou deitadas, o boneco fica à esquerda e a palavra e o teclado à direita.
 - **Resultado** (diálogo): VOCÊ GANHOU! / VOCÊ PERDEU!, a palavra completa, streak atualizado, faixa "NOVO RECORDE!", e "+1 dica" quando a recompensa completou uma dica inteira. **Próxima palavra** (Enter) / **Menu** (Esc).
-- **Pausa** (diálogo): Continuar / Opções / Desistir. Desistir pede confirmação, conta como derrota e zera o streak.
-- **Opções** (diálogo): idioma da interface (PT-BR | EN), volume e mudo. A troca de idioma é instantânea e fica salva.
+- **Pausa** (diálogo): Continuar / Opções / Desistir, todos no mesmo botão 3D (Desistir em vermelho). Desistir pede confirmação, conta como derrota e zera o streak.
+- **Opções** (diálogo, ícone de engrenagem): idioma (PT-BR | EN), que vale para a interface e para as palavras, volume e mudo. A troca de idioma é instantânea e fica salva; a palavra em jogo não muda, a próxima já vem no idioma novo.
 - **Como jogar** (diálogo): regras em poucas linhas, com as teclas.
 
 A navegação usa estado (sem rotas de URL), mas cada troca de tela faz `history.pushState`. Assim o botão "voltar" do navegador e do Android funciona como Esc.
@@ -501,7 +500,7 @@ Comportamentos reutilizáveis viram **actions** do Svelte: `use:shortcut` (atalh
 
 ### 10.3 Internacionalização (i18n)
 
-- **Idiomas:** PT-BR (referência) e EN. O idioma da **interface** e o das **palavras** são independentes: dá para jogar com a interface em português e palavras em inglês, como no original.
+- **Idiomas:** PT-BR (referência) e EN. Um idioma só: o da **interface** decide o das **palavras** (`wordLanguageFor`), e ele só é trocado nas Opções.
 - **Primeira visita:** os dois seguem o navegador (`navigator.languages` começando com `pt` → PT-BR; qualquer outro → EN). Depois valem as escolhas salvas.
 - **Troca** em Opções, instantânea, sem recarregar.
 - **Nomes de idioma** aparecem na própria língua ("Português", "English"), qualquer que seja a interface.
@@ -572,7 +571,7 @@ Nos componentes, o acesso é tipado, com autocompletar, e reage à troca de idio
 | **Dados** | Listas sem duplicatas, só letras/hífen e tamanho mínimo de 3. |
 | **Storage** | JSON corrompido usa o padrão; versão desconhecida; `localStorage` indisponível. |
 | **i18n** | Nenhum texto vazio nos dois idiomas; detecção do idioma do navegador; números formatados por idioma. |
-| **Ponta a ponta (Playwright)** | Partida completa com palavra fixada por semente de teste: vencer, ver o recorde, recarregar e o recorde continuar lá. Partida só com teclado. Partida em viewport de celular só com toque. Fechar no meio da rodada e retomá-la ao reabrir. Trocar o idioma da interface, recarregar e o idioma continuar o escolhido. |
+| **Ponta a ponta (Playwright)** | Partida completa com palavra fixada por semente de teste: vencer, ver o recorde, recarregar e o recorde continuar lá. Partida só com teclado. Partida em viewport de celular só com toque. Fechar no meio da rodada e retomá-la ao reabrir. Trocar o idioma, recarregar, o idioma continuar o escolhido e a palavra seguinte vir nele. |
 
 ---
 
@@ -635,5 +634,5 @@ Aprovadas em 15/12/2026.
 1. **Recorde por dificuldade.** O original tinha um só, e um streak feito no Fácil valia igual a um no Difícil. Agora cada dificuldade tem o seu recorde e o seu streak ([§6](#6-persistência-localstorage)); a tela de título mostra o maior dos três.
 2. **Rodada salva e retomada.** Na web, fechar a aba é a saída normal, e recarregar antes de perder protegeria o streak. A rodada em andamento é salva a cada jogada e **retomada** ao reabrir. **Desistir** pelo menu conta como derrota, com confirmação.
 3. **Acentos restaurados na lista PT** (`árvore`, `avião`, `maçã`). A comparação ignora acento, então a dificuldade não muda e a palavra revelada sai escrita certo.
-4. **Título HANGMAN e interface com i18n.** A interface tem PT-BR e EN, começa no idioma do navegador e pode ser trocada em Opções ([§10.3](#103-internacionalização-i18n)). O idioma das palavras continua sendo escolhido à parte.
+4. **Título HANGMAN e interface com i18n.** A interface tem PT-BR e EN, começa no idioma do navegador e pode ser trocada em Opções ([§10.3](#103-internacionalização-i18n)). O idioma das palavras acompanha o da interface.
 5. **Deploy na Cloudflare**, como Worker só com arquivos estáticos, publicado por você pelo painel da Cloudflare ao fim do desenvolvimento. Repositório só local por enquanto ([§4.4](#44-deploy-cloudflare)).

@@ -20,7 +20,7 @@
     <Button variant="secondary" icon="options" block onclick={onoptions}>
       {i18n.t.pause.options}
     </Button>
-    <Button variant="ghost" icon="close" block onclick={onquit}>{i18n.t.pause.quit}</Button>
+    <Button variant="danger" icon="close" block onclick={onquit}>{i18n.t.pause.quit}</Button>
   </div>
 </Dialog>
 

@@ -1,10 +1,11 @@
 <script lang="ts">
   import { DIFFICULTIES, DIFFICULTY_IDS } from '../../domain/rules';
-  import type { DifficultyId, WordLanguage } from '../../domain/types';
+  import type { DifficultyId } from '../../domain/types';
   import { hasOpenDialog, isInteractiveTarget, isPlainKey } from '../../actions/keyboard';
   import { navigation } from '../../app/navigation.svelte';
   import { feedback } from '../../services/feedback.svelte';
-  import { i18n, LANGUAGE_NAMES } from '../../i18n/i18n.svelte';
+  import { i18n } from '../../i18n/i18n.svelte';
+  import { wordLanguageFor } from '../../i18n/locale';
   import { game } from '../../stores/game.svelte';
   import { records } from '../../stores/records.svelte';
   import { settings } from '../../stores/settings.svelte';
@@ -13,16 +14,11 @@
   import Panel from '../../ui/Panel.svelte';
   import Screen from '../../ui/Screen.svelte';
 
-  // Últimas escolhas pré-selecionadas: quem volta joga com um Enter.
-  let wordLanguage = $state<WordLanguage>(settings.current.wordLanguage);
+  // Última dificuldade pré-selecionada: quem volta joga com um Enter. O idioma das palavras
+  // é o da interface e só muda nas Opções.
   let difficulty = $state<DifficultyId>(settings.current.difficulty);
 
   const t = $derived(i18n.t.setup);
-
-  const languageOptions = (['pt', 'en'] as const).map((value) => ({
-    value,
-    title: LANGUAGE_NAMES[value],
-  }));
 
   const difficultyOptions = $derived(
     DIFFICULTY_IDS.map((id) => ({
@@ -33,8 +29,8 @@
   );
 
   function start() {
-    settings.update({ wordLanguage, difficulty });
-    game.start(wordLanguage, difficulty);
+    settings.update({ difficulty });
+    game.start(wordLanguageFor(settings.current.locale), difficulty);
     navigation.go('game');
   }
 
@@ -71,25 +67,17 @@
   <div class="setup">
     <h1 class="title">{t.title}</h1>
     <Panel padding="lg">
-      <div class="groups">
-        <OptionGroup
-          legend={t.wordLanguage}
-          name="word-language"
-          options={languageOptions}
-          bind:value={wordLanguage}
-        />
-        <OptionGroup
-          legend={t.difficulty}
-          name="difficulty"
-          options={difficultyOptions}
-          bind:value={difficulty}
-        >
-          {#snippet extra(option)}
-            {@const best = records.get(option.value).best}
-            {#if best > 0}<span class="record">{t.record(best)}</span>{/if}
-          {/snippet}
-        </OptionGroup>
-      </div>
+      <OptionGroup
+        legend={t.difficulty}
+        name="difficulty"
+        options={difficultyOptions}
+        bind:value={difficulty}
+      >
+        {#snippet extra(option)}
+          {@const best = records.get(option.value).best}
+          {#if best > 0}<span class="record">{t.record(best)}</span>{/if}
+        {/snippet}
+      </OptionGroup>
     </Panel>
     <Button size="lg" icon="play" shortcut="Enter" block autofocus onclick={start}>
       {t.start}
@@ -111,11 +99,6 @@
 
   .title {
     font-size: var(--text-3xl);
-  }
-
-  .groups {
-    display: grid;
-    gap: var(--space-8);
   }
 
   .record {

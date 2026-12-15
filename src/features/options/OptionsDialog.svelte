@@ -18,12 +18,15 @@
 
 <Dialog bind:open title={t.title}>
   <div class="options">
-    <OptionGroup
-      legend={t.interfaceLanguage}
-      name="locale"
-      options={LOCALES.map((locale) => ({ value: locale, title: LOCALE_NAMES[locale] }))}
-      bind:value={() => settings.current.locale, (locale) => settings.update({ locale })}
-    />
+    <div class="language">
+      <OptionGroup
+        legend={t.language}
+        name="locale"
+        options={LOCALES.map((locale) => ({ value: locale, title: LOCALE_NAMES[locale] }))}
+        bind:value={() => settings.current.locale, (locale) => settings.update({ locale })}
+      />
+      <p class="note">{t.languageNote}</p>
+    </div>
 
     <div class="sound">
       <Slider
@@ -47,6 +50,16 @@
   .options {
     display: grid;
     gap: var(--space-6);
+  }
+
+  .language {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
   .sound {
