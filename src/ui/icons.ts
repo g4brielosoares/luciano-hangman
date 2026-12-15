@@ -21,6 +21,7 @@ export const ICONS = {
     d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7v.5M12 17h.01',
   },
   check: { d: 'M5 12.5l4.5 4.5L19 7.5' },
+  options: { d: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4' },
 } satisfies Record<string, { d: string; fill?: boolean }>;
 
 export type IconName = keyof typeof ICONS;

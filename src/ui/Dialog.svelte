@@ -8,7 +8,8 @@
     title: string;
     /** Esc e o botão de fechar podem fechar o diálogo. */
     dismissible?: boolean;
-    onclose?: (() => void) | undefined;
+    /** Chamado só quando o usuário dispensa (Esc ou botão de fechar), não ao fechar por código. */
+    ondismiss?: (() => void) | undefined;
     children: Snippet;
     actions?: Snippet | undefined;
   }
@@ -17,7 +18,7 @@
     open = $bindable(),
     title,
     dismissible = true,
-    onclose,
+    ondismiss,
     children,
     actions,
   }: Props = $props();
@@ -31,13 +32,15 @@
     else if (!open && dialog.open) dialog.close();
   });
 
-  function handleClose() {
+  function dismiss() {
     open = false;
-    onclose?.();
+    ondismiss?.();
   }
 
+  // Esc dispara 'cancel'; o fechamento em si fica com o $effect acima.
   function handleCancel(event: Event) {
-    if (!dismissible) event.preventDefault();
+    event.preventDefault();
+    if (dismissible) dismiss();
   }
 </script>
 
@@ -45,13 +48,13 @@
   bind:this={dialog}
   class="dialog texture-dots"
   aria-labelledby={titleId}
-  onclose={handleClose}
+  onclose={() => (open = false)}
   oncancel={handleCancel}
 >
   <header class="header">
     <h2 id={titleId} class="title">{title}</h2>
     {#if dismissible}
-      <IconButton icon="close" label={i18n.t.common.close} onclick={() => (open = false)} />
+      <IconButton icon="close" label={i18n.t.common.close} onclick={dismiss} />
     {/if}
   </header>
   <div class="body">{@render children()}</div>
@@ -91,11 +94,11 @@
     font-size: var(--text-2xl);
   }
 
+  /* Ações em colunas iguais; empilham quando não cabem lado a lado. */
   .actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
     gap: var(--space-3);
-    justify-content: flex-end;
     margin-block-start: var(--space-6);
   }
 

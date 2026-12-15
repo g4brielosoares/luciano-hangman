@@ -30,9 +30,19 @@
     margin-inline: auto;
   }
 
+  /* Linhas fixas: sem cabeçalho, o conteúdo continua na linha flexível do meio. */
+  .header {
+    grid-row: 1;
+  }
+
   .main {
+    grid-row: 2;
     display: grid;
     min-block-size: 0;
+  }
+
+  .footer {
+    grid-row: 3;
   }
 
   [data-layout='center'] .main {

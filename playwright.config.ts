@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+// Porta e trava próprias: não disputa com o `npm run preview` de quem está desenvolvendo.
+const PORT = 4174;
 
 export default defineConfig({
   testDir: './e2e',
@@ -18,7 +19,7 @@ export default defineConfig({
   ],
   // Testa o build de produção (gerado antes por `npm run build`).
   webServer: {
-    command: `npx vite preview --port ${PORT} --strictPort`,
+    command: `npx vite preview --port ${PORT} --strictPort --bypass-lock`,
     port: PORT,
     reuseExistingServer: !process.env.CI,
   },

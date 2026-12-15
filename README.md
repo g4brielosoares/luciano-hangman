@@ -20,17 +20,18 @@ npx playwright install chromium   # só na primeira vez, para os testes e2e
 npm run dev
 ```
 
-| Script             | O que faz                                                  |
-| ------------------ | ---------------------------------------------------------- |
-| `npm run dev`      | Servidor de desenvolvimento                                |
-| `npm run build`    | Build de produção em `dist/`                               |
-| `npm run preview`  | Serve o build localmente                                   |
-| `npm run check`    | Checagem de tipos (TS + Svelte)                            |
-| `npm run lint`     | Prettier, ESLint e Stylelint                               |
-| `npm run format`   | Corrige formatação e o que o lint souber corrigir          |
-| `npm test`         | Testes de unidade (Vitest)                                 |
-| `npm run test:e2e` | Testes ponta a ponta no build (rode `npm run build` antes) |
-| `npm run cf:dev`   | Roda o build no ambiente local da Cloudflare               |
+| Script                            | O que faz                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Servidor de desenvolvimento em http://localhost:5173                                                             |
+| `npm run build`                   | Build de produção em `dist/`                                                                                     |
+| `npm run preview`                 | Gera o build e serve em http://localhost:4173                                                                    |
+| `npm run dev:lan` / `preview:lan` | Iguais, mas acessíveis pelo celular na mesma rede                                                                |
+| `npm run check`                   | Checagem de tipos (TS + Svelte)                                                                                  |
+| `npm run lint`                    | Prettier, ESLint e Stylelint                                                                                     |
+| `npm run format`                  | Corrige formatação e o que o lint souber corrigir                                                                |
+| `npm test`                        | Testes de unidade (Vitest)                                                                                       |
+| `npm run test:e2e`                | Testes ponta a ponta no build (rode `npm run build` antes). Usam a porta 4174 e não disputam com o seu `preview` |
+| `npm run cf:dev`                  | Roda o build no ambiente local da Cloudflare                                                                     |
 
 ## Regras do projeto
 

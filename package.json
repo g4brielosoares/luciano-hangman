@@ -6,14 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "vite build && vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "prettier --check . && eslint . && stylelint \"src/**/*.{css,svelte}\"",
     "format": "prettier --write . && eslint --fix . && stylelint --fix \"src/**/*.{css,svelte}\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "cf:dev": "npm run build && wrangler dev"
+    "cf:dev": "npm run build && wrangler dev",
+    "dev:lan": "vite --host",
+    "preview:lan": "vite build && vite preview --host"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
