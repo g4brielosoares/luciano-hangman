@@ -113,4 +113,17 @@
     gap: var(--space-4);
     margin-block-start: var(--space-1);
   }
+
+  /* Celular deitado: as três dificuldades lado a lado, para caber sem rolar. */
+  @media (orientation: landscape) and (height < 32rem) {
+    .setup {
+      --option-min: 8rem;
+
+      gap: var(--space-4);
+    }
+
+    .title {
+      font-size: var(--text-2xl);
+    }
+  }
 </style>

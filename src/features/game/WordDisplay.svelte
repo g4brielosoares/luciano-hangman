@@ -27,9 +27,9 @@
 
 <style>
   .word {
-    /* Os blocos encolhem para caber a palavra inteira numa linha. */
+    /* Os blocos encolhem para caber a palavra inteira numa linha (máximo ajustável por --tile-max). */
     --tile-size: min(
-      3.25rem,
+      var(--tile-max, 3.25rem),
       calc((100cqi - (var(--letters) - 1) * var(--space-2)) / var(--letters))
     );
 

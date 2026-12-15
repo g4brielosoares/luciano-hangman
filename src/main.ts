@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/textures.css';
 import './styles/surfaces.css';
+import { registerServiceWorker } from './services/pwa';
 
 const target = document.getElementById('app');
 if (!target) throw new Error('Elemento #app não encontrado no index.html');
@@ -16,3 +17,4 @@ const { default: Root } = wantsShowcase
   : await import('./app/App.svelte');
 
 mount(Root, { target });
+registerServiceWorker();

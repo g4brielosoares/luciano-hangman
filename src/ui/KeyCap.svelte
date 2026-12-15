@@ -38,7 +38,7 @@
     display: grid;
     place-items: center;
     inline-size: 100%;
-    min-block-size: var(--tap-min);
+    min-block-size: var(--key-size, var(--tap-min));
     padding: 0;
     font-size: var(--text-lg);
     font-weight: var(--weight-extrabold);

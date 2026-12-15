@@ -53,7 +53,9 @@
 
   .options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+
+    /* --option-min: largura mínima de cada opção antes de quebrar a linha. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--option-min, 11rem)), 1fr));
     gap: var(--space-3);
   }
 

@@ -66,12 +66,15 @@
     justify-content: flex-end;
   }
 
-  @media (width >= 48rem) {
+  @media (width >= 48rem), (orientation: landscape) and (height < 32rem) {
     .hud {
       grid-template-areas: 'pause lives stats';
       grid-template-columns: 1fr auto 1fr;
     }
+  }
 
+  /* Corações maiores só com altura de sobra (no celular deitado eles quebrariam a linha). */
+  @media (width >= 48rem) and (height >= 32rem) {
     .lives {
       --heart-size: var(--space-8);
     }

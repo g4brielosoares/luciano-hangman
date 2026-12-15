@@ -175,9 +175,9 @@
         />
       </div>
     </div>
+    <!-- Dentro da tela: fora dela, o aviso ficaria abaixo da página e criaria rolagem. -->
+    <p class="sr-only" aria-live="polite">{announcement}</p>
   </Screen>
-
-  <p class="sr-only" aria-live="polite">{announcement}</p>
 
   <PauseDialog
     bind:open={pauseOpen}
@@ -217,7 +217,6 @@
 
     display: grid;
     place-items: center;
-    min-block-size: 10rem;
     padding-block-end: var(--depth-lg);
     container-type: size;
   }
@@ -250,7 +249,6 @@
 
       place-items: normal;
       justify-items: center;
-      min-block-size: 0;
       padding-block-end: 0;
       container-type: inline-size;
     }
@@ -266,6 +264,14 @@
     .play,
     .clue {
       gap: var(--space-2);
+    }
+  }
+
+  /* Celular deitado bem baixo: letras e teclas menores para tudo caber sem rolar. */
+  @media (orientation: landscape) and (height < 24rem) {
+    .play {
+      --tile-max: var(--space-8);
+      --key-size: var(--space-8);
     }
   }
 </style>

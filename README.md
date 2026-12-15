@@ -32,6 +32,7 @@ npm run dev
 | `npm test`                        | Testes de unidade (Vitest)                                                                                       |
 | `npm run test:e2e`                | Testes ponta a ponta no build (rode `npm run build` antes). Usam a porta 4174 e não disputam com o seu `preview` |
 | `npm run cf:dev`                  | Roda o build no ambiente local da Cloudflare                                                                     |
+| `npm run icons`                   | Regera os ícones PNG do PWA a partir de `public/favicon.svg`                                                     |
 
 ## Regras do projeto
 

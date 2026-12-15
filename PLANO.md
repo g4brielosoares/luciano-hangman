@@ -147,7 +147,11 @@ src/
 │   │   ├── engine.ts           # AudioContext, master gain, compressor, desbloqueio
 │   │   └── sfx.ts              # presets declarativos de cada som
 │   ├── feedback.ts             # GameEvent → som + animação + vibração
-│   └── haptics.ts
+│   ├── haptics.ts
+│   └── pwa.ts                  # registra o service worker (só no build de produção)
+├── sw/
+│   ├── service-worker.ts       # cache offline: pré-carga do build, rede primeiro na navegação
+│   └── manifest.ts             # tipo da lista de pré-carga injetada pelo plugin
 ├── stores/
 │   ├── settings.svelte.ts      # idioma, dificuldade, volume, mudo
 │   ├── records.svelte.ts       # recorde e streak (persistidos)
@@ -174,7 +178,11 @@ Arquivos na raiz do projeto:
 
 ```
 wrangler.jsonc                  # configuração do deploy (só arquivos estáticos)
-public/_headers                 # cache longo para os arquivos com hash do Vite
+public/_headers                 # cache longo dos assets, sw.js sem cache, cabeçalhos de segurança
+public/manifest.webmanifest     # PWA: nome, cores e ícones (instalável)
+public/icons/                   # ícones PNG gerados por `npm run icons` (scripts/generate-icons.mjs)
+build/precache.ts               # plugin do Vite: gera dist/sw.js com a lista de arquivos do build
+tsconfig.sw.json                # tipos do service worker (WebWorker, separado do app)
 .github/workflows/ci.yml        # pipeline abaixo
 ```
 
@@ -193,7 +201,8 @@ public/_headers                 # cache longo para os arquivos com hash do Vite
 Deploy feito **por você, pelo painel da Cloudflare**, ao fim do desenvolvimento: *Workers & Pages → Import a repository*, com build `npm run build` e deploy `npx wrangler deploy`. O projeto não tem script de deploy.
 
 - Não há código de servidor: a Cloudflare só entrega os arquivos de `dist/`.
-- `public/_headers` marca `/assets/*` como `Cache-Control: public, max-age=31536000, immutable`. São os arquivos com hash no nome, que mudam de nome a cada versão.
+- `public/_headers` marca `/assets/*` como `Cache-Control: public, max-age=31536000, immutable`. São os arquivos com hash no nome, que mudam de nome a cada versão. `sw.js` e o manifesto vão com `no-cache`, para a versão nova chegar logo; todas as respostas levam `nosniff`, `Referrer-Policy` e `Permissions-Policy`.
+- **Offline (PWA):** o service worker baixa na instalação todos os arquivos do build, menos as fontes de outros alfabetos (guardadas no primeiro uso). A navegação vai à rede primeiro e, sem conexão, abre o app guardado; os demais arquivos saem do cache. A versão do cache é um hash do conteúdo do build, e as antigas são apagadas ao ativar.
 - O GitHub Actions só verifica: `check` → `lint` → `test` → `build` → `test:e2e`. Ele não publica nada.
 
 ---
@@ -626,6 +635,13 @@ Cada fase termina com algo que funciona e com critérios de aceite verificáveis
 - Opcional: domínio próprio apontado para o Worker na Cloudflare.
 
 **Aceite:** Lighthouse ≥ 95 em Performance, Acessibilidade, Boas práticas e SEO; jogo funciona offline depois da primeira visita; testes e2e verdes.
+
+**Resultado (15/12/2026):**
+- Lighthouse no build servido pelo `wrangler dev`: celular 99 / 100 / 100 / 100 e desktop 100 / 100 / 100 / 100 (Performance / Acessibilidade / Boas práticas / SEO).
+- Offline coberto por teste e2e (`e2e/pwa.spec.ts`): primeira visita, sem rede, recarregar e jogar.
+- Acessibilidade: varredura axe (WCAG 2.1 A e AA) em todas as telas e diálogos (`e2e/a11y.spec.ts`), sem violações.
+- Responsividade: de 320 × 568 a 2560 × 1080, em pé e deitado, a partida cabe sem rolagem. No celular deitado bem baixo (altura < 24rem), letras e teclas ficam menores (teclas com 32 px, acima do mínimo de 24 px da WCAG) e o HUD fica numa linha. Telas de menu podem rolar um pouco em aparelhos muito baixos.
+- Domínio próprio (opcional) fica para o deploy.
 
 ---
 
