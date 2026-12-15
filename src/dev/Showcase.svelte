@@ -4,6 +4,7 @@
   import { LOCALES } from '../i18n/locale';
   import Badge from '../ui/Badge.svelte';
   import Button from '../ui/Button.svelte';
+  import CrtScreen from '../ui/CrtScreen.svelte';
   import Dialog from '../ui/Dialog.svelte';
   import IconButton from '../ui/IconButton.svelte';
   import IconCount from '../ui/IconCount.svelte';
@@ -164,7 +165,7 @@
     <h2>Painéis</h2>
     <div class="panels">
       <Panel><p>Pontos (padrão)</p></Panel>
-      <Panel texture="crt" tone="sunken" padding="lg"><p>Tela CRT do boneco</p></Panel>
+      <CrtScreen><p>Tela de tubo do boneco</p></CrtScreen>
       <Panel tone="primary" texture="plain"><p>Destaque</p></Panel>
     </div>
   </section>

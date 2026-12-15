@@ -277,7 +277,7 @@ interface SaveData {
 
 ## 7. Direção visual
 
-**Conceito: "fliperama à luz do dia".** Um gabinete arcade pintado em menta: bordas grossas em tinta verde-escura, sombras duras deslocadas (sem desfoque), botões com volume que afundam ao toque e uma "tela" CRT clara onde fica o boneco. Moderno na tipografia e no espaçamento, arcade nos detalhes.
+**Conceito: "fliperama à luz do dia".** Um gabinete arcade pintado em menta: bordas grossas em tinta verde-escura, sombras duras deslocadas (sem desfoque), botões com volume que afundam ao toque e uma tela de TV de tubo clara (1:1, contorno abaulado e leve distorção de barril) onde fica o boneco. Moderno na tipografia e no espaçamento, arcade nos detalhes.
 
 ### 7.1 Paleta
 
@@ -474,7 +474,8 @@ Componentes genéricos, sem regra de jogo, reutilizados em todas as telas:
 | `IconButton` | Botão quadrado só com ícone e `aria-label` obrigatório |
 | `KeyCap` | Tecla 3D com estados `idle` / `correct` / `wrong` / `disabled`. Usada no teclado virtual **e** para mostrar atalhos. |
 | `LetterTile` | Bloco de letra com estados `hidden` / `revealed` / `hinted` / `missed` (palavra revelada na derrota) |
-| `Panel` | Superfície com borda, sombra dura e textura (`dots` / `grain` / `crt`) |
+| `Panel` | Superfície com borda, sombra dura e textura (`dots` / `plain`) |
+| `CrtScreen` | Tela de TV de tubo 1:1: contorno abaulado (máscara + borda do mesmo path), scanlines, vinheta e reflexo; o desenho dentro recebe a distorção de barril de `ui/crt.ts` |
 | `OptionGroup` + `OptionCard` | Grupo de rádio acessível, navegável por setas |
 | `Hearts` | Vidas em corações; os perdidos aparecem partidos e cinzas |
 | `IconCount` | Ícone + número, com o texto completo para leitores de tela (cartões de dificuldade) |

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { BARREL_SCALE, barrelMap } from '../../ui/crt';
   interface Props {
     /** Tentativas restantes: é o estágio do desenho (0 = completo). */
     attemptsLeft: number;
@@ -93,6 +94,11 @@
   // O nó fica na ponta da corda, some enquanto só há a cabeça e volta atado ao pescoço.
   const knotVisible = $derived(visible('rope') && (!visible('head') || visible('body')));
   const dead = $derived(attemptsLeft <= 0);
+
+  /** Lado do viewBox; o filtro de distorção cobre a área inteira. */
+  const SIDE = 220;
+  const filterId = $props.id();
+  const map = barrelMap();
 </script>
 
 {#snippet plank(p: Plank, show: boolean, transform?: string, late = false)}
@@ -113,38 +119,74 @@
   {/each}
 {/snippet}
 
-<svg class="figure" viewBox="0 0 220 220" aria-hidden="true">
-  <!-- Estrutura: a ordem dos elementos é a de sobreposição, não a de aparição. -->
-  {@render plank(PLANKS.post, visible('post'))}
-  {@render plank(PLANKS.base, visible('base'))}
-  {@render plank(PLANKS.beam, visible('beam'))}
-  {@render plank(PLANKS.brace, visible('beam'), 'translate(70 50) rotate(-45)', true)}
+<svg class="figure" viewBox="0 0 {SIDE} {SIDE}" aria-hidden="true">
+  {#if map}
+    <!-- Distorção de barril do vidro da TV (ver ui/crt.ts). sRGB para não alterar o mapa. -->
+    <defs>
+      <filter
+        id={filterId}
+        filterUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width={SIDE}
+        height={SIDE}
+        color-interpolation-filters="sRGB"
+      >
+        <feImage
+          href={map}
+          x="0"
+          y="0"
+          width={SIDE}
+          height={SIDE}
+          preserveAspectRatio="none"
+          result="map"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="map"
+          scale={BARREL_SCALE * SIDE}
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="bent"
+        />
+        <!-- O deslocamento serrilha as bordas; um desfoque mínimo as suaviza, como no tubo. -->
+        <feGaussianBlur in="bent" stdDeviation="0.35" />
+      </filter>
+    </defs>
+  {/if}
+  <g filter={map ? `url(#${filterId})` : undefined}>
+    <!-- Estrutura: a ordem dos elementos é a de sobreposição, não a de aparição. -->
+    {@render plank(PLANKS.post, visible('post'))}
+    {@render plank(PLANKS.base, visible('base'))}
+    {@render plank(PLANKS.beam, visible('beam'))}
+    {@render plank(PLANKS.brace, visible('beam'), 'translate(70 50) rotate(-45)', true)}
 
-  <!-- Só a corda e o boneco balançam na derrota. -->
-  <g class="hanged" data-dead={dead}>
-    <g class="rope" data-visible={visible('rope')}>
-      <path class="rope-edge" d={rope} />
-      <path class="rope-core" d={rope} />
-      <path class="rope-twist" d={rope} />
-    </g>
-    {@render stroke('head')}
-    {@render stroke('body')}
-    {@render stroke('armR')}
-    {@render stroke('armL')}
-    {@render stroke('legR')}
-    {@render stroke('legL')}
-    <!-- O nó vem depois do boneco: fica por cima da cabeça e do tronco, atado ao pescoço. -->
-    <g class="knot" data-visible={knotVisible}>
-      <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
-      <path class="coil" d="M126 90h12M126 94h12" />
-    </g>
-    {#if visible('head')}
-      {#if dead}
-        <path class="face" d="M123 68l5 5M128 68l-5 5M136 68l5 5M141 68l-5 5" />
-      {:else}
-        <path class="face" d="M126 71h.01M138 71h.01" />
+    <!-- Só a corda e o boneco balançam na derrota. -->
+    <g class="hanged" data-dead={dead}>
+      <g class="rope" data-visible={visible('rope')}>
+        <path class="rope-edge" d={rope} />
+        <path class="rope-core" d={rope} />
+        <path class="rope-twist" d={rope} />
+      </g>
+      {@render stroke('head')}
+      {@render stroke('body')}
+      {@render stroke('armR')}
+      {@render stroke('armL')}
+      {@render stroke('legR')}
+      {@render stroke('legL')}
+      <!-- O nó vem depois do boneco: fica por cima da cabeça e do tronco, atado ao pescoço. -->
+      <g class="knot" data-visible={knotVisible}>
+        <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
+        <path class="coil" d="M126 90h12M126 94h12" />
+      </g>
+      {#if visible('head')}
+        {#if dead}
+          <path class="face" d="M123 68l5 5M128 68l-5 5M136 68l5 5M141 68l-5 5" />
+        {:else}
+          <path class="face" d="M126 71h.01M138 71h.01" />
+        {/if}
       {/if}
-    {/if}
+    </g>
   </g>
 </svg>
 

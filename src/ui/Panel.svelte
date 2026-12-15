@@ -2,8 +2,8 @@
   import type { Snippet } from 'svelte';
 
   interface Props {
-    /** "crt" é a tela clara do boneco; "dots" é o padrão dos painéis. */
-    texture?: 'plain' | 'dots' | 'crt';
+    /** "dots" é o padrão dos painéis. */
+    texture?: 'plain' | 'dots';
     tone?: 'surface' | 'primary' | 'sunken';
     padding?: 'none' | 'md' | 'lg';
     as?: 'section' | 'div' | 'header' | 'aside';
@@ -23,7 +23,7 @@
 
 <svelte:element
   this={as}
-  class={['panel', texture === 'dots' && 'texture-dots', texture === 'crt' && 'texture-crt']}
+  class={['panel', texture === 'dots' && 'texture-dots']}
   data-tone={tone}
   data-padding={padding}
   aria-label={label}

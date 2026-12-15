@@ -9,7 +9,7 @@
   import { navigation } from '../../app/navigation.svelte';
   import { i18n } from '../../i18n/i18n.svelte';
   import { game } from '../../stores/game.svelte';
-  import Panel from '../../ui/Panel.svelte';
+  import CrtScreen from '../../ui/CrtScreen.svelte';
   import Screen from '../../ui/Screen.svelte';
   import { toasts } from '../../ui/toasts.svelte';
   import HangmanFigure from './HangmanFigure.svelte';
@@ -159,9 +159,7 @@
 
     <div class="board" data-lost={game.status === 'lost'}>
       <div class="stage" use:shake={feedback.shake}>
-        <Panel texture="crt" tone="sunken" padding="md">
-          <div class="figure"><HangmanFigure attemptsLeft={game.attemptsLeft} /></div>
-        </Panel>
+        <CrtScreen><HangmanFigure attemptsLeft={game.attemptsLeft} /></CrtScreen>
       </div>
       <div class="play">
         <WordDisplay round={session.round} />
@@ -204,8 +202,13 @@
     filter: saturate(0.35);
   }
 
-  .figure {
-    block-size: clamp(9rem, 32dvh, 20rem);
+  /* A tela se ajusta à altura disponível, sem passar da largura da coluna. */
+  .stage {
+    --crt-size: min(clamp(10rem, 32dvh, 20rem), 100cqi);
+
+    display: grid;
+    justify-items: center;
+    container-type: inline-size;
   }
 
   .play {
@@ -223,8 +226,8 @@
       align-items: center;
     }
 
-    .figure {
-      block-size: clamp(12rem, 55dvh, 26rem);
+    .stage {
+      --crt-size: min(clamp(12rem, 55dvh, 26rem), 100cqi);
     }
   }
 
