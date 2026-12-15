@@ -75,19 +75,23 @@
 
   // Boneco de palito: cada traço é desenhado do começo ao fim quando aparece.
   const STROKES = {
-    head: ['M132 68a14 14 0 1 1 0 28a14 14 0 1 1 0-28'],
-    body: ['M132 96v52'],
-    armR: ['M132 108l22 22'],
-    armL: ['M132 108l-22 22'],
-    legR: ['M132 148l18 38'],
-    legL: ['M132 148l-18 38'],
+    head: ['M132 58a14 14 0 1 1 0 28a14 14 0 1 1 0-28'],
+    body: ['M132 86v52'],
+    armR: ['M132 98l22 22'],
+    armL: ['M132 98l-22 22'],
+    legR: ['M132 138l18 38'],
+    legL: ['M132 138l-18 38'],
   } as const;
 
   const shown = $derived(ORDER.length - attemptsLeft);
-  const ROPE = 'M132 27v25';
-  const LOOP = 'M132 62C100 62 100 102 132 102C164 102 164 62 132 62Z';
 
   const visible = (part: Part) => ORDER.indexOf(part) < shown;
+
+  // A corda desce até a altura do pescoço. Com a cabeça, termina dentro do contorno do topo
+  // dela, como se passasse por trás até o pescoço.
+  const rope = $derived(visible('head') ? 'M132 27V57' : 'M132 27V87');
+  // O nó fica na ponta da corda, some enquanto só há a cabeça e volta atado ao pescoço.
+  const knotVisible = $derived(visible('rope') && (!visible('head') || visible('body')));
   const dead = $derived(attemptsLeft <= 0);
 </script>
 
@@ -119,14 +123,9 @@
   <!-- Só a corda e o boneco balançam na derrota. -->
   <g class="hanged" data-dead={dead}>
     <g class="rope" data-visible={visible('rope')}>
-      <!-- Corda, nó enrolado e o laço onde a cabeça vai ficar. -->
-      <path class="rope-edge" d={ROPE} />
-      <path class="loop-edge" d={LOOP} />
-      <path class="rope-core" d={ROPE} />
-      <path class="rope-twist" d={ROPE} />
-      <path class="loop" d={LOOP} />
-      <rect class="knot" x="126" y="50" width="12" height="13" rx="3" />
-      <path class="coil" d="M126 54.5h12M126 58.5h12" />
+      <path class="rope-edge" d={rope} />
+      <path class="rope-core" d={rope} />
+      <path class="rope-twist" d={rope} />
     </g>
     {@render stroke('head')}
     {@render stroke('body')}
@@ -134,11 +133,16 @@
     {@render stroke('armL')}
     {@render stroke('legR')}
     {@render stroke('legL')}
+    <!-- O nó vem depois do boneco: fica por cima da cabeça e do tronco, atado ao pescoço. -->
+    <g class="knot" data-visible={knotVisible}>
+      <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
+      <path class="coil" d="M126 90h12M126 94h12" />
+    </g>
     {#if visible('head')}
       {#if dead}
-        <path class="face" d="M123 78l5 5M128 78l-5 5M136 78l5 5M141 78l-5 5" />
+        <path class="face" d="M123 68l5 5M128 68l-5 5M136 68l5 5M141 68l-5 5" />
       {:else}
-        <path class="face" d="M126 81h.01M138 81h.01" />
+        <path class="face" d="M126 71h.01M138 71h.01" />
       {/if}
     {/if}
   </g>
@@ -219,34 +223,19 @@
   }
 
   .rope-edge,
-  .loop-edge,
   .rope-core,
-  .rope-twist,
-  .loop {
+  .rope-twist {
     fill: none;
   }
 
-  .rope-edge,
-  .loop-edge {
-    stroke: var(--color-border);
-  }
-
   .rope-edge {
+    stroke: var(--color-border);
     stroke-width: 9;
   }
 
   .rope-core,
   .rope-twist {
     stroke-width: 6;
-  }
-
-  .loop-edge {
-    stroke-width: 7;
-  }
-
-  .loop {
-    stroke: var(--rope);
-    stroke-width: 4;
   }
 
   .rope-core {
@@ -258,7 +247,18 @@
     stroke-dasharray: 2 3;
   }
 
+  /* O nó aparece quando a corda termina de descer ou o tronco termina de ser desenhado. */
   .knot {
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .knot[data-visible='true'] {
+    opacity: 1;
+    transition-delay: var(--dur-slow);
+  }
+
+  .knot-body {
     fill: var(--rope);
     stroke: var(--color-border);
     stroke-width: 1.5;

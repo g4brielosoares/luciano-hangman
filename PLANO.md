@@ -335,7 +335,7 @@ Todas geradas por CSS/SVG inline: nenhuma imagem para baixar, nítidas em qualqu
 
 ### 7.5 O boneco
 
-SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas** (caem no lugar e os pregos entram logo depois), com **corda** trançada terminando num nó e num **laço**, e o **boneco de palito** com traço um pouco mais fino; cada membro aparece sozinho. Tudo com contorno em `--ink` e sombra dura (mesma linguagem dos botões).
+SVG ilustrado: a estrutura é feita de **tábuas de madeira pregadas** (caem no lugar e os pregos entram logo depois), com **corda** trançada que desce até a altura do pescoço (quando a cabeça aparece, a corda para no topo dela, como se passasse por trás; o **nó** aparece na ponta da corda, some enquanto só há a cabeça e volta atado ao pescoço junto com o tronco), e o **boneco de palito** com traço um pouco mais fino; cada membro aparece sozinho. Tudo com contorno em `--ink` e sombra dura (mesma linguagem dos botões).
 
 São 10 partes, exibidas conforme as **tentativas restantes** (o estágio continua sendo o número absoluto de tentativas, como no original). Como há mais partes que tentativas, cada dificuldade já começa com as primeiras montadas: Fácil (9) com a base, Médio (8) com base e poste, Difícil (7) com base, poste, viga e diagonal.
 
@@ -345,9 +345,9 @@ São 10 partes, exibidas conforme as **tentativas restantes** (o estágio contin
 | 9 | tábua da base |
 | 8 | + poste |
 | 7 | + viga e mão-francesa (tábua diagonal), pregadas em sequência |
-| 6 | + corda com laço |
-| 5 | + cabeça |
-| 4 | + tronco |
+| 6 | + corda até a altura do pescoço, com o nó na ponta |
+| 5 | + cabeça (o nó some) |
+| 4 | + tronco (o nó volta, atado ao pescoço) |
 | 3 | + braço direito |
 | 2 | + braço esquerdo |
 | 1 | + perna direita |
