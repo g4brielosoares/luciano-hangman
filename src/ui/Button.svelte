@@ -4,6 +4,7 @@
   import Icon from './Icon.svelte';
   import type { IconName } from './icons';
   import { feedback } from '../services/feedback.svelte';
+  import { focusOnMount } from '../actions/focus';
   import Kbd from './Kbd.svelte';
   import type { Variant } from './variants';
 
@@ -53,6 +54,7 @@
   data-size={size}
   data-block={block}
   {...rest}
+  use:focusOnMount={rest.autofocus === true}
   onclick={handleClick}
   onfocus={handleFocus}
 >

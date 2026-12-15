@@ -21,7 +21,8 @@ async function startGameWithKeyboard(page: Page) {
   // A tela de título carrega sob demanda: o Enter só vale depois que "Jogar" tem o foco.
   await expect(page.getByRole('button', { name: 'Jogar', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Novo jogo' })).toBeVisible();
+  // Também espera o foco em "Começar": durante a transição de tela, o Enter é ignorado.
+  await expect(page.getByRole('button', { name: /Começar/ })).toBeFocused();
   await page.keyboard.press('Enter'); // Novo jogo: Enter começa.
   await expect(page.getByRole('group', { name: 'Teclado' })).toBeVisible();
 }
