@@ -99,7 +99,7 @@
   --shadow-none: 0 0 0 var(--ink);
 
   /* A sombra dura invertida: um buraco na superfície, com a borda de cima projetando para dentro. */
-  --shadow-hole-sm: inset 0 var(--depth-sm) 0 var(--ink);
+  --shadow-hole-sm: inset 0 var(--depth-sm) 0 rgb(13 38 24 / 25%);
   --shadow-screen: inset 0 0.25rem 1.25rem rgb(13 38 24 / 35%);
 
   /* Recuo do desenho dentro da tela de tubo, longe dos cantos curvos. */

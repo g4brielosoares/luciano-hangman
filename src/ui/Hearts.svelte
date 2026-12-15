@@ -93,11 +93,11 @@
   }
 
   [data-lost='true'] .left {
-    transform: translateX(-0.9px);
+    transform: translateX(-1.5px);
   }
 
   [data-lost='true'] .right {
-    transform: translateX(0.9px);
+    transform: translateX(1.5px);
   }
 
   /* Última vida: bate como um coração. */

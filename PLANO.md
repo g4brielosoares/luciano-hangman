@@ -473,7 +473,7 @@ Componentes genéricos, sem regra de jogo, reutilizados em todas as telas:
 | `Button` | Variantes `primary` / `secondary` / `ghost` / `danger`, tamanhos `md` / `lg`, ícone opcional, atalho exibido (ex.: `ENTER`). Toca os sons de foco e confirmação. |
 | `IconButton` | Botão quadrado só com ícone e `aria-label` obrigatório |
 | `KeyCap` | Tecla 3D com estados `idle` / `correct` / `wrong` / `disabled`. Usada no teclado virtual **e** para mostrar atalhos. |
-| `LetterTile` | Bloco de letra com estados `hidden` / `revealed` / `hinted` / `missed` (palavra revelada na derrota); a escondida é um buraco: borda e sombra dura invertida para dentro, no topo |
+| `LetterTile` | Bloco de letra com estados `hidden` / `revealed` / `hinted` / `missed` (palavra revelada na derrota); a escondida é um buraco: borda e sombra dura translúcida invertida para dentro, no topo |
 | `Panel` | Superfície com borda, sombra dura e textura (`dots` / `plain`) |
 | `CrtScreen` | Tela de TV de tubo 1:1: contorno abaulado (máscara + borda do mesmo path), scanlines, vinheta e reflexo; o desenho dentro recebe a distorção de barril de `ui/crt.ts` |
 | `OptionGroup` + `OptionCard` | Grupo de rádio acessível, navegável por setas |
