@@ -151,8 +151,12 @@
       bind:value={difficulty}
       options={[
         { value: 'easy', title: t.setup.difficulties.easy },
-        { value: 'medium', title: t.setup.difficulties.medium },
-        { value: 'hard', title: t.setup.difficulties.hard },
+        {
+          value: 'medium',
+          title: t.setup.difficulties.medium,
+          color: 'var(--color-highlight)',
+        },
+        { value: 'hard', title: t.setup.difficulties.hard, color: 'var(--color-danger)' },
       ]}
     >
       {#snippet extra()}

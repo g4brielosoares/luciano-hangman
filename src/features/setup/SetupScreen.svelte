@@ -21,10 +21,18 @@
 
   const t = $derived(i18n.t.setup);
 
+  /** Cor de cada nível quando escolhido: sobe do verde ao vermelho com a dificuldade. */
+  const DIFFICULTY_COLORS: Record<DifficultyId, string> = {
+    easy: 'var(--color-primary)',
+    medium: 'var(--color-highlight)',
+    hard: 'var(--color-danger)',
+  };
+
   const difficultyOptions = $derived(
     DIFFICULTY_IDS.map((id) => ({
       value: id,
       title: t.difficulties[id],
+      color: DIFFICULTY_COLORS[id],
     })),
   );
 
