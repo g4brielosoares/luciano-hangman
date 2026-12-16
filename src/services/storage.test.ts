@@ -32,7 +32,7 @@ describe('parseSaveData', () => {
         medium: { best: 9, streak: 0 },
         hard: { best: 1, streak: 1 },
       },
-      settings: { locale: 'en', difficulty: 'hard', volume: 0.3, muted: true },
+      settings: { locale: 'en', difficulty: 'hard', volume: 0.3, muted: true, lucianoMode: true },
       activeSession: session,
     } as const;
     expect(parseSaveData(JSON.stringify(data), [])).toEqual(data);
@@ -49,6 +49,7 @@ describe('parseSaveData', () => {
         difficulty: 'impossível',
         volume: 4,
         muted: 'sim',
+        lucianoMode: 1,
       },
     });
     const data = parseSaveData(raw, ['en']);
@@ -62,6 +63,7 @@ describe('parseSaveData', () => {
       difficulty: 'medium',
       volume: 0.7,
       muted: false,
+      lucianoMode: false,
     });
   });
 
