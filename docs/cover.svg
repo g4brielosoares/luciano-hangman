@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="title desc">
   <title id="title">HANGMAN</title>
-  <desc id="desc">O jogo da forca em estilo arcade: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
+  <desc id="desc">O jogo da forca: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
   <defs>
     <style>
       @font-face {
@@ -75,7 +75,7 @@
     <text x="455" y="208" fill="#0d2618" stroke="#0d2618" stroke-width="10" stroke-linejoin="round">HANGMAN</text>
     <text x="452" y="205" fill="url(#stripes)" stroke="#0d2618" stroke-width="10" stroke-linejoin="round" paint-order="stroke">HANGMAN</text>
   </g>
-  <text x="456" y="275" font-size="38" font-weight="800" fill="#0d2618">O jogo da forca, em estilo arcade</text>
+  <text x="456" y="275" font-size="38" font-weight="800" fill="#0d2618">O jogo da forca</text>
   <g transform="translate(458 309) scale(1.75)" stroke="#0d2618" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C7 17 2.5 13.5 2.5 8.5A4.75 4.75 0 0 1 12 6.4A4.75 4.75 0 0 1 21.5 8.5C21.5 13.5 17 17 12 20.5Z" fill="#ff5c5c"/>
          <path d="M5.6 8.6a2.6 2.6 0 0 1 2.3-2.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
   <g transform="translate(514.7 309) scale(1.75)" stroke="#0d2618" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C7 17 2.5 13.5 2.5 8.5A4.75 4.75 0 0 1 12 6.4A4.75 4.75 0 0 1 21.5 8.5C21.5 13.5 17 17 12 20.5Z" fill="#ff5c5c"/>

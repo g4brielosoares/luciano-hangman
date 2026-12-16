@@ -1,11 +1,9 @@
 <p align="center">
-  <img src="docs/cover.svg" alt="HANGMAN: o jogo da forca, em estilo arcade" width="100%">
+  <img src="docs/cover.svg" alt="HANGMAN: o jogo da forca" width="100%">
 </p>
 
 <p align="center">
   <a href="https://hangman.soareso.com"><strong>Jogar agora</strong></a>
-  ·
-  <a href="PLANO.md">Plano do projeto</a>
   ·
   <a href="https://github.com/g4brielosoares/Hangman">Versão original em C++</a>
 </p>
@@ -80,7 +78,7 @@ src/
 └── styles/     tokens, base, texturas e superfícies em relevo
 ```
 
-O domínio não toca som nem animação: ele emite eventos (`letter-missed`, `round-won`…), e um único serviço os traduz em som, animação e vibração. As regras de lint garantem essas fronteiras, e cores, espaços e durações só podem vir dos tokens. Os detalhes estão no [PLANO.md](PLANO.md).
+O domínio não toca som nem animação: ele emite eventos (`letter-missed`, `round-won`…), e um único serviço os traduz em som, animação e vibração. As regras de lint garantem essas fronteiras, e cores, espaços e durações só podem vir dos tokens.
 
 ## Desenvolvimento
 
@@ -104,16 +102,5 @@ npm run dev
 | `npm test`                        | Testes de unidade (Vitest)                                                |
 | `npm run test:e2e`                | Testes ponta a ponta no build (rode `npm run build` antes), na porta 4174 |
 | `npm run cf:dev`                  | Roda o build no ambiente local da Cloudflare                              |
-| `npm run icons`                   | Regera os ícones do PWA a partir de `public/favicon.svg`                  |
+| `npm run icons`                   | Regera o favicon e os ícones do PWA a partir do rosto rindo               |
 | `npm run cover`                   | Regera a capa deste README (`docs/cover.svg`)                             |
-
-## Deploy
-
-Feito pelo painel da Cloudflare (_Workers & Pages → Create → Import a repository_):
-
-| Campo          | Valor                 |
-| -------------- | --------------------- |
-| Build command  | `npm run build`       |
-| Deploy command | `npx wrangler deploy` |
-
-O [wrangler.jsonc](wrangler.jsonc) serve só os arquivos estáticos de `dist/`, sem código de servidor, no domínio `hangman.soareso.com`. O deploy cria o DNS e o certificado; a zona `soareso.com` precisa estar na mesma conta. O GitHub Actions ([ci.yml](.github/workflows/ci.yml)) apenas verifica tipos, lint, testes e build: ele não publica nada.
