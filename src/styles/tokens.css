@@ -140,8 +140,8 @@
   --crt-glow: drop-shadow(0 0 0.2rem rgb(84 217 138 / 70%));
 
   /* Franjas de cor nas bordas dos traços da tela (aberração cromática). */
-  --crt-fringe-left: rgb(255 40 80 / 35%);
-  --crt-fringe-right: rgb(40 120 255 / 35%);
+  --crt-fringe-left: rgb(255 40 80 / 55%);
+  --crt-fringe-right: rgb(40 120 255 / 55%);
 
   /* Cintilação da imagem: quanto o brilho cai nos quadros mais escuros. */
   --crt-flicker-dim: 0.82;
