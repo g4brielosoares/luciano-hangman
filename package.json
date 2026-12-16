@@ -15,7 +15,7 @@
     "test:e2e": "playwright test",
     "cf:dev": "npm run build && wrangler dev",
     "icons": "node scripts/generate-icons.mjs",
-    "cover": "node scripts/generate-cover.mjs",
+    "docs:images": "node scripts/generate-docs-images.mjs",
     "dev:lan": "vite --host",
     "preview:lan": "vite build && vite preview --host"
   },

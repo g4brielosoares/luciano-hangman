@@ -103,4 +103,4 @@ npm run dev
 | `npm run test:e2e`                | Testes ponta a ponta no build (rode `npm run build` antes), na porta 4174 |
 | `npm run cf:dev`                  | Roda o build no ambiente local da Cloudflare                              |
 | `npm run icons`                   | Regera o favicon e os ícones do PWA a partir do rosto rindo               |
-| `npm run cover`                   | Regera a capa deste README (`docs/cover.svg`)                             |
+| `npm run docs:images`             | Regera a capa e as capturas de tela deste README (pasta `docs/`)          |
