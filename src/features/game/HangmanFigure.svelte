@@ -368,20 +368,28 @@
     stroke-width: 5;
   }
 
-  /* Derrota: o boneco balança preso na viga; a estrutura fica parada. */
+  /*
+   * Derrota: o boneco balança preso na viga; a estrutura fica parada. É um pêndulo: vai de
+   * um extremo ao outro e volta (alternate), desacelerando só nas pontas, onde inverte o
+   * sentido. O atraso negativo de 1/4 do ciclo faz o balanço começar no centro, já em
+   * movimento, em vez de saltar para um dos extremos.
+   */
   .hanged[data-dead='true'] {
     transform-box: view-box;
     transform-origin: 132px 27px;
-    animation: sway var(--dur-sway) var(--ease-in-out) infinite;
+    --sway-swing: calc(var(--dur-sway) / 2);
+    --sway-start: calc(var(--dur-sway) / -4);
+
+    animation: sway var(--sway-swing) var(--ease-in-out) var(--sway-start) infinite alternate both;
   }
 
   @keyframes sway {
-    25% {
-      transform: rotate(4deg);
+    from {
+      transform: rotate(-4deg);
     }
 
-    75% {
-      transform: rotate(-4deg);
+    to {
+      transform: rotate(4deg);
     }
   }
 
