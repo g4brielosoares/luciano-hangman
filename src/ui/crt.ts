@@ -31,7 +31,7 @@ export const BARREL_SCALE = 0.12;
  * Baixa definição da imagem, também em frações do lado da tela: o tamanho dos blocos da
  * pixelização, o quanto as franjas de cor se afastam do traço e o desfoque final.
  */
-export const PIXEL_SCALE = 1 / 125;
+export const PIXEL_SCALE = 1 / 160;
 export const FRINGE_SCALE = 1 / 220;
 export const BLUR_SCALE = 1 / 450;
 
