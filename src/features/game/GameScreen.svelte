@@ -8,7 +8,9 @@
   import { feedback } from '../../services/feedback.svelte';
   import { navigation } from '../../app/navigation.svelte';
   import { i18n } from '../../i18n/i18n.svelte';
+  import { wordLanguageFor } from '../../i18n/locale';
   import { game } from '../../stores/game.svelte';
+  import { settings } from '../../stores/settings.svelte';
   import CrtScreen from '../../ui/CrtScreen.svelte';
   import Screen from '../../ui/Screen.svelte';
   import { toasts } from '../../ui/toasts.svelte';
@@ -85,7 +87,8 @@
     resultOpen = false;
     outcome = null;
     feedback.reset();
-    game.next();
+    // Trocar o idioma no meio da palavra só vale a partir da próxima.
+    game.next(wordLanguageFor(settings.current.locale));
   }
 
   function toMenu() {

@@ -137,6 +137,69 @@ test('o idioma troca na hora, fica salvo e vale para as palavras', async ({ page
   expect(language).toBe('en');
 });
 
+test('trocar o idioma no meio da palavra só vale a partir da próxima', async ({ page }) => {
+  await startGameWithKeyboard(page);
+  const session = () =>
+    page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('hangman:v1') ?? '{}').activeSession as {
+          language: string;
+          round: { key: string };
+        },
+    );
+  const before = await session();
+  expect(before.language).toBe('pt');
+
+  await page.getByRole('button', { name: 'Pausar' }).click();
+  await page.getByRole('dialog', { name: 'Pausa' }).getByRole('button', { name: 'Opções' }).click();
+  await page.locator('label', { hasText: 'English' }).click();
+  await page.keyboard.press('Escape'); // fecha as opções
+  await page.getByRole('button', { name: 'Resume' }).click();
+
+  // A palavra em andamento continua a mesma, em português.
+  expect(await session()).toMatchObject({ language: 'pt', round: { key: before.round.key } });
+
+  for (const letter of uniqueLetters(before.round.key)) {
+    await page.keyboard.press(letter.toLowerCase());
+  }
+  await page
+    .getByRole('dialog', { name: 'You won!' })
+    .getByRole('button', { name: /Next word/ })
+    .click();
+
+  const after = await session();
+  expect(after.language).toBe('en');
+  expect(after.round.key).not.toBe(before.round.key);
+});
+
+test('as palavras sorteadas ficam salvas para não voltarem na próxima visita', async ({ page }) => {
+  await startGameWithKeyboard(page);
+  const saved = () =>
+    page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('hangman:v1') ?? '{}');
+      return {
+        word: data.activeSession.round.word as string,
+        used: (data.wordBags.pt.used as string[]).map((word) => word.toUpperCase()),
+      };
+    });
+  const first = await saved();
+  expect(first.used).toEqual([first.word]);
+
+  // Nova visita: a próxima palavra sai das que faltam, e a lista de usadas cresce.
+  await page.reload();
+  await page.getByRole('button', { name: 'Continuar partida' }).click();
+  await page.getByRole('button', { name: 'Pausar' }).click();
+  await page.getByRole('button', { name: 'Desistir' }).click();
+  await page
+    .getByRole('dialog', { name: /Desistir/ })
+    .getByRole('button', { name: 'Desistir' })
+    .click();
+  await page.getByRole('button', { name: /Próxima palavra/ }).click();
+  const second = await saved();
+  expect(second.word).not.toBe(first.word);
+  expect(second.used).toEqual([first.word, second.word]);
+});
+
 test('Esc abre a pausa e outro Esc continua o jogo', async ({ page }) => {
   await startGameWithKeyboard(page);
   const pause = page.getByRole('dialog', { name: 'Pausa' });

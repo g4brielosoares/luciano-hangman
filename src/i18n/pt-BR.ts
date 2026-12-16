@@ -14,7 +14,8 @@ export const ptBR = {
   },
   home: {
     tagline: 'O jogo da forca',
-    pressStart: 'Aperte Enter para jogar',
+    /** A tecla Enter aparece desenhada entre as duas partes. */
+    pressStart: { before: 'Aperte', after: 'para jogar' },
     play: 'Jogar',
     resume: 'Continuar partida',
     howToPlay: 'Como jogar',
@@ -81,7 +82,8 @@ export const ptBR = {
   options: {
     title: 'Opções',
     language: 'Idioma',
-    languageNote: 'Vale para a interface e para as palavras. A palavra em jogo não muda.',
+    languageNote:
+      'Vale para a interface e para as palavras. A palavra em jogo não muda; a próxima já vem no idioma escolhido.',
     sound: 'Som',
     volume: 'Volume',
     mute: 'Desligar som',
@@ -91,9 +93,11 @@ export const ptBR = {
     title: 'Como jogar',
     goal: 'Descubra a palavra secreta letra por letra antes que o boneco seja enforcado.',
     rules: [
-      'Cada letra errada desenha uma parte do boneco.',
-      'A dica revela uma letra oculta. Você ganha um pedaço de dica ao fim de cada palavra.',
-      'Acertar palavras seguidas aumenta sua sequência. Errar uma zera.',
+      'Cada letra errada custa um coração e acrescenta uma parte ao desenho da forca. Sem corações, a palavra está perdida.',
+      'Letra repetida não custa nada, e acentos não importam: C revela Ç, A revela Á e Ã.',
+      'A dica revela todas as posições de uma letra ainda oculta.',
+      'Ao fim de cada palavra você ganha um pedaço de dica (maior na vitória), até juntar 5.',
+      'Acertar palavras seguidas aumenta sua sequência; perder ou desistir zera. Cada dificuldade tem seu recorde.',
     ],
     keysTitle: 'Teclas',
     keys: {

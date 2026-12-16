@@ -37,9 +37,17 @@ export function startSession(options: SessionOptions, word: string): Session {
   };
 }
 
-/** Próxima palavra da sessão. Dicas, streak e recorde continuam; as tentativas reiniciam. */
-export function nextRound(session: Session, word: string): Session {
-  return { ...session, round: createRound(word, DIFFICULTIES[session.difficulty].attempts) };
+/**
+ * Próxima palavra da sessão. Dicas, streak e recorde continuam; as tentativas reiniciam.
+ * `language` é o idioma da palavra nova: se o jogador trocou o idioma no meio da rodada,
+ * a palavra em andamento terminou no antigo e a sessão segue no novo a partir daqui.
+ */
+export function nextRound(session: Session, word: string, language: WordLanguage): Session {
+  return {
+    ...session,
+    language,
+    round: createRound(word, DIFFICULTIES[session.difficulty].attempts),
+  };
 }
 
 export function hintsAvailable(session: Session): number {

@@ -1,5 +1,6 @@
 import { DIFFICULTY_IDS } from '../domain/rules';
 import type { DifficultyId, Session, WordLanguage } from '../domain/types';
+import type { BagState } from '../domain/words';
 import { detectLocale, isLocale, type Locale } from '../i18n/locale';
 
 export const STORAGE_KEY = 'hangman:v1';
@@ -23,6 +24,8 @@ export interface SaveData {
   readonly settings: Settings;
   /** Rodada em andamento, retomada ao reabrir o jogo. */
   readonly activeSession?: Session | undefined;
+  /** Palavras já sorteadas no ciclo de cada idioma, para não repetirem entre visitas. */
+  readonly wordBags?: Partial<Record<WordLanguage, BagState>> | undefined;
 }
 
 /** Valores da primeira visita: o idioma (interface e palavras) segue o navegador. */
@@ -78,6 +81,7 @@ export function parseSaveData(raw: string | null, languages: readonly string[] =
       muted: typeof settings['muted'] === 'boolean' ? settings['muted'] : fallback.muted,
     },
     activeSession: isSession(data['activeSession']) ? data['activeSession'] : undefined,
+    wordBags: parseWordBags(data['wordBags']),
   };
 }
 
@@ -133,6 +137,24 @@ function isLetterList(value: unknown): boolean {
   return (
     Array.isArray(value) && value.every((item) => typeof item === 'string' && /^[A-Z]$/.test(item))
   );
+}
+
+function isBagState(value: unknown): value is BagState {
+  return (
+    isObject(value) &&
+    Array.isArray(value['used']) &&
+    value['used'].every((word) => typeof word === 'string') &&
+    (value['last'] === undefined || typeof value['last'] === 'string')
+  );
+}
+
+/** Só os idiomas com estado válido; o resto recomeça um ciclo novo. */
+function parseWordBags(value: unknown): SaveData['wordBags'] {
+  if (!isObject(value)) return undefined;
+  const entries = Object.entries(value).filter(
+    (entry): entry is [WordLanguage, BagState] => isWordLanguage(entry[0]) && isBagState(entry[1]),
+  );
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
 
 function isSession(value: unknown): value is Session {

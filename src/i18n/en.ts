@@ -13,7 +13,7 @@ export const en = {
   },
   home: {
     tagline: 'The word-guessing game',
-    pressStart: 'Press Enter to play',
+    pressStart: { before: 'Press', after: 'to play' },
     play: 'Play',
     resume: 'Resume game',
     howToPlay: 'How to play',
@@ -80,7 +80,8 @@ export const en = {
   options: {
     title: 'Options',
     language: 'Language',
-    languageNote: 'Applies to the interface and the words. The word in play stays the same.',
+    languageNote:
+      'Applies to the interface and the words. The word in play stays the same; the next one comes in the new language.',
     sound: 'Sound',
     volume: 'Volume',
     mute: 'Turn sound off',
@@ -90,9 +91,11 @@ export const en = {
     title: 'How to play',
     goal: 'Find the secret word letter by letter before the figure is hanged.',
     rules: [
-      'Each wrong letter draws one part of the figure.',
-      'A hint reveals a hidden letter. You earn part of a hint at the end of every word.',
-      'Winning words in a row builds your streak. Losing one resets it.',
+      'Each wrong letter costs a heart and adds a piece to the gallows drawing. Out of hearts, the word is lost.',
+      'Repeating a letter costs nothing, and accents do not matter.',
+      'A hint reveals every position of a letter that is still hidden.',
+      'At the end of each word you earn part of a hint (more for a win), up to 5.',
+      'Winning words in a row builds your streak; losing or giving up resets it. Each difficulty keeps its own record.',
     ],
     keysTitle: 'Keys',
     keys: {

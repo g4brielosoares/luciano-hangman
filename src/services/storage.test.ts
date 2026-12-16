@@ -79,4 +79,22 @@ describe('parseSaveData', () => {
     const raw = JSON.stringify({ ...defaultSaveData(), activeSession: broken });
     expect(parseSaveData(raw, []).activeSession).toBeUndefined();
   });
+
+  it('lê as palavras já sorteadas por idioma e descarta o que for inválido', () => {
+    const raw = JSON.stringify({
+      ...defaultSaveData(),
+      wordBags: {
+        pt: { used: ['casa', 'bola'], last: 'bola' },
+        en: { used: ['ok', 3] },
+        xx: { used: [] },
+      },
+    });
+    expect(parseSaveData(raw, []).wordBags).toEqual({
+      pt: { used: ['casa', 'bola'], last: 'bola' },
+    });
+  });
+
+  it('saves antigos, sem palavras sorteadas, continuam válidos', () => {
+    expect(parseSaveData(JSON.stringify(defaultSaveData()), []).wordBags).toBeUndefined();
+  });
 });

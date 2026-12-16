@@ -51,7 +51,7 @@
     padding: 0 var(--space-2);
     font-weight: var(--weight-black);
     color: var(--color-text-muted);
-    text-decoration: line-through var(--border-width) var(--color-danger);
+    text-decoration: line-through var(--border-width) var(--color-strike);
     background-color: var(--color-danger-soft);
     border-radius: var(--radius-sm);
   }
