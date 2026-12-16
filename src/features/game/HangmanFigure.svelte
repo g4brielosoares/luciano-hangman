@@ -179,7 +179,7 @@
     {@render plank(PLANKS.brace, visible('beam'), 'translate(71.25 48.75) rotate(-45)', true)}
 
     <!-- Só a corda e o boneco balançam na derrota. -->
-    <g class="hanged" data-dead={dead}>
+    <g class="hanged" data-dead={dead} data-luciano={luciano}>
       <g class="rope" data-visible={visible('rope')}>
         <path class="rope-edge" d={rope} />
         <path class="rope-core" d={rope} />
@@ -189,8 +189,16 @@
            corpo parece uma peça só, sem a borda de um membro cortando o outro. -->
       {#each LIMBS as part (part)}{@render stroke(part)}{/each}
       {#each LIMBS as part (part)}{@render stroke(part, true)}{/each}
-      <!-- O nó fica por cima do tronco, atado ao pescoço; a cabeça vem depois e cobre o
-           alto dele, como se o queixo encostasse na corda. -->
+      {#if luciano}
+        <!-- A gravata amarela aparece quando o tronco termina de ser desenhado. -->
+        <path
+          class="tie"
+          data-visible={visible('body')}
+          d="M128.5 88h7l-1.5 5 3 17-5 6-5-6 3-17z"
+        />
+      {/if}
+      <!-- O nó fica por cima do tronco e da gravata, atado ao pescoço; a cabeça vem depois
+           e cobre o alto dele, como se o queixo encostasse na corda. -->
       <g class="knot" data-visible={visible('rope')}>
         <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
         <path class="coil" d="M126 90h12M126 94h12" />
@@ -389,10 +397,33 @@
     opacity: 1;
   }
 
-  /* Interior do tronco e dos membros. */
+  /* Interior do tronco e dos membros: preto no modo normal, o terno verde no Luciano Hang. */
   .inner {
     stroke: var(--color-border);
     stroke-width: 5;
+  }
+
+  .hanged[data-luciano='true'] .inner {
+    stroke: var(--green-500);
+  }
+
+  /* No terno, o contorno engrossa para aparecer em volta do verde. */
+  .hanged[data-luciano='true'] .line:not(.inner) {
+    stroke-width: 9;
+  }
+
+  .tie {
+    fill: var(--gold);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .tie[data-visible='true'] {
+    opacity: 1;
+    transition-delay: var(--dur-slow);
   }
 
   /* Medo: a cabeça treme sem parar na última tentativa. */
