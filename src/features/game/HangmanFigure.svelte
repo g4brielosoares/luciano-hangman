@@ -93,6 +93,9 @@
   // dela, então a corda passa por trás até o nó.
   const rope = 'M132 27V87';
 
+  /** Tronco e membros, na ordem em que aparecem. */
+  const LIMBS = ['body', 'armR', 'armL', 'legR', 'legL'] as const;
+
   const dead = $derived(attemptsLeft <= 0);
 
   /** Lado do viewBox; o filtro de distorção cobre a área inteira. */
@@ -113,9 +116,10 @@
   </g>
 {/snippet}
 
-{#snippet stroke(part: keyof typeof STROKES)}
+<!-- Traço do boneco em duas camadas: o contorno embaixo e o interior por cima. -->
+{#snippet stroke(part: keyof typeof STROKES, inner = false)}
   {#each STROKES[part] as d, i (i)}
-    <path {d} pathLength="1" class="line" data-visible={visible(part)} />
+    <path {d} pathLength="1" class={['line', inner && 'inner']} data-visible={visible(part)} />
   {/each}
 {/snippet}
 
@@ -168,11 +172,10 @@
         <path class="rope-core" d={rope} />
         <path class="rope-twist" d={rope} />
       </g>
-      {@render stroke('body')}
-      {@render stroke('armR')}
-      {@render stroke('armL')}
-      {@render stroke('legR')}
-      {@render stroke('legL')}
+      <!-- Todos os interiores vêm depois de todos os contornos: as junções se fundem e o
+           corpo parece uma peça só, sem a borda de um membro cortando o outro. -->
+      {#each LIMBS as part (part)}{@render stroke(part)}{/each}
+      {#each LIMBS as part (part)}{@render stroke(part, true)}{/each}
       <!-- O nó fica por cima do tronco, atado ao pescoço; a cabeça vem depois e cobre o
            alto dele, como se o queixo encostasse na corda. -->
       <g class="knot" data-visible={visible('rope')}>
@@ -357,6 +360,12 @@
 
   .head-fill[data-visible='true'] {
     opacity: 1;
+  }
+
+  /* Interior do tronco e dos membros. */
+  .inner {
+    stroke: var(--color-border);
+    stroke-width: 5;
   }
 
   /* Derrota: o boneco balança preso na viga; a estrutura fica parada. */
