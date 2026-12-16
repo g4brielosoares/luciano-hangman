@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Session } from '../../domain/types';
   import { i18n } from '../../i18n/i18n.svelte';
+  import { settings } from '../../stores/settings.svelte';
   import Badge from '../../ui/Badge.svelte';
   import Button from '../../ui/Button.svelte';
   import Confetti from '../../ui/Confetti.svelte';
@@ -18,11 +19,19 @@
 
   let { open = $bindable(), session, outcome, onnext, onmenu }: Props = $props();
   const won = $derived(outcome.type === 'round-won');
+  /** Modo Luciano Hang: mais confete, só em verde e amarelo. */
+  const LUCIANO_CONFETTI = ['--green-400', '--green-500', '--gold', '--green-300', '--gold'];
 </script>
 
 <Dialog bind:open title={won ? i18n.t.result.won : i18n.t.result.lost} ondismiss={onmenu}>
   <!-- Dentro do diálogo: fica acima do fundo escuro. -->
-  {#if open && won}<Confetti />{/if}
+  {#if open && won}
+    {#if settings.current.lucianoMode}
+      <Confetti colors={LUCIANO_CONFETTI} count={150} />
+    {:else}
+      <Confetti />
+    {/if}
+  {/if}
   <div class="result" data-won={won}>
     <p class="label">{i18n.t.result.wordWas}</p>
     <div class="word"><WordDisplay round={session.round} /></div>

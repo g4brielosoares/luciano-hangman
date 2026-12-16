@@ -2,8 +2,18 @@
   import { onMount } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
 
+  interface Props {
+    /** Cores (nomes de tokens CSS), repetidas em rodízio. */
+    colors?: readonly string[];
+    count?: number;
+  }
+
+  let {
+    colors: colorTokens = ['--green-400', '--green-300', '--gold', '--paper', '--ink'],
+    count = 90,
+  }: Props = $props();
+
   /** Explosão de confete quadrado (pixels de fliperama). Some sozinha. */
-  const COUNT = 90;
   const DURATION_MS = 1800;
   const GRAVITY = 0.32;
 
@@ -18,14 +28,12 @@
     // diálogo abrir, quando o canvas ainda tem tamanho zero.
     let frame = requestAnimationFrame((now) => {
       const styles = getComputedStyle(canvas);
-      const colors = ['--green-400', '--green-300', '--gold', '--paper', '--ink'].map((name) =>
-        styles.getPropertyValue(name).trim(),
-      );
+      const colors = colorTokens.map((name) => styles.getPropertyValue(name).trim());
       const ratio = window.devicePixelRatio || 1;
       const width = (canvas.width = canvas.clientWidth * ratio);
       const height = (canvas.height = canvas.clientHeight * ratio);
 
-      const particles = Array.from({ length: COUNT }, (_, i) => ({
+      const particles = Array.from({ length: count }, (_, i) => ({
         x: width / 2,
         y: height * 0.45,
         vx: (Math.random() - 0.5) * 22 * ratio,
