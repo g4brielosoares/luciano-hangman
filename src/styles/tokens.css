@@ -133,6 +133,13 @@
     var(--green-400) 0 0.14em,
     var(--green-300) 0.14em 0.28em
   );
+
+  /* As listras do logo em amarelo: o "MAN" no modo Luciano Hang. */
+  --texture-stripes-man: repeating-linear-gradient(
+    -45deg,
+    var(--gold) 0 0.14em,
+    #ffd86b 0.14em 0.28em
+  );
   --texture-stripes-gold: repeating-linear-gradient(
     -45deg,
     var(--gold) 0 0.5rem,

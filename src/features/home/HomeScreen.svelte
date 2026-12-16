@@ -73,7 +73,7 @@
       <!-- Segredo de propósito: só o clique do mouse ou o toque contam, sem foco nem aviso.
            O mousedown não leva o foco: o Jogar continua focado e o Enter segue valendo. -->
       <div class="secret" onclick={countClick} onmousedown={(event) => event.preventDefault()}>
-        <Logo heading wave />
+        <Logo heading wave pun={settings.current.lucianoMode} />
       </div>
       <p class="tagline">{t.tagline}</p>
     </div>

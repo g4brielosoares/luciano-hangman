@@ -3,11 +3,14 @@
     size = 'xl',
     heading = false,
     wave = false,
+    pun = false,
   }: {
     size?: 'md' | 'xl';
     heading?: boolean;
     /** Na entrada e depois a cada 10 s, as letras afundam e voltam uma a uma, como teclas em onda. */
     wave?: boolean;
+    /** Modo Luciano Hang: o "MAN" fica amarelo e separa o trocadilho HANG + MAN. */
+    pun?: boolean;
   } = $props();
 
   // "HANGMAN" é a marca: não é traduzida.
@@ -23,7 +26,7 @@
   aria-label={NAME}
 >
   {#each NAME as char, i (i)}
-    <span class="char" style:--i={i} aria-hidden="true">{char}</span>
+    <span class="char" style:--i={i} data-man={pun && i >= 4} aria-hidden="true">{char}</span>
   {/each}
 </svelte:element>
 
@@ -48,6 +51,10 @@
     filter: var(--extrude-display);
     -webkit-text-stroke: var(--logo-stroke) var(--ink);
     paint-order: stroke fill;
+  }
+
+  .char[data-man='true'] {
+    background-image: var(--texture-stripes-man);
   }
 
   /* Uma letra por vez desce até o fundo do relevo e volta; a próxima começa antes.
