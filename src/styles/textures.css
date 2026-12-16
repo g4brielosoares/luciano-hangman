@@ -30,12 +30,47 @@ body::after {
   background-size: var(--texture-dots-fine-size);
 }
 
-/* "Tela" CRT clara: scanlines, vinheta e reflexo. Requer position: relative no elemento. */
+/*
+ * "Tela" CRT clara: reflexo, scanlines, grade de fósforo e vinheta, com uma cintilação leve.
+ * Requer position: relative no elemento.
+ */
 .texture-crt::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
   content: '';
-  background-image: var(--texture-glare), var(--texture-scanlines), var(--texture-vignette);
+  background-image:
+    var(--texture-glare), var(--texture-scanlines), var(--texture-phosphor), var(--texture-vignette);
   border-radius: inherit;
+  animation: crt-flicker var(--dur-flicker) var(--ease-blink) infinite;
+}
+
+/* Quadros curtos e irregulares em que as linhas e a vinheta escurecem um pouco. */
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  31% {
+    opacity: var(--crt-flicker-dim);
+  }
+
+  33% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: var(--crt-flicker-dim);
+  }
+
+  73% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texture-crt::after {
+    animation: none;
+  }
 }

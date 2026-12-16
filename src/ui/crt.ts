@@ -21,11 +21,11 @@ export const CRT_SCREEN_MASK = `url("data:image/svg+xml,${encodeURIComponent(
 )}")`;
 
 /** Intensidade da curvatura. */
-const STRENGTH = 0.06;
+const STRENGTH = 0.11;
 /** Resolução do mapa; o navegador interpola entre os pixels. */
 const MAP_SIZE = 256;
 /** Deslocamento máximo que o mapa consegue representar, em frações do lado da tela. */
-export const BARREL_SCALE = 0.08;
+export const BARREL_SCALE = 0.12;
 
 let cached: string | null | undefined;
 

@@ -236,7 +236,7 @@
     inline-size: 100%;
     block-size: 100%;
     overflow: visible;
-    filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300));
+    filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300)) var(--crt-glow);
   }
 
   /* ── Madeira ─────────────────────────────────────────────────────────── */
