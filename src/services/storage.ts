@@ -16,6 +16,8 @@ export interface Settings {
   readonly difficulty: DifficultyId;
   readonly volume: number;
   readonly muted: boolean;
+  /** Easter egg: o boneco ganha o rosto do Luciano Hang (22 cliques no título). */
+  readonly lucianoMode: boolean;
 }
 
 export interface SaveData {
@@ -43,6 +45,7 @@ export function defaultSaveData(languages: readonly string[] = []): SaveData {
       difficulty: 'medium',
       volume: 0.7,
       muted: false,
+      lucianoMode: false,
     },
   };
 }
@@ -79,6 +82,10 @@ export function parseSaveData(raw: string | null, languages: readonly string[] =
         : fallback.difficulty,
       volume: isNumberIn(settings['volume'], 0, 1) ? settings['volume'] : fallback.volume,
       muted: typeof settings['muted'] === 'boolean' ? settings['muted'] : fallback.muted,
+      lucianoMode:
+        typeof settings['lucianoMode'] === 'boolean'
+          ? settings['lucianoMode']
+          : fallback.lucianoMode,
     },
     activeSession: isSession(data['activeSession']) ? data['activeSession'] : undefined,
     wordBags: parseWordBags(data['wordBags']),

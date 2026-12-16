@@ -37,6 +37,13 @@ class Feedback {
     audio.play(SFX[name]);
   }
 
+  /** Clique no título (easter egg): cada clique sobe um pouco o tom; a virada toca uma fanfarra. */
+  easterEgg(step: number, toggled: 'on' | 'off' | null): void {
+    if (toggled === 'on') audio.play(SFX.record);
+    else if (toggled === 'off') audio.play(SFX.back);
+    else audio.play(SFX.navigate, 1 + step * 0.04);
+  }
+
   /** Nova palavra: o combo recomeça. */
   reset(): void {
     this.#combo = 0;

@@ -3,12 +3,16 @@
   import { i18n } from '../../i18n/i18n.svelte';
   import { game } from '../../stores/game.svelte';
   import { records } from '../../stores/records.svelte';
+  import { settings } from '../../stores/settings.svelte';
+  import { feedback } from '../../services/feedback.svelte';
+  import { toasts } from '../../ui/toasts.svelte';
   import Button from '../../ui/Button.svelte';
   import Kbd from '../../ui/Kbd.svelte';
   import Logo from '../../ui/Logo.svelte';
   import Stat from '../../ui/Stat.svelte';
   import Screen from '../../ui/Screen.svelte';
   import QuitDialog from '../game/QuitDialog.svelte';
+  import LucianoPop from './LucianoPop.svelte';
 
   let quitOpen = $state(false);
   const t = $derived(i18n.t.home);
@@ -17,6 +21,41 @@
     // Começar outro jogo abandona a palavra em andamento: pede confirmação.
     if (game.hasRoundInProgress) quitOpen = true;
     else navigation.go('setup');
+  }
+
+  // ── Easter egg: 22 cliques no título ligam (ou desligam) o modo Luciano Hang. ──
+  /** Cliques para virar o modo. */
+  const TOGGLE_AT = 22;
+  /** A partir deste clique o rosto surge onde se clica. */
+  const FACE_FROM = 10;
+  const FACE_MIN = 28;
+  const FACE_MAX = 71;
+
+  let clicks = $state(0);
+
+  /**
+   * Tamanho do rosto que surge a cada clique. Desligado, ele aparece no 10º clique no título
+   * e cresce até o 22º. Ligado, todo clique na tela inicial mostra o rosto grande, que
+   * encolhe a cada clique no título, até sumir antes de desligar.
+   */
+  const faceSize = $derived.by(() => {
+    const span = TOGGLE_AT - FACE_FROM;
+    const grown = settings.current.lucianoMode ? span - clicks : clicks - FACE_FROM;
+    if (grown < 0) return 0;
+    return Math.round(FACE_MIN + ((FACE_MAX - FACE_MIN) * Math.min(grown, span)) / span);
+  });
+
+  function countClick() {
+    clicks++;
+    if (clicks < TOGGLE_AT) {
+      feedback.easterEgg(clicks, null);
+      return;
+    }
+    clicks = 0;
+    const on = !settings.current.lucianoMode;
+    settings.update({ lucianoMode: on });
+    feedback.easterEgg(TOGGLE_AT, on ? 'on' : 'off');
+    toasts.show(on ? t.lucianoOn : t.lucianoOff, on ? 'highlight' : 'info');
   }
 
   function abandonAndPlay() {
@@ -30,7 +69,12 @@
 <Screen>
   <div class="home">
     <div class="marquee">
-      <Logo heading wave />
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <!-- Segredo de propósito: só o clique do mouse ou o toque contam, sem foco nem aviso.
+           O mousedown não leva o foco: o Jogar continua focado e o Enter segue valendo. -->
+      <div class="secret" onclick={countClick} onmousedown={(event) => event.preventDefault()}>
+        <Logo heading wave pun={settings.current.lucianoMode} />
+      </div>
       <p class="tagline">{t.tagline}</p>
     </div>
 
@@ -66,6 +110,7 @@
 </Screen>
 
 <QuitDialog bind:open={quitOpen} onconfirm={abandonAndPlay} />
+<LucianoPop size={faceSize} />
 
 <style>
   .home {
@@ -81,6 +126,11 @@
     display: grid;
     gap: var(--space-2);
     justify-items: center;
+  }
+
+  /* Sem seleção de texto: os cliques repetidos no título selecionariam as letras. */
+  .secret {
+    user-select: none;
   }
 
   .tagline {

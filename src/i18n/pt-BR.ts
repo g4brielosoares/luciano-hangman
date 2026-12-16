@@ -21,6 +21,8 @@ export const ptBR = {
     howToPlay: 'Como jogar',
     options: 'Opções',
     bestStreak: 'Melhor sequência',
+    lucianoOn: 'Modo Luciano Hang ativado!',
+    lucianoOff: 'Modo Luciano Hang desativado.',
   },
   setup: {
     title: 'Novo jogo',

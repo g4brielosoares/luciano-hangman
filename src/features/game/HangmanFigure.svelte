@@ -1,11 +1,20 @@
 <script lang="ts">
+  import lucianoDead from '../../assets/luciano/dead.webp';
+  import lucianoFear from '../../assets/luciano/fear.webp';
+  import lucianoLaugh from '../../assets/luciano/laugh.webp';
+  import lucianoNeutral from '../../assets/luciano/neutral.webp';
   import { BARREL_SCALE, barrelMap } from '../../ui/crt';
+
   interface Props {
     /** Tentativas restantes: é o estágio do desenho (0 = completo). */
     attemptsLeft: number;
+    /** Palavra adivinhada: no modo Luciano Hang, ele ri de alívio. */
+    won?: boolean;
+    /** Easter egg: a cabeça vira o rosto do Luciano Hang. */
+    luciano?: boolean;
   }
 
-  let { attemptsLeft }: Props = $props();
+  let { attemptsLeft, won = false, luciano = false }: Props = $props();
 
   /**
    * As 10 partes, uma por erro. Cada dificuldade começa com as que sobram já montadas
@@ -89,12 +98,18 @@
 
   const visible = (part: Part) => ORDER.indexOf(part) < shown;
 
-  // A corda desce até a altura do pescoço. Com a cabeça, termina dentro do contorno do topo
-  // dela, como se passasse por trás até o pescoço.
-  const rope = $derived(visible('head') ? 'M132 27V57' : 'M132 27V87');
-  // O nó fica na ponta da corda, some enquanto só há a cabeça e volta atado ao pescoço.
-  const knotVisible = $derived(visible('rope') && (!visible('head') || visible('body')));
+  // A corda desce até a altura do pescoço, com o nó na ponta. A cabeça é desenhada por cima
+  // dela, então a corda passa por trás até o nó.
+  const rope = 'M132 27V87';
+
+  /** Tronco e membros, na ordem em que aparecem. */
+  const LIMBS = ['body', 'armR', 'armL', 'legR', 'legL'] as const;
   const dead = $derived(attemptsLeft <= 0);
+  /** Última tentativa: o rosto de medo, suando e tremendo. */
+  const scared = $derived(attemptsLeft === 1 && !won);
+  const portrait = $derived(
+    dead ? lucianoDead : won ? lucianoLaugh : scared ? lucianoFear : lucianoNeutral,
+  );
 
   /** Lado do viewBox; o filtro de distorção cobre a área inteira. */
   const SIDE = 220;
@@ -114,9 +129,10 @@
   </g>
 {/snippet}
 
-{#snippet stroke(part: keyof typeof STROKES)}
+<!-- Traço do boneco em duas camadas: o contorno embaixo e o interior por cima. -->
+{#snippet stroke(part: keyof typeof STROKES, inner = false)}
   {#each STROKES[part] as d, i (i)}
-    <path {d} pathLength="1" class="line" data-visible={visible(part)} />
+    <path {d} pathLength="1" class={['line', inner && 'inner']} data-visible={visible(part)} />
   {/each}
 {/snippet}
 
@@ -163,24 +179,48 @@
     {@render plank(PLANKS.brace, visible('beam'), 'translate(71.25 48.75) rotate(-45)', true)}
 
     <!-- Só a corda e o boneco balançam na derrota. -->
-    <g class="hanged" data-dead={dead}>
+    <g class="hanged" data-dead={dead} data-luciano={luciano}>
       <g class="rope" data-visible={visible('rope')}>
         <path class="rope-edge" d={rope} />
         <path class="rope-core" d={rope} />
         <path class="rope-twist" d={rope} />
       </g>
-      {@render stroke('head')}
-      {@render stroke('body')}
-      {@render stroke('armR')}
-      {@render stroke('armL')}
-      {@render stroke('legR')}
-      {@render stroke('legL')}
-      <!-- O nó vem depois do boneco: fica por cima da cabeça e do tronco, atado ao pescoço. -->
-      <g class="knot" data-visible={knotVisible}>
+      <!-- Todos os interiores vêm depois de todos os contornos: as junções se fundem e o
+           corpo parece uma peça só, sem a borda de um membro cortando o outro. -->
+      {#each LIMBS as part (part)}{@render stroke(part)}{/each}
+      {#each LIMBS as part (part)}{@render stroke(part, true)}{/each}
+      {#if luciano}
+        <!-- A gravata amarela aparece quando o tronco termina de ser desenhado. -->
+        <path
+          class="tie"
+          data-visible={visible('body')}
+          d="M128.5 88h7l-1.5 5 3 17-5 6-5-6 3-17z"
+        />
+      {/if}
+      <!-- O nó fica por cima do tronco e da gravata, atado ao pescoço; a cabeça vem depois
+           e cobre o alto dele, como se o queixo encostasse na corda. -->
+      <g class="knot" data-visible={visible('rope')}>
         <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
         <path class="coil" d="M126 90h12M126 94h12" />
       </g>
-      {#if visible('head')}
+      {#if luciano}
+        <g class="tremble" data-scared={scared}>
+          <image
+            class="portrait"
+            data-visible={visible('head')}
+            href={portrait}
+            x="107"
+            y="40"
+            width="50"
+            height="50"
+          />
+        </g>
+      {:else}
+        <!-- Miolo da cabeça na cor da tela: esconde a corda que passa por trás. -->
+        <circle class="head-fill" data-visible={visible('head')} cx="132" cy="72" r="14" />
+        {@render stroke('head')}
+      {/if}
+      {#if visible('head') && !luciano}
         {#if dead}
           <path class="face" d="M123 68l5 5M128 68l-5 5M136 68l5 5M141 68l-5 5" />
         {:else}
@@ -290,15 +330,21 @@
     stroke-dasharray: 2 3;
   }
 
-  /* O nó aparece quando a corda termina de descer ou o tronco termina de ser desenhado. */
+  /*
+   * O nó chega com a corda e não sai mais. Parte do alto (60 = comprimento da corda) e
+   * desce com a mesma duração e curva do crescimento dela, então fica sempre na ponta.
+   */
   .knot {
     opacity: 0;
-    transition: opacity var(--dur-fast) var(--ease-out);
+    transform: translateY(-60px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
   }
 
   .knot[data-visible='true'] {
     opacity: 1;
-    transition-delay: var(--dur-slow);
+    transform: none;
   }
 
   .knot-body {
@@ -341,25 +387,111 @@
     stroke-width: 3.5;
   }
 
-  /* Derrota: o boneco balança preso na viga; a estrutura fica parada. */
+  .head-fill {
+    fill: var(--color-surface-sunken);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .head-fill[data-visible='true'] {
+    opacity: 1;
+  }
+
+  /* Interior do tronco e dos membros: preto no modo normal, o terno verde no Luciano Hang. */
+  .inner {
+    stroke: var(--color-border);
+    stroke-width: 5;
+  }
+
+  .hanged[data-luciano='true'] .inner {
+    stroke: var(--green-500);
+  }
+
+  /* No terno, o contorno engrossa para aparecer em volta do verde. */
+  .hanged[data-luciano='true'] .line:not(.inner) {
+    stroke-width: 9;
+  }
+
+  .tie {
+    fill: var(--gold);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .tie[data-visible='true'] {
+    opacity: 1;
+    transition-delay: var(--dur-slow);
+  }
+
+  /* Medo: a cabeça treme sem parar na última tentativa. */
+  .tremble[data-scared='true'] {
+    --dur-tremble: 160ms;
+    --ease-tremble: steps(2);
+
+    animation: tremble var(--dur-tremble) var(--ease-tremble) infinite;
+  }
+
+  @keyframes tremble {
+    0% {
+      transform: translate(-0.8px, 0.4px);
+    }
+
+    50% {
+      transform: translate(0.8px, -0.4px);
+    }
+
+    100% {
+      transform: translate(-0.4px, -0.6px);
+    }
+  }
+
+  /* O rosto do easter egg entra com um quique, no lugar do traço da cabeça. */
+  .portrait {
+    opacity: 0;
+    transform: scale(0.3);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-slow) var(--ease-bounce);
+  }
+
+  .portrait[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * Derrota: o boneco balança preso na viga; a estrutura fica parada. É um pêndulo: vai de
+   * um extremo ao outro e volta (alternate), desacelerando só nas pontas, onde inverte o
+   * sentido. O atraso negativo de 1/4 do ciclo faz o balanço começar no centro, já em
+   * movimento, em vez de saltar para um dos extremos.
+   */
   .hanged[data-dead='true'] {
     transform-box: view-box;
     transform-origin: 132px 27px;
-    animation: sway var(--dur-sway) var(--ease-in-out) infinite;
+    --sway-swing: calc(var(--dur-sway) / 2);
+    --sway-start: calc(var(--dur-sway) / -4);
+
+    animation: sway var(--sway-swing) var(--ease-in-out) var(--sway-start) infinite alternate both;
   }
 
   @keyframes sway {
-    25% {
-      transform: rotate(4deg);
+    from {
+      transform: rotate(-4deg);
     }
 
-    75% {
-      transform: rotate(-4deg);
+    to {
+      transform: rotate(4deg);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hanged[data-dead='true'] {
+    .hanged[data-dead='true'],
+    .tremble[data-scared='true'] {
       animation: none;
     }
   }
