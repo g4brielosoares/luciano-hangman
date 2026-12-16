@@ -89,11 +89,10 @@
 
   const visible = (part: Part) => ORDER.indexOf(part) < shown;
 
-  // A corda desce até a altura do pescoço. Com a cabeça, termina dentro do contorno do topo
-  // dela, como se passasse por trás até o pescoço.
-  const rope = $derived(visible('head') ? 'M132 27V57' : 'M132 27V87');
-  // O nó fica na ponta da corda, some enquanto só há a cabeça e volta atado ao pescoço.
-  const knotVisible = $derived(visible('rope') && (!visible('head') || visible('body')));
+  // A corda desce até a altura do pescoço, com o nó na ponta. A cabeça é desenhada por cima
+  // dela, então a corda passa por trás até o nó.
+  const rope = 'M132 27V87';
+
   const dead = $derived(attemptsLeft <= 0);
 
   /** Lado do viewBox; o filtro de distorção cobre a área inteira. */
@@ -169,17 +168,20 @@
         <path class="rope-core" d={rope} />
         <path class="rope-twist" d={rope} />
       </g>
-      {@render stroke('head')}
       {@render stroke('body')}
       {@render stroke('armR')}
       {@render stroke('armL')}
       {@render stroke('legR')}
       {@render stroke('legL')}
-      <!-- O nó vem depois do boneco: fica por cima da cabeça e do tronco, atado ao pescoço. -->
-      <g class="knot" data-visible={knotVisible}>
+      <!-- O nó fica por cima do tronco, atado ao pescoço; a cabeça vem depois e cobre o
+           alto dele, como se o queixo encostasse na corda. -->
+      <g class="knot" data-visible={visible('rope')}>
         <rect class="knot-body" x="126" y="86" width="12" height="12" rx="3" />
         <path class="coil" d="M126 90h12M126 94h12" />
       </g>
+      <!-- Miolo da cabeça na cor da tela: esconde a corda que passa por trás. -->
+      <circle class="head-fill" data-visible={visible('head')} cx="132" cy="72" r="14" />
+      {@render stroke('head')}
       {#if visible('head')}
         {#if dead}
           <path class="face" d="M123 68l5 5M128 68l-5 5M136 68l5 5M141 68l-5 5" />
@@ -290,15 +292,21 @@
     stroke-dasharray: 2 3;
   }
 
-  /* O nó aparece quando a corda termina de descer ou o tronco termina de ser desenhado. */
+  /*
+   * O nó chega com a corda e não sai mais. Parte do alto (60 = comprimento da corda) e
+   * desce com a mesma duração e curva do crescimento dela, então fica sempre na ponta.
+   */
   .knot {
     opacity: 0;
-    transition: opacity var(--dur-fast) var(--ease-out);
+    transform: translateY(-60px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
   }
 
   .knot[data-visible='true'] {
     opacity: 1;
-    transition-delay: var(--dur-slow);
+    transform: none;
   }
 
   .knot-body {
@@ -339,6 +347,16 @@
 
   .face {
     stroke-width: 3.5;
+  }
+
+  .head-fill {
+    fill: var(--color-surface-sunken);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .head-fill[data-visible='true'] {
+    opacity: 1;
   }
 
   /* Derrota: o boneco balança preso na viga; a estrutura fica parada. */
