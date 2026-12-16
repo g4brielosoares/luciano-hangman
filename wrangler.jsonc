@@ -1,7 +1,7 @@
 // Deploy na Cloudflare: Worker sem código de servidor, só servindo os arquivos estáticos do build.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hangman",
+  "name": "luciano-hangman",
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./dist",
