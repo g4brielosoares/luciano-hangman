@@ -128,11 +128,6 @@
     justify-items: center;
   }
 
-  /* Sem seleção de texto: os cliques repetidos no título selecionariam as letras. */
-  .secret {
-    user-select: none;
-  }
-
   .tagline {
     font-size: var(--text-xl);
     font-weight: var(--weight-extrabold);

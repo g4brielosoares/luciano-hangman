@@ -12,6 +12,12 @@ html {
   background-color: var(--color-bg);
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+
+  /* É um jogo: nada de texto selecionado por toques repetidos ou toque longo, nem o menu
+     de copiar/compartilhar do celular. Só os campos de digitação continuam selecionáveis. */
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -42,6 +48,13 @@ input {
 
 button {
   cursor: pointer;
+}
+
+/* Onde se digita, a seleção volta (ver html acima). */
+input,
+textarea,
+[contenteditable] {
+  user-select: text;
 }
 
 :focus-visible {

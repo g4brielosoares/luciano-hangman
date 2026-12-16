@@ -47,7 +47,9 @@
 </button>
 
 <style>
+  /* Quadrado fixo: numa linha flex apertada (título longo de diálogo) ele não encolhe. */
   .icon-button {
+    flex-shrink: 0;
     display: inline-grid;
     place-items: center;
     inline-size: var(--tap-min);
