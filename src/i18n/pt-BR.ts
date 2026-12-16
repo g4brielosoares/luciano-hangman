@@ -92,9 +92,11 @@ export const ptBR = {
     title: 'Como jogar',
     goal: 'Descubra a palavra secreta letra por letra antes que o boneco seja enforcado.',
     rules: [
-      'Cada letra errada desenha uma parte do boneco.',
-      'A dica revela uma letra oculta. Você ganha um pedaço de dica ao fim de cada palavra.',
-      'Acertar palavras seguidas aumenta sua sequência. Errar uma zera.',
+      'Cada letra errada custa um coração e acrescenta uma parte ao desenho da forca. Sem corações, a palavra está perdida.',
+      'Letra repetida não custa nada, e acentos não importam: C revela Ç, A revela Á e Ã.',
+      'A dica revela todas as posições de uma letra ainda oculta.',
+      'Ao fim de cada palavra você ganha um pedaço de dica (maior na vitória), até juntar 5.',
+      'Acertar palavras seguidas aumenta sua sequência; perder ou desistir zera. Cada dificuldade tem seu recorde.',
     ],
     keysTitle: 'Teclas',
     keys: {
