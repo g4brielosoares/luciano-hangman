@@ -131,7 +131,7 @@ const TITLE = { x: 452, y: 205, size: 136 };
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="title desc">
   <title id="title">HANGMAN</title>
-  <desc id="desc">O jogo da forca em estilo arcade: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
+  <desc id="desc">O jogo da forca: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
   <defs>
     <style>
       @font-face {
@@ -167,7 +167,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     ${[9, 6, 3].map((d) => `<text x="${TITLE.x + d}" y="${TITLE.y + d}" fill="${C.ink}" stroke="${C.ink}" stroke-width="10" stroke-linejoin="round">HANGMAN</text>`).join('\n    ')}
     <text x="${TITLE.x}" y="${TITLE.y}" fill="url(#stripes)" stroke="${C.ink}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">HANGMAN</text>
   </g>
-  <text x="${TITLE.x + 4}" y="${TITLE.y + 70}" font-size="38" font-weight="800" fill="${C.ink}">O jogo da forca, em estilo arcade</text>
+  <text x="${TITLE.x + 4}" y="${TITLE.y + 70}" font-size="38" font-weight="800" fill="${C.ink}">O jogo da forca</text>
   ${hearts(TITLE.x + 6, TITLE.y + 104, 42, 7, 2)}
 </svg>
 `;
