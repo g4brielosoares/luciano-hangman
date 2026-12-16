@@ -20,7 +20,7 @@
   <legend class="legend">{legend}</legend>
   <div class="options">
     {#each options as option (option.value)}
-      <label class="raised option">
+      <label class="raised option" style:--option-color={option.color}>
         <input
           class="sr-only"
           type="radio"
@@ -68,7 +68,7 @@
   }
 
   .option:has(input:checked) {
-    --raised-fill: var(--color-primary);
+    --raised-fill: var(--option-color, var(--color-primary));
 
     transform: translateY(var(--depth-sm));
     box-shadow: var(--shadow-hard-sm);
