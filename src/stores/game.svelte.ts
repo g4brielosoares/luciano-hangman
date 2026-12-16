@@ -82,13 +82,17 @@ class GameStore {
     return () => this.#listeners.delete(listener);
   }
 
+  /** Sorteia e salva o andamento do ciclo, que continua na próxima visita. */
   #draw(language: WordLanguage): string {
     let bag = this.#bags.get(language);
     if (!bag) {
-      bag = new WordBag(WORD_LISTS[language], this.#rng);
+      bag = new WordBag(WORD_LISTS[language], this.#rng, persisted.data.wordBags?.[language]);
       this.#bags.set(language, bag);
     }
-    return bag.next();
+    const word = bag.next();
+    const state = bag.state;
+    persisted.update((data) => ({ ...data, wordBags: { ...data.wordBags, [language]: state } }));
+    return word;
   }
 
   #commit(session: Session, events: readonly GameEvent[] = []): void {

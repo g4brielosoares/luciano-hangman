@@ -41,4 +41,38 @@ describe('WordBag', () => {
   it('recusa lista vazia', () => {
     expect(() => new WordBag([], createSeededRng(1))).toThrow();
   });
+
+  it('nunca acaba: 10 000 sorteios, cada ciclo passa por todas as palavras uma vez', () => {
+    const bag = new WordBag(words, createSeededRng(9));
+    for (let cycle = 0; cycle < 2000; cycle++) {
+      const drawn = Array.from({ length: words.length }, () => bag.next());
+      expect([...drawn].sort()).toEqual(words);
+    }
+  });
+
+  it('retoma o estado salvo: não repete o que já saiu no ciclo', () => {
+    const first = new WordBag(words, createSeededRng(4));
+    const seen = [first.next(), first.next()];
+    const saved = JSON.parse(JSON.stringify(first.state));
+
+    const resumed = new WordBag(words, createSeededRng(5), saved);
+    const rest = Array.from({ length: words.length - seen.length }, () => resumed.next());
+    expect([...seen, ...rest].sort()).toEqual(words);
+  });
+
+  it('com a lista alterada, ignora palavras removidas e sorteia as novas', () => {
+    const saved = { used: ['a', 'b', 'removida'], last: 'removida' };
+    const bag = new WordBag(['a', 'b', 'nova'], createSeededRng(2), saved);
+    expect(bag.next()).toBe('nova');
+    expect(bag.state).toEqual({ used: ['a', 'b', 'nova'], last: 'nova' });
+  });
+
+  it('ao fechar o ciclo, recomeça sem repetir a última', () => {
+    const bag = new WordBag(['x', 'y', 'z'], createSeededRng(1), {
+      used: ['x', 'y', 'z'],
+      last: 'z',
+    });
+    expect(bag.next()).not.toBe('z');
+    expect(bag.state.used).toHaveLength(1);
+  });
 });
