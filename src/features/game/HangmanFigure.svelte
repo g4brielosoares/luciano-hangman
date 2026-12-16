@@ -265,6 +265,26 @@
     block-size: 100%;
     overflow: visible;
     filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300)) var(--crt-glow);
+
+    /*
+     * Borda preta visível de todas as peças, em unidades do desenho: a de um traço de 10 em
+     * volta do terno de 5 do modo Luciano Hang.
+     */
+    --border: 2.5px;
+
+    /* Largura total do tronco e dos membros de terno: a borda cresce para dentro, não para fora. */
+    --suit-width: 9px;
+  }
+
+  /* Peças cheias: o traço tem o dobro da borda e fica por baixo, então só a metade de fora aparece. */
+  .wood,
+  .nail,
+  .knot-body,
+  .tie {
+    stroke: var(--color-border);
+    stroke-width: calc(var(--border) * 2);
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   /* Cores das franjas da imagem de TV, uma de cada lado dos traços. */
@@ -279,8 +299,6 @@
   /* ── Madeira ─────────────────────────────────────────────────────────── */
   .wood {
     fill: var(--wood-400);
-    stroke: var(--color-border);
-    stroke-width: 3;
   }
 
   .grain {
@@ -292,8 +310,6 @@
 
   .nail {
     fill: var(--gray-300);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
   }
 
   /* Cada tábua cai no lugar e os pregos entram logo depois. */
@@ -350,7 +366,7 @@
 
   .rope-edge {
     stroke: var(--color-border);
-    stroke-width: 9;
+    stroke-width: calc(6px + var(--border) * 2);
   }
 
   .rope-core,
@@ -386,8 +402,6 @@
 
   .knot-body {
     fill: var(--rope);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
   }
 
   .coil {
@@ -440,20 +454,18 @@
     stroke-width: 5;
   }
 
+  /* Terno: o verde encolhe para a borda preta ter a mesma espessura das outras peças. */
   .hanged[data-luciano='true'] .inner {
     stroke: var(--green-500);
+    stroke-width: calc(var(--suit-width) - var(--border) * 2);
   }
 
-  /* No terno, o contorno engrossa para aparecer em volta do verde. */
   .hanged[data-luciano='true'] .line:not(.inner) {
-    stroke-width: 9;
+    stroke-width: var(--suit-width);
   }
 
   .tie {
     fill: var(--gold);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease-out);
   }
