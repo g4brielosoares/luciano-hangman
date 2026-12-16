@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="title desc">
   <title id="title">HANGMAN</title>
-  <desc id="desc">O jogo da forca: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
+  <desc id="desc">O jogo da forca: uma forca de madeira com o boneco, o título listrado em verde e uma fileira de corações.</desc>
   <defs>
     <style>
       @font-face {
@@ -12,9 +12,6 @@
     </style>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1.6" fill="#86e5a9"/>
-    </pattern>
-    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1.2" fill="#b8f0cc"/>
     </pattern>
     <pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="22" height="22" fill="#54d98a"/>
@@ -31,13 +28,7 @@
   <rect x="16" y="16" width="1248" height="392" fill="url(#dots)" clip-path="url(#card)" opacity="0.7"/>
   <rect x="16" y="16" width="1248" height="392" rx="36" fill="none" stroke="#0d2618" stroke-width="6"/>
   
-  <g transform="translate(72 62) scale(3.16)"><path d="M16 4Q50 -3 84 4C93 5.9 94.1 7 96 16Q103 50 96 84C94.1 93 93 94.1 84 96Q50 103 16 96C7 94.1 5.9 93 4 84Q-3 50 4 16C5.9 7 7 5.9 16 4Z" fill="#0d2618"/></g>
-  <g transform="translate(72 52) scale(3.16)">
-    <path d="M16 4Q50 -3 84 4C93 5.9 94.1 7 96 16Q103 50 96 84C94.1 93 93 94.1 84 96Q50 103 16 96C7 94.1 5.9 93 4 84Q-3 50 4 16C5.9 7 7 5.9 16 4Z" fill="#ddf8e6"/>
-    <path d="M16 4Q50 -3 84 4C93 5.9 94.1 7 96 16Q103 50 96 84C94.1 93 93 94.1 84 96Q50 103 16 96C7 94.1 5.9 93 4 84Q-3 50 4 16C5.9 7 7 5.9 16 4Z" fill="url(#scanlines)"/>
-    <path d="M16 4Q50 -3 84 4C93 5.9 94.1 7 96 16Q103 50 96 84C94.1 93 93 94.1 84 96Q50 103 16 96C7 94.1 5.9 93 4 84Q-3 50 4 16C5.9 7 7 5.9 16 4Z" fill="none" stroke="#0d2618" stroke-width="1.8987341772151898"/>
-  </g>
-  <g transform="translate(97.28 77.28) scale(1.2065454545454546)" filter="url(#figure-shadow)">
+  <g transform="translate(72 52) scale(1.4363636363636363)" filter="url(#figure-shadow)">
     <g>
       <rect x="36" y="16" width="14" height="186" rx="3" fill="#cf8f4f" stroke="#0d2618" stroke-width="3"/>
       <path d="M41 40v70M45 130v52" stroke="#8f5a2b" stroke-width="1.5" stroke-linecap="round"/>

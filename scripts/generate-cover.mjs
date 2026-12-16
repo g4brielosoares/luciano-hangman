@@ -8,8 +8,6 @@ const OUT = 'docs/cover.svg';
 // Mesma paleta de src/styles/tokens.css.
 const C = {
   bg: '#f2fcf5',
-  screen: '#ddf8e6',
-  scan: '#b8f0cc',
   green300: '#86e5a9',
   green400: '#54d98a',
   ink: '#0d2618',
@@ -21,11 +19,6 @@ const C = {
   nail: '#c9d3cd',
   rope: '#e3c27f',
 };
-
-// Contorno da tela de tubo (src/ui/crt.ts), num quadrado de 100.
-const CRT =
-  'M16 4Q50 -3 84 4C93 5.9 94.1 7 96 16Q103 50 96 84C94.1 93 93 94.1 84 96' +
-  'Q50 103 16 96C7 94.1 5.9 93 4 84Q-3 50 4 16C5.9 7 7 5.9 16 4Z';
 
 // Coração (src/ui/Hearts.svelte), num quadro de 24 × 22.
 const HEART =
@@ -94,19 +87,11 @@ const figure = `
     <path d="M126 90h12M126 94h12" stroke="${C.ink}" stroke-width="1.5"/>
     <path d="M126 71h.01M138 71h.01" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`;
 
-/** Tela de tubo com a forca dentro, lado `size`. */
-function crt(x, y, size) {
-  const s = size / 100;
-  const inset = size * 0.08;
-  const k = (size - 2 * inset) / 220;
+/** A forca desenhada direto no fundo, num quadrado de lado `size`. */
+function gallows(x, y, size) {
+  const k = size / 220;
   return `
-  <g transform="translate(${x} ${y + 10}) scale(${s})"><path d="${CRT}" fill="${C.ink}"/></g>
-  <g transform="translate(${x} ${y}) scale(${s})">
-    <path d="${CRT}" fill="${C.screen}"/>
-    <path d="${CRT}" fill="url(#scanlines)"/>
-    <path d="${CRT}" fill="none" stroke="${C.ink}" stroke-width="${6 / s}"/>
-  </g>
-  <g transform="translate(${x + inset} ${y + inset}) scale(${k})" filter="url(#figure-shadow)">${figure}
+  <g transform="translate(${x} ${y}) scale(${k})" filter="url(#figure-shadow)">${figure}
   </g>`;
 }
 
@@ -131,7 +116,7 @@ const TITLE = { x: 452, y: 205, size: 136 };
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="title desc">
   <title id="title">HANGMAN</title>
-  <desc id="desc">O jogo da forca: uma forca de madeira numa tela de TV de tubo, o título listrado em verde e uma fileira de corações.</desc>
+  <desc id="desc">O jogo da forca: uma forca de madeira com o boneco, o título listrado em verde e uma fileira de corações.</desc>
   <defs>
     <style>
       @font-face {
@@ -143,9 +128,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     </style>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1.6" fill="${C.green300}"/>
-    </pattern>
-    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1.2" fill="${C.scan}"/>
     </pattern>
     <pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="22" height="22" fill="${C.green400}"/>
@@ -161,7 +143,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <rect x="16" y="16" width="${W - 32}" height="${H - 48}" rx="36" fill="${C.bg}"/>
   <rect x="16" y="16" width="${W - 32}" height="${H - 48}" fill="url(#dots)" clip-path="url(#card)" opacity="0.7"/>
   <rect x="16" y="16" width="${W - 32}" height="${H - 48}" rx="36" fill="none" stroke="${C.ink}" stroke-width="6"/>
-  ${crt(72, 52, 316)}
+  ${gallows(72, 52, 316)}
 
   <g font-size="${TITLE.size}" font-weight="900" letter-spacing="2">
     ${[9, 6, 3].map((d) => `<text x="${TITLE.x + d}" y="${TITLE.y + d}" fill="${C.ink}" stroke="${C.ink}" stroke-width="10" stroke-linejoin="round">HANGMAN</text>`).join('\n    ')}

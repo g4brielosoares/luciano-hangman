@@ -21,7 +21,7 @@ Jogo da forca para o navegador, com visual arcade em verde-claro, sons sintetiza
 Tudo roda no navegador: não há login, banco de dados nem servidor. O recorde e a rodada em andamento ficam no próprio aparelho, e depois da primeira visita o jogo funciona offline.
 
 <p align="center">
-  <img src="docs/screenshot-desktop.png" alt="Partida no desktop: forca numa tela de TV de tubo à esquerda, palavra e teclado à direita" width="68%">
+  <img src="docs/screenshot-desktop.png" alt="Partida no desktop: forca à esquerda, palavra e teclado à direita" width="68%">
   &nbsp;
   <img src="docs/screenshot-mobile.png" alt="Partida no celular: corações, forca, palavra e teclado numa coluna" width="24%">
 </p>
@@ -71,7 +71,7 @@ src/
 ├── domain/     regras do jogo em TypeScript puro: sem Svelte, sem DOM, 100% testável
 ├── stores/     estado da sessão com runes, chamando o domínio
 ├── services/   armazenamento, áudio, vibração, feedback e service worker
-├── ui/         kit de componentes reutilizáveis (botões, teclas, corações, tela de tubo…)
+├── ui/         kit de componentes reutilizáveis (botões, teclas, corações, painéis…)
 ├── features/   telas: título, novo jogo, partida, opções e ajuda
 ├── i18n/       textos em PT-BR e EN, com tipagem que impede tradução faltando
 ├── sw/         service worker do modo offline

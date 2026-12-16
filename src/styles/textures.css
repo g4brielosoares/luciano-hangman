@@ -29,16 +29,3 @@ body::after {
   background-image: var(--texture-dots-fine);
   background-size: var(--texture-dots-fine-size);
 }
-
-/*
- * "Tela" CRT clara: reflexo, grade de fósforo e vinheta (as scanlines são do CrtScreen).
- * Requer position: relative no elemento.
- */
-.texture-crt::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-  background-image: var(--texture-glare), var(--texture-phosphor), var(--texture-vignette);
-  border-radius: inherit;
-}

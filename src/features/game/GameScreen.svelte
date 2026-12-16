@@ -11,7 +11,6 @@
   import { wordLanguageFor } from '../../i18n/locale';
   import { game } from '../../stores/game.svelte';
   import { settings } from '../../stores/settings.svelte';
-  import CrtScreen from '../../ui/CrtScreen.svelte';
   import Screen from '../../ui/Screen.svelte';
   import { toasts } from '../../ui/toasts.svelte';
   import HangmanFigure from './HangmanFigure.svelte';
@@ -162,13 +161,13 @@
 
     <div class="board" data-lost={game.status === 'lost'}>
       <div class="stage" use:shake={feedback.shake}>
-        <CrtScreen>
+        <div class="art">
           <HangmanFigure
             attemptsLeft={game.attemptsLeft}
             won={game.status === 'won'}
             luciano={settings.current.lucianoMode}
           />
-        </CrtScreen>
+        </div>
       </div>
       <div class="play">
         <div class="clue">
@@ -216,18 +215,18 @@
     filter: saturate(0.35);
   }
 
-  /*
-   * Largura até a da coluna; altura toda a disponível (quadrada quando a altura é o limite).
-   * O respiro embaixo compensa a sombra dura da tela, para o espaço visível ficar igual.
-   */
+  /* A ilustração é quadrada: o maior quadrado que cabe na área disponível. */
   .stage {
-    --crt-size: min(100cqi, 100cqb);
-    --crt-block-size: 100cqb;
+    --art-size: min(100cqi, 100cqb);
 
     display: grid;
     place-items: center;
-    padding-block-end: var(--depth-lg);
     container-type: size;
+  }
+
+  .art {
+    inline-size: var(--art-size);
+    aspect-ratio: 1;
   }
 
   .play,
@@ -253,12 +252,10 @@
     }
 
     .stage {
-      --crt-size: min(clamp(12rem, 55dvh, 26rem), 100cqi);
-      --crt-block-size: auto;
+      --art-size: min(clamp(12rem, 55dvh, 26rem), 100cqi);
 
       place-items: normal;
       justify-items: center;
-      padding-block-end: 0;
       container-type: inline-size;
     }
 
