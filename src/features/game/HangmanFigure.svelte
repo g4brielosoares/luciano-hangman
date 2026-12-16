@@ -3,7 +3,7 @@
   import lucianoFear from '../../assets/luciano/fear.webp';
   import lucianoLaugh from '../../assets/luciano/laugh.webp';
   import lucianoNeutral from '../../assets/luciano/neutral.webp';
-  import { BARREL_SCALE, barrelMap } from '../../ui/crt';
+  import { BARREL_SCALE, BLUR_SCALE, FRINGE_SCALE, PIXEL_SCALE, barrelMap } from '../../ui/crt';
 
   interface Props {
     /** Tentativas restantes: é o estágio do desenho (0 = completo). */
@@ -115,6 +115,11 @@
   const SIDE = 220;
   const filterId = $props.id();
   const map = barrelMap();
+  /** Lado dos blocos da pixelização, em unidades do viewBox. */
+  const BLOCK = PIXEL_SCALE * SIDE;
+  /** Amostra de 1 unidade no centro de cada bloco: é a cor que o bloco inteiro recebe. */
+  const SAMPLE = (BLOCK - 1) / 2;
+  const FRINGE = FRINGE_SCALE * SIDE;
 </script>
 
 {#snippet plank(p: Plank, show: boolean, transform?: string, late = false)}
@@ -138,7 +143,8 @@
 
 <svg class="figure" viewBox="0 0 {SIDE} {SIDE}" aria-hidden="true">
   {#if map}
-    <!-- Distorção de barril do vidro da TV (ver ui/crt.ts). sRGB para não alterar o mapa. -->
+    <!-- Imagem de TV de tubo (ver ui/crt.ts): pixelização, curvatura do vidro, franjas de cor e
+         desfoque. sRGB para não alterar o mapa de deslocamento. -->
     <defs>
       <filter
         id={filterId}
@@ -149,6 +155,15 @@
         height={SIDE}
         color-interpolation-filters="sRGB"
       >
+        <!-- Pixelização: uma grade de pontos recolhe a cor do centro de cada bloco, e a
+             dilatação espalha cada ponto até preencher o bloco. -->
+        <feFlood x={SAMPLE} y={SAMPLE} width="1" height="1" result="dot" />
+        <feMerge x="0" y="0" width={BLOCK} height={BLOCK} result="cell">
+          <feMergeNode in="dot" />
+        </feMerge>
+        <feTile in="cell" result="grid" />
+        <feComposite in="SourceGraphic" in2="grid" operator="in" result="samples" />
+        <feMorphology in="samples" operator="dilate" radius={SAMPLE} result="pixels" />
         <feImage
           href={map}
           x="0"
@@ -159,15 +174,28 @@
           result="map"
         />
         <feDisplacementMap
-          in="SourceGraphic"
+          in="pixels"
           in2="map"
           scale={BARREL_SCALE * SIDE}
           xChannelSelector="R"
           yChannelSelector="G"
           result="bent"
         />
-        <!-- O deslocamento serrilha as bordas; um desfoque mínimo as suaviza, como no tubo. -->
-        <feGaussianBlur in="bent" stdDeviation="0.35" />
+        <!-- Franjas de cor: cópias vermelha e azul do desenho, deslocadas para os lados,
+             aparecem só nas bordas dos traços, como numa TV desalinhada. -->
+        <feFlood class="fringe-left" result="left-color" />
+        <feComposite in="left-color" in2="bent" operator="in" />
+        <feOffset dx={-FRINGE} result="left" />
+        <feFlood class="fringe-right" result="right-color" />
+        <feComposite in="right-color" in2="bent" operator="in" />
+        <feOffset dx={FRINGE} result="right" />
+        <feMerge result="fringed">
+          <feMergeNode in="left" />
+          <feMergeNode in="right" />
+          <feMergeNode in="bent" />
+        </feMerge>
+        <!-- Desfoque leve: o tubo nunca é totalmente nítido. -->
+        <feGaussianBlur in="fringed" stdDeviation={BLUR_SCALE * SIDE} />
       </filter>
     </defs>
   {/if}
@@ -237,6 +265,15 @@
     block-size: 100%;
     overflow: visible;
     filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300)) var(--crt-glow);
+  }
+
+  /* Cores das franjas da imagem de TV, uma de cada lado dos traços. */
+  .fringe-left {
+    flood-color: var(--crt-fringe-left);
+  }
+
+  .fringe-right {
+    flood-color: var(--crt-fringe-right);
   }
 
   /* ── Madeira ─────────────────────────────────────────────────────────── */

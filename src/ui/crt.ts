@@ -27,6 +27,14 @@ const MAP_SIZE = 256;
 /** Deslocamento máximo que o mapa consegue representar, em frações do lado da tela. */
 export const BARREL_SCALE = 0.12;
 
+/*
+ * Baixa definição da imagem, também em frações do lado da tela: o tamanho dos blocos da
+ * pixelização, o quanto as franjas de cor se afastam do traço e o desfoque final.
+ */
+export const PIXEL_SCALE = 1 / 140;
+export const FRINGE_SCALE = 1 / 330;
+export const BLUR_SCALE = 1 / 800;
+
 let cached: string | null | undefined;
 
 /**
