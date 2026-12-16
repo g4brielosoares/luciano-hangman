@@ -162,7 +162,13 @@
 
     <div class="board" data-lost={game.status === 'lost'}>
       <div class="stage" use:shake={feedback.shake}>
-        <CrtScreen><HangmanFigure attemptsLeft={game.attemptsLeft} /></CrtScreen>
+        <CrtScreen>
+          <HangmanFigure
+            attemptsLeft={game.attemptsLeft}
+            won={game.status === 'won'}
+            luciano={settings.current.lucianoMode}
+          />
+        </CrtScreen>
       </div>
       <div class="play">
         <div class="clue">
