@@ -14,7 +14,8 @@ export const ptBR = {
   },
   home: {
     tagline: 'O jogo da forca',
-    pressStart: 'Aperte Enter para jogar',
+    /** A tecla Enter aparece desenhada entre as duas partes. */
+    pressStart: { before: 'Aperte', after: 'para jogar' },
     play: 'Jogar',
     resume: 'Continuar partida',
     howToPlay: 'Como jogar',

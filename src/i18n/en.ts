@@ -13,7 +13,7 @@ export const en = {
   },
   home: {
     tagline: 'The word-guessing game',
-    pressStart: 'Press Enter to play',
+    pressStart: { before: 'Press', after: 'to play' },
     play: 'Play',
     resume: 'Resume game',
     howToPlay: 'How to play',

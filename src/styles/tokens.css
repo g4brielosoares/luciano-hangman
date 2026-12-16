@@ -38,6 +38,9 @@
   --color-success: var(--green-400);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+
+  /* Risco das letras erradas: translúcido para a letra continuar legível. */
+  --color-strike: color-mix(in srgb, var(--danger) 55%, transparent);
   --color-highlight: var(--gold);
   --color-highlight-soft: var(--gold-soft);
   --color-backdrop: rgb(13 38 24 / 45%);

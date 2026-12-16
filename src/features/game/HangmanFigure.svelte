@@ -61,15 +61,16 @@
         [144, 20.5],
       ],
     },
+    // Comprida o bastante para os pregos caírem no meio do poste (x 43) e da viga (y 20,5).
     brace: {
-      x: -34,
+      x: -48,
       y: -5.5,
-      w: 68,
+      w: 96,
       h: 11,
-      grain: 'M-22 -1h34',
+      grain: 'M-30 -1h46',
       nails: [
-        [-27, 0],
-        [27, 0],
+        [-40, 0],
+        [40, 0],
       ],
     },
   } satisfies Record<string, Plank>;
@@ -159,7 +160,7 @@
     {@render plank(PLANKS.post, visible('post'))}
     {@render plank(PLANKS.base, visible('base'))}
     {@render plank(PLANKS.beam, visible('beam'))}
-    {@render plank(PLANKS.brace, visible('beam'), 'translate(70 50) rotate(-45)', true)}
+    {@render plank(PLANKS.brace, visible('beam'), 'translate(71.25 48.75) rotate(-45)', true)}
 
     <!-- Só a corda e o boneco balançam na derrota. -->
     <g class="hanged" data-dead={dead}>

@@ -4,6 +4,7 @@
   import { game } from '../../stores/game.svelte';
   import { records } from '../../stores/records.svelte';
   import Button from '../../ui/Button.svelte';
+  import Kbd from '../../ui/Kbd.svelte';
   import Logo from '../../ui/Logo.svelte';
   import Stat from '../../ui/Stat.svelte';
   import Screen from '../../ui/Screen.svelte';
@@ -29,7 +30,7 @@
 <Screen>
   <div class="home">
     <div class="marquee">
-      <Logo heading />
+      <Logo heading wave />
       <p class="tagline">{t.tagline}</p>
     </div>
 
@@ -52,7 +53,11 @@
       </div>
     </nav>
 
-    <p class="press-start" aria-hidden="true">{t.pressStart}</p>
+    <p class="press-start" aria-hidden="true">
+      {t.pressStart.before}
+      <Kbd>Enter</Kbd>
+      {t.pressStart.after}
+    </p>
 
     {#if records.best > 0}
       <Stat icon="trophy" label={t.bestStreak} value={records.best} />
