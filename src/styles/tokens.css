@@ -120,13 +120,27 @@
   --texture-dots-size: 0.875rem 0.875rem;
   --texture-dots-fine: radial-gradient(rgb(13 38 24 / 7%) 0.06rem, transparent 0.07rem);
   --texture-dots-fine-size: 0.5rem 0.5rem;
-  --texture-scanlines: repeating-linear-gradient(
-    to bottom,
-    rgb(13 38 24 / 5%) 0 1px,
-    transparent 1px 3px
+
+  /* Cor das linhas de varredura da tela de tubo (desenhadas em ui/CrtScreen.svelte). */
+  --crt-scanline: rgb(13 38 24 / 14%);
+
+  /* Grade de fósforo: colunas finas de vermelho, verde e azul, como no vidro de uma TV. */
+  --texture-phosphor: repeating-linear-gradient(
+    to right,
+    rgb(255 0 60 / 1.5%) 0 1px,
+    rgb(0 255 90 / 1.5%) 1px 2px,
+    rgb(0 80 255 / 1.5%) 2px 3px
   );
-  --texture-vignette: radial-gradient(ellipse at center, transparent 55%, rgb(13 38 24 / 14%));
-  --texture-glare: linear-gradient(115deg, rgb(255 255 255 / 55%) 0%, transparent 38%);
+  --texture-vignette: radial-gradient(ellipse at center, transparent 45%, rgb(13 38 24 / 30%));
+  --texture-glare: linear-gradient(115deg, rgb(255 255 255 / 75%) 0%, transparent 42%);
+
+  /* Brilho do fósforo em volta dos traços desenhados na tela. */
+  --crt-glow: drop-shadow(0 0 0.2rem rgb(84 217 138 / 70%));
+
+  /* Franjas de cor nas bordas dos traços da tela (aberração cromática). */
+  --crt-fringe-left: rgb(255 40 80 / 55%);
+  --crt-fringe-right: rgb(40 120 255 / 55%);
+
   --texture-gloss: linear-gradient(to bottom, rgb(255 255 255 / 50%), rgb(255 255 255 / 0%) 55%);
   --texture-stripes: repeating-linear-gradient(
     -45deg,
