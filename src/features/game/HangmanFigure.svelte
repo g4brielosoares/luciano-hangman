@@ -238,7 +238,7 @@
             data-visible={visible('head')}
             href={portrait}
             x="107"
-            y="40"
+            y="45"
             width="50"
             height="50"
           />
