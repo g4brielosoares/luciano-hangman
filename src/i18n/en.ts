@@ -19,6 +19,8 @@ export const en = {
     howToPlay: 'How to play',
     options: 'Options',
     bestStreak: 'Best streak',
+    lucianoOn: 'Luciano Hang mode on!',
+    lucianoOff: 'Luciano Hang mode off.',
   },
   setup: {
     title: 'New game',
