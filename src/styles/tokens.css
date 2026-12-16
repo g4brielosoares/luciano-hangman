@@ -120,11 +120,9 @@
   --texture-dots-size: 0.875rem 0.875rem;
   --texture-dots-fine: radial-gradient(rgb(13 38 24 / 7%) 0.06rem, transparent 0.07rem);
   --texture-dots-fine-size: 0.5rem 0.5rem;
-  --texture-scanlines: repeating-linear-gradient(
-    to bottom,
-    rgb(13 38 24 / 14%) 0 2px,
-    transparent 2px 4px
-  );
+
+  /* Cor das linhas de varredura da tela de tubo (desenhadas em ui/CrtScreen.svelte). */
+  --crt-scanline: rgb(13 38 24 / 14%);
 
   /* Grade de fósforo: colunas finas de vermelho, verde e azul, como no vidro de uma TV. */
   --texture-phosphor: repeating-linear-gradient(
