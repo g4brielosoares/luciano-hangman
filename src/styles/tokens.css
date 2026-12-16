@@ -129,9 +129,9 @@
   /* Grade de fósforo: colunas finas de vermelho, verde e azul, como no vidro de uma TV. */
   --texture-phosphor: repeating-linear-gradient(
     to right,
-    rgb(255 0 60 / 7%) 0 1px,
-    rgb(0 255 90 / 7%) 1px 2px,
-    rgb(0 80 255 / 7%) 2px 3px
+    rgb(255 0 60 / 1.5%) 0 1px,
+    rgb(0 255 90 / 1.5%) 1px 2px,
+    rgb(0 80 255 / 1.5%) 2px 3px
   );
   --texture-vignette: radial-gradient(ellipse at center, transparent 45%, rgb(13 38 24 / 30%));
   --texture-glare: linear-gradient(115deg, rgb(255 255 255 / 75%) 0%, transparent 42%);
@@ -143,8 +143,6 @@
   --crt-fringe-left: rgb(255 40 80 / 55%);
   --crt-fringe-right: rgb(40 120 255 / 55%);
 
-  /* Cintilação da imagem: quanto o brilho cai nos quadros mais escuros. */
-  --crt-flicker-dim: 0.82;
   --texture-gloss: linear-gradient(to bottom, rgb(255 255 255 / 50%), rgb(255 255 255 / 0%) 55%);
   --texture-stripes: repeating-linear-gradient(
     -45deg,
@@ -170,7 +168,6 @@
   --dur-slow: 420ms;
   --dur-pulse: 900ms;
   --dur-sway: 2400ms;
-  --dur-flicker: 4s;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
