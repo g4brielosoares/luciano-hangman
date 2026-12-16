@@ -200,13 +200,26 @@
     block-size: 100%;
     overflow: visible;
     filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300));
+
+    /*
+     * Contorno de todas as peças, em unidades do desenho, como no corpo do boneco: uma camada
+     * preta de 9 por baixo da cor. Nas peças cheias, o preenchimento cobre a metade de dentro.
+     */
+    --outline: 9;
+  }
+
+  .wood,
+  .knot-body,
+  .tie {
+    stroke: var(--color-border);
+    stroke-width: var(--outline);
+    stroke-linejoin: round;
+    paint-order: stroke;
   }
 
   /* ── Madeira ─────────────────────────────────────────────────────────── */
   .wood {
     fill: var(--wood-400);
-    stroke: var(--color-border);
-    stroke-width: 3;
   }
 
   .grain {
@@ -276,7 +289,7 @@
 
   .rope-edge {
     stroke: var(--color-border);
-    stroke-width: 9;
+    stroke-width: var(--outline);
   }
 
   .rope-core,
@@ -312,8 +325,6 @@
 
   .knot-body {
     fill: var(--rope);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
   }
 
   .coil {
@@ -335,7 +346,7 @@
      de comprimento zero apareceria como um ponto solto. */
   .line {
     visibility: hidden;
-    stroke-width: 6;
+    stroke-width: var(--outline);
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
@@ -370,16 +381,8 @@
     stroke: var(--green-500);
   }
 
-  /* No terno, o contorno engrossa para aparecer em volta do verde. */
-  .hanged[data-luciano='true'] .line:not(.inner) {
-    stroke-width: 9;
-  }
-
   .tie {
     fill: var(--gold);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease-out);
   }
