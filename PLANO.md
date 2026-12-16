@@ -56,7 +56,7 @@ Cada um vira um teste de regressão na Fase 1.
 4. **`berço`, `calçada`, `fumaça` e `guarda-chuva`.** O `ç` ocupa 2 bytes em UTF-8 e não casa com um `char`, então a palavra fica impossível de completar. O hífen exige digitar `-`. **Correção:** comparação sem acento (digitar `C` revela `Ç`), e hífen/espaço já aparecem revelados.
 5. **Arquivos com CRLF.** No binário Linux, o `getline` mantém o `\r` no fim da palavra, criando uma posição que nunca é revelada. **Correção:** o parse normaliza as quebras de linha.
 6. **Qualquer caractere conta como chute.** Um dígito ou símbolo gasta tentativa. **Correção:** só A–Z é aceito.
-7. **Sorteio com reposição.** A mesma palavra pode sair duas vezes seguidas. **Correção:** "saco embaralhado" (shuffle bag), sem repetição até a lista acabar.
+7. **Sorteio com reposição.** A mesma palavra pode sair duas vezes seguidas. **Correção:** "saco embaralhado" (shuffle bag), sem repetição até todas as palavras saírem. Aí começa um ciclo novo com a lista inteira (o jogo nunca acaba), sem repetir a última palavra. As já sorteadas ficam salvas por idioma, então não voltam numa visita seguinte.
 8. **Progresso só é salvo ao responder "N".** Fechar o terminal perde o streak. **Correção:** salvar ao fim de cada rodada.
 
 ---
@@ -139,8 +139,8 @@ src/
 │   ├── random.ts               # RNG injetável (seedável nos testes)
 │   └── *.test.ts
 ├── data/words/
-│   ├── pt.txt                  # listas continuam em texto simples (fácil de editar)
-│   └── en.txt                  #   importadas com `?raw`
+│   ├── pt.txt                  # listas em texto simples (fácil de editar): 542 palavras
+│   └── en.txt                  #   573 palavras; importadas com `?raw`
 ├── services/
 │   ├── storage.ts              # leitura/escrita tipada, versionada, com fallback
 │   ├── audio/
@@ -276,12 +276,14 @@ interface SaveData {
     muted: boolean;
   };
   activeSession?: SerializedSession; // rodada em andamento, retomada ao reabrir (decisão 2, §14)
+  wordBags?: Partial<Record<WordLanguage, { used: string[]; last?: string }>>; // sorteadas no ciclo atual
 }
 ```
 
 - `load()` valida o formato. Se o JSON estiver corrompido ou de outra versão, usa valores padrão (e migra quando houver `v2`).
 - Todo acesso fica em `try/catch`, porque o `localStorage` pode falhar (modo privado, cota cheia). Nesse caso o jogo continua funcionando, só não salva.
-- Salva ao fim de cada rodada e ao mudar configurações.
+- Salva ao fim de cada rodada, a cada palavra sorteada e ao mudar configurações.
+- `wordBags` guarda as palavras já usadas no ciclo de cada idioma. Palavras que saírem da lista numa atualização são ignoradas; as novas entram como ainda não usadas.
 
 ---
 
