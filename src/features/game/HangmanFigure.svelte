@@ -202,17 +202,22 @@
     filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300));
 
     /*
-     * Contorno de todas as peças, em unidades do desenho, como no corpo do boneco: uma camada
-     * preta de 9 por baixo da cor. Nas peças cheias, o preenchimento cobre a metade de dentro.
+     * Espessura da borda preta de todas as peças, em unidades do desenho: a mesma do terno no
+     * modo Luciano Hang (traço de 9 em volta do verde de 5, sobrando 2 de cada lado).
      */
-    --outline: 9;
+    --outline: 2px;
+
+    /* Largura do interior dos membros e da corda. */
+    --limb: 5px;
   }
 
+  /* Peças cheias: o traço tem o dobro da borda e fica por baixo, então só a metade de fora aparece. */
   .wood,
+  .nail,
   .knot-body,
   .tie {
     stroke: var(--color-border);
-    stroke-width: var(--outline);
+    stroke-width: calc(var(--outline) * 2);
     stroke-linejoin: round;
     paint-order: stroke;
   }
@@ -231,8 +236,6 @@
 
   .nail {
     fill: var(--gray-300);
-    stroke: var(--color-border);
-    stroke-width: 1.5;
   }
 
   /* Cada tábua cai no lugar e os pregos entram logo depois. */
@@ -289,12 +292,12 @@
 
   .rope-edge {
     stroke: var(--color-border);
-    stroke-width: var(--outline);
+    stroke-width: calc(var(--limb) + var(--outline) * 2);
   }
 
   .rope-core,
   .rope-twist {
-    stroke-width: 6;
+    stroke-width: var(--limb);
   }
 
   .rope-core {
@@ -346,7 +349,7 @@
      de comprimento zero apareceria como um ponto solto. */
   .line {
     visibility: hidden;
-    stroke-width: var(--outline);
+    stroke-width: 6;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
@@ -374,11 +377,16 @@
   /* Interior do tronco e dos membros: preto no modo normal, o terno verde no Luciano Hang. */
   .inner {
     stroke: var(--color-border);
-    stroke-width: 5;
+    stroke-width: var(--limb);
   }
 
   .hanged[data-luciano='true'] .inner {
     stroke: var(--green-500);
+  }
+
+  /* No terno, o traço de fora engrossa para a borda preta aparecer em volta do verde. */
+  .hanged[data-luciano='true'] .line:not(.inner) {
+    stroke-width: calc(var(--limb) + var(--outline) * 2);
   }
 
   .tie {
