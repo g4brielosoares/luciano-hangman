@@ -4,6 +4,7 @@
   import lucianoLaugh from '../../assets/luciano/laugh.webp';
   import lucianoNeutral from '../../assets/luciano/neutral.webp';
   import { BARREL_SCALE, BLUR_SCALE, FRINGE_SCALE, PIXEL_SCALE, barrelMap } from '../../ui/crt';
+  import NightScene from './NightScene.svelte';
 
   interface Props {
     /** Tentativas restantes: é o estágio do desenho (0 = completo). */
@@ -200,6 +201,8 @@
     </defs>
   {/if}
   <g filter={map ? `url(#${filterId})` : undefined}>
+    <!-- Noite de terror: lua, estrelas e cemitério atrás da forca. -->
+    <NightScene layer="back" />
     <!-- Estrutura: a ordem dos elementos é a de sobreposição, não a de aparição. -->
     {@render plank(PLANKS.post, visible('post'))}
     {@render plank(PLANKS.base, visible('base'))}
@@ -244,7 +247,7 @@
           />
         </g>
       {:else}
-        <!-- Miolo da cabeça na cor da tela: esconde a corda que passa por trás. -->
+        <!-- Miolo da cabeça em silhueta: esconde a corda que passa por trás. -->
         <circle class="head-fill" data-visible={visible('head')} cx="132" cy="72" r="14" />
         {@render stroke('head')}
       {/if}
@@ -256,6 +259,8 @@
         {/if}
       {/if}
     </g>
+    <!-- Neblina rasteira por cima da base. -->
+    <NightScene layer="front" />
   </g>
 </svg>
 
@@ -264,7 +269,9 @@
     inline-size: 100%;
     block-size: 100%;
     overflow: visible;
-    filter: drop-shadow(0 var(--depth-sm) 0 var(--green-300)) var(--crt-glow);
+
+    /* À noite, sem sombra dura: só o brilho esverdeado do fósforo contorna as silhuetas. */
+    filter: var(--crt-glow);
   }
 
   /* Cores das franjas da imagem de TV, uma de cada lado dos traços. */
@@ -278,20 +285,20 @@
 
   /* ── Madeira ─────────────────────────────────────────────────────────── */
   .wood {
-    fill: var(--wood-400);
+    fill: var(--night-wood);
     stroke: var(--color-border);
     stroke-width: 3;
   }
 
   .grain {
     fill: none;
-    stroke: var(--wood-600);
+    stroke: var(--night-grain);
     stroke-width: 1.5;
     stroke-linecap: round;
   }
 
   .nail {
-    fill: var(--gray-300);
+    fill: var(--night-nail);
     stroke: var(--color-border);
     stroke-width: 1.5;
   }
@@ -359,11 +366,11 @@
   }
 
   .rope-core {
-    stroke: var(--rope);
+    stroke: var(--night-rope);
   }
 
   .rope-twist {
-    stroke: var(--rope-dark);
+    stroke: var(--night-rope-dark);
     stroke-dasharray: 2 3;
   }
 
@@ -385,14 +392,14 @@
   }
 
   .knot-body {
-    fill: var(--rope);
+    fill: var(--night-rope);
     stroke: var(--color-border);
     stroke-width: 1.5;
   }
 
   .coil {
     fill: none;
-    stroke: var(--rope-dark);
+    stroke: var(--night-rope-dark);
     stroke-width: 1.5;
   }
 
@@ -420,12 +427,16 @@
     stroke-dashoffset: 0;
   }
 
+  /* Olhos vermelhos e acesos na cabeça em silhueta. */
   .face {
+    stroke: var(--night-eye);
     stroke-width: 3.5;
+    filter: var(--night-eye-glow);
   }
 
+  /* A cabeça é uma silhueta: o miolo é preto e esconde a corda que passa por trás. */
   .head-fill {
-    fill: var(--color-surface-sunken);
+    fill: var(--color-border);
     opacity: 0;
     transition: opacity var(--dur-fast) var(--ease-out);
   }

@@ -89,7 +89,9 @@
     position: absolute;
     inset: 0;
     padding: var(--crt-inset);
-    background-color: var(--color-surface-sunken);
+
+    /* --crt-screen troca a cor do vidro (a tela da forca é noturna). */
+    background-color: var(--crt-screen, var(--color-surface-sunken));
     box-shadow: var(--shadow-screen);
     mask-size: 100% 100%;
     mask-repeat: no-repeat;

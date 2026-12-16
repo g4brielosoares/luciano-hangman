@@ -224,6 +224,12 @@
     --crt-size: min(100cqi, 100cqb);
     --crt-block-size: 100cqb;
 
+    /* A forca é uma cena noturna: vidro escuro, linhas pretas e reflexo mais fraco. */
+    --crt-screen: var(--night-sky);
+    --crt-scanline: var(--night-scanline);
+    --texture-glare: var(--night-glare);
+    --crt-glow: var(--night-glow);
+
     display: grid;
     place-items: center;
     padding-block-end: var(--depth-lg);

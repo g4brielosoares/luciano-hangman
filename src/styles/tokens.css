@@ -113,6 +113,27 @@
   --focus-ring: 0.25rem solid color-mix(in srgb, var(--color-primary) 60%, transparent);
   --focus-offset: 0;
 
+  /* ── Noite de terror na tela da forca ───────────────────────────────── */
+  --night-sky: #0b1712;
+  --night-moon: #e6efc4;
+  --night-moon-shade: #c3cf98;
+  --night-halo: rgb(210 236 190 / 20%);
+  --night-star: #c9d8b8;
+  --night-hill: #13271d;
+  --night-stone: #3b5a4a;
+  --night-fog: rgb(196 222 204 / 30%);
+  --night-wood: #6b4a2e;
+  --night-grain: #432c18;
+  --night-nail: #7d877c;
+  --night-rope: #9c8a5c;
+  --night-rope-dark: #5f5237;
+  --night-eye: #ff4a4a;
+  --night-eye-glow: drop-shadow(0 0 0.15rem rgb(255 74 74 / 90%));
+  --night-scanline: rgb(0 0 0 / 30%);
+  --night-glow: drop-shadow(0 0 0.15rem rgb(120 230 160 / 90%))
+    drop-shadow(0 0 0.35rem rgb(120 230 160 / 45%));
+  --night-glare: linear-gradient(115deg, rgb(255 255 255 / 14%) 0%, transparent 42%);
+
   /* ── Texturas (geradas por CSS/SVG, sem imagens) ────────────────────── */
   --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .15 0 0 0 0 .09 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --texture-grain-opacity: 0.07;
